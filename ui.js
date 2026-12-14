@@ -4640,6 +4640,9 @@ void function () {
     const scheduleFatalGameOver = () => {
       if (!isGameOverNow) return;
       if (!this._runtime) return;
+      // v3.6.4: keep the last explanation on screen until the player taps "See results".
+      // The 3rd mistake is the one players most need to read, so no auto-jump to the end screen.
+      if (this.config?.ui?.autoAdvanceFatalFeedback !== true) return;
 
       if (this._runtime.gameOverAfterFeedbackTimerId) {
         try { window.clearTimeout(this._runtime.gameOverAfterFeedbackTimerId); } catch (_) { }
@@ -7593,7 +7596,8 @@ ${(() => {
           if (cc > 0) count += 1;
         }
 
-        const msg = fillTemplate(ffTpl, { count: String(clampInt(count, 0, 99999)) });
+        // v3.6.4: "0 false friends identified" reads as a failure on a first game; only show real progress.
+        const msg = (count > 0) ? fillTemplate(ffTpl, { count: String(clampInt(count, 0, 99999)) }) : "";
         if (msg) microLines.push(`<p class="wt-meta wt-truncate">${escapeHtml(msg)}</p>`);
       }
     }
@@ -9114,10 +9118,14 @@ ${questionPrompt ? `
       const youChosePrefix = String(wAll.system?.youChosePrefix || "").trim();
       const youChoseLine = (youChosePrefix && pickedLabel) ? `${youChosePrefix} ${pickedLabel}` : "";
 
-      const continueCta = String(wAll.system?.continue || "").trim();
-      const tapToContinue = String(wAll.system?.tapToContinue || "").trim();
       const autoGameOverAfterFeedback = (this._runtime?.autoGameOverAfterFeedback === true);
-      const feedbackActionAttr = autoGameOverAfterFeedback ? ` data-action="continue"` : "";
+      const seeResultsCta = String(wAll.system?.seeResults || "").trim();
+      const continueCta = (autoGameOverAfterFeedback && seeResultsCta)
+        ? seeResultsCta
+        : String(wAll.system?.continue || "").trim();
+      const tapToContinue = String(wAll.system?.tapToContinue || "").trim();
+      // v3.6.4: the whole card is no longer a "skip" target on the fatal mistake; the button is.
+      const feedbackActionAttr = "";
 
       // Stable explanation for the frozen item during feedback (KISS)
       const stableExplanation = String(ans.feedbackLine || "").trim();
@@ -9147,7 +9155,7 @@ ${questionPrompt ? `
             ${explanationHtml}
 
 
-            ${!autoGameOverAfterFeedback ? `
+            ${continueCta ? `
       <div class="wt-actions wt-mt-16">
       <button class="wt-btn wt-btn--primary" data-action="continue">
         ${escapeHtml(continueCta)}

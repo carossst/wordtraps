@@ -8,7 +8,7 @@
     "statuses": ["draft", "ready", "live"],
     "urlPatterns": { "theme": "/quiz/{slug}/" },
     "fixedPageLastmod": {
-      "/": "2026-09-19",
+      "/": "2026-12-14",
       "/privacy.html": "2026-09-19",
       "/terms.html": "2026-09-19",
       "/press.html": "2026-09-19"
@@ -22,8 +22,8 @@
       "metaDescription": "French words that look like English but mean something else, for everyday life. Meaning in French vs English, pair by pair, from the Word Traps quiz.",
       "filter": { "tag": "false_friend", "category": "Vie quotidienne" },
       "lead": "These French words look like English words but do not mean the same thing. Each pair below shows what the French word means, what the English word means, and the one-line contrast that explains the trap.",
-      "status": "ready",
-      "lastmod": "2026-11-17"
+      "status": "live",
+      "lastmod": "2026-12-14"
     },
     {
       "slug": "french-false-friends-business",
@@ -32,8 +32,8 @@
       "metaDescription": "French business words that look like English but mean something else. Meaning in French vs English, pair by pair, from the Word Traps quiz.",
       "filter": { "tag": "false_friend", "category": "Business" },
       "lead": "These French business words look like English words but do not mean the same thing. Each pair below shows what the French word means, what the English word means, and the one-line contrast that explains the trap.",
-      "status": "ready",
-      "lastmod": "2026-11-17"
+      "status": "live",
+      "lastmod": "2026-12-14"
     },
     {
       "slug": "french-true-friends-everyday-life",
@@ -42,8 +42,8 @@
       "metaDescription": "French words that really do match their English look-alikes, for everyday life. Pair by pair, from the Word Traps quiz.",
       "filter": { "tag": "true_friend", "category": "Vie quotidienne" },
       "lead": "These French words really do match their English look-alikes, so you can trust them. Each pair below shows both meanings and the small differences worth knowing.",
-      "status": "ready",
-      "lastmod": "2026-11-17"
+      "status": "live",
+      "lastmod": "2026-12-14"
     },
     {
       "slug": "french-true-friends-business",
@@ -52,8 +52,8 @@
       "metaDescription": "French business words that really do match their English look-alikes. Pair by pair, from the Word Traps quiz.",
       "filter": { "tag": "true_friend", "category": "Business" },
       "lead": "These French business words really do match their English look-alikes, so you can trust them. Each pair below shows both meanings and the small differences worth knowing.",
-      "status": "ready",
-      "lastmod": "2026-11-17"
+      "status": "live",
+      "lastmod": "2026-12-14"
     }
   ]
 }

@@ -43,6 +43,9 @@
             <span class="wt-footer-sep" aria-hidden="true">·</span>
             <a id="wt-press-link" class="wt-footer-link" href="./press.html" target="_blank" rel="noopener"
               data-wt-wording="footer.press"></a>
+            <span class="wt-footer-sep" aria-hidden="true">·</span>
+            <a id="wt-wordlists-link" class="wt-footer-link" href="/quiz/french-false-friends-everyday-life/"
+              data-wt-wording="footer.wordLists"></a>
           </div>
         </div>
       </div>

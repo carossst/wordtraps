@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.6.3",
+    version: "3.6.4",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -102,12 +102,16 @@
     // highest-value "aha" pairs and 2 hard B2 traps near the end. Ordered so
     // true/false never repeats more than twice in a row and has no fixed rhythm.
     // declusterByAnswer locks this prefix, then de-clusters the random tail.
+    // v3.6.4: balanced so guessing from spelling alone no longer wins. In each
+    // opening, "same spelling = same meaning" is right about half the time
+    // (run 1: 5/10, run 2: 5/12) and half the answers are "Same meaning".
+    // Run 2 stays mostly A2-B1 (one B2 at the end) to avoid a difficulty dip.
     curatedFreeRuns: {
       enabled: true,
       runCount: 2,
       cardIdsByRun: {
-        1: [12, 61, 1, 46, 66, 102, 93, 50, 96, 109],
-        2: [9, 2, 76, 16, 100, 129, 48, 97, 3, 41, 335, 384]
+        1: [57, 61, 1, 66, 149, 165, 46, 109, 50, 65],
+        2: [2, 76, 95, 7, 186, 16, 28, 100, 48, 97, 27, 384]
       }
     },
 
@@ -643,6 +647,7 @@
       open: "Open",
       notNow: "Not now",
       continue: "Next",
+      seeResults: "See results",
       tapToContinue: "",
 
       youChosePrefix: "You chose:",
@@ -662,7 +667,8 @@
       contact: "Contact",
       privacy: "Privacy",
       terms: "Terms",
-      press: "Press"
+      press: "Press",
+      wordLists: "Word lists"
     },
 
     success: {
