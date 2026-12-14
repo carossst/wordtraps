@@ -31,8 +31,12 @@ Just a decision: **is this actually correct, or not?**
   (false friends, semantic shifts, misleading similarities)
 * **True / False** judgment format
 * **Continuous runs** until **3 mistakes**
-* No levels, no difficulty curve
+* The main game has no levels and no difficulty curve
 * A pure **judgment game**, not a learning flow
+* Since v3.7.0, a separate **levels page** (`/levels/`) groups the same 400 cards by CEFR level
+  (A1 to C1): practice, a 20-card exam (16/20 to pass) and a printable Word Traps certificate.
+  A1 is free; A2 to C1 need Full access and the previous level passed. C1 shows "coming soon"
+  until it has 10 same + 10 different cards. Logic: `levels-logic.js`; UI: `levels.js`.
 
 All linguistic content is loaded from `content.json`.
 
@@ -185,7 +189,7 @@ Service Worker requires a local server — do not open files directly.
 * ❌ No backend
 * ❌ No accounts
 * ❌ No external tracking
-* ❌ No level-based progression
+* ❌ No level-based progression inside the main game (the CEFR levels path lives on its own page, `/levels/`, added in v3.7.0 at the owner's request)
 * ❌ No pedagogical redesign
 * ❌ No cross-game promises
 

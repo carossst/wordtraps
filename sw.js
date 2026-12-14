@@ -230,6 +230,8 @@ function isNetworkFirstAppShellRequest(req, url) {
     path === "/email.js" ||
     path === "/footer.js" ||
     path === "/main.js" ||
+    path === "/levels-logic.js" ||
+    path === "/levels.js" ||
     path === "/manifest.json"
   ) {
     return true;

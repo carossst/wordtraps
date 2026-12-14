@@ -2,6 +2,10 @@
 
 > Word Traps is a French vocabulary quiz about false friends (faux amis), by Test Your French. Each card shows a French word and an English look-alike; the player decides whether they mean the same thing or something different, then reads a one-line explanation. 400 word pairs, tagged CEFR A1 to C1, in everyday life, business and food. Runs in any web browser at https://wordtraps.com/.
 
+## Levels
+
+- [French false friends by CEFR level, A1 to C1](https://wordtraps.com/levels/): practise at your level, take a 20-word exam (16 to pass) and get a Word Traps certificate. A1 is free; A2 to C1 come with the one-time Full access unlock. The certificate is not an official CEFR certificate.
+
 ## Word lists (generated from the quiz content)
 
 - [French false friends: everyday life](https://wordtraps.com/quiz/french-false-friends-everyday-life/): French words that look like English but mean something else, with the meaning in each language.

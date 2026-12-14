@@ -4344,3 +4344,235 @@ particle rings"
     display: none;
   }
 }
+
+/* ============================================
+   CEFR LEVELS PAGE (/levels/) — v3.7.0
+   ============================================ */
+.wt-lv-level {
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--r-card);
+  padding: var(--gap-3);
+  margin-bottom: var(--gap-3);
+  background: rgb(var(--surface));
+}
+
+.wt-lv-level--locked,
+.wt-lv-level--soon {
+  background: rgb(var(--surface-muted));
+}
+
+.wt-lv-level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wt-lv-level .wt-h2 {
+  margin: 0;
+}
+
+.wt-lv-name {
+  font-weight: 500;
+  color: rgb(var(--text-muted));
+}
+
+.wt-lv-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.wt-lv-pill {
+  font-size: 0.8em;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--border));
+  color: rgb(var(--text-strong));
+}
+
+.wt-lv-pill--passed,
+.wt-lv-pill--free {
+  background: rgb(var(--success) / 0.12);
+  border-color: rgb(var(--success) / 0.4);
+  color: rgb(var(--success-dark));
+}
+
+.wt-lv-pill--premium {
+  background: rgb(var(--primary) / 0.12);
+  border-color: rgb(var(--primary) / 0.4);
+  color: rgb(var(--primary-dark));
+}
+
+.wt-lv-meta {
+  margin: 6px 0 0;
+}
+
+.wt-lv-actions {
+  margin-top: var(--gap-3);
+  flex-wrap: wrap;
+}
+
+.wt-lv-play-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wt-lv-progress {
+  margin: 0;
+}
+
+.wt-lv-pair {
+  margin: var(--gap-3) 0;
+  padding: var(--gap-3);
+  border-radius: var(--r-card);
+  background: rgb(var(--surface-muted));
+  text-align: center;
+}
+
+.wt-lv-term {
+  font-size: 1.5em;
+  font-weight: 800;
+  color: rgb(var(--text-strong));
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.wt-lv-lang {
+  display: inline-block;
+  font-size: 0.5em;
+  font-weight: 700;
+  vertical-align: middle;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid rgb(var(--border));
+  color: rgb(var(--text-muted));
+}
+
+.wt-lv-question {
+  text-align: center;
+  font-weight: 700;
+}
+
+.wt-lv-answers {
+  justify-content: center;
+}
+
+.wt-lv-feedback {
+  margin-top: var(--gap-3);
+  padding: var(--gap-3);
+  border-radius: var(--r-card);
+  border: 1px solid rgb(var(--border));
+}
+
+.wt-lv-feedback--right {
+  background: rgb(var(--success) / 0.10);
+  border-color: rgb(var(--success) / 0.4);
+}
+
+.wt-lv-feedback--wrong {
+  background: rgb(var(--danger) / 0.08);
+  border-color: rgb(var(--danger) / 0.4);
+}
+
+.wt-lv-verdict {
+  font-weight: 800;
+  margin-top: 0;
+}
+
+.wt-lv-score {
+  font-size: 2em;
+  font-weight: 800;
+  color: rgb(var(--text-strong));
+  margin: 8px 0;
+}
+
+.wt-lv-review li {
+  margin-bottom: 6px;
+}
+
+.wt-lv-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0 var(--gap-3);
+  padding: 10px 12px;
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid rgb(var(--border));
+  background: rgb(var(--surface));
+  color: rgb(var(--text-strong));
+}
+
+.wt-lv-cert {
+  text-align: center;
+  padding: 32px 24px;
+  margin-bottom: var(--gap-3);
+  border: 3px double rgb(var(--primary-dark));
+  border-radius: 12px;
+  background: rgb(var(--surface));
+  color: rgb(var(--text-strong));
+}
+
+.wt-lv-cert-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8em;
+  margin: 0;
+}
+
+.wt-lv-cert-title {
+  font-size: 2em;
+  margin: 8px 0 16px;
+}
+
+.wt-lv-cert-name {
+  font-size: 1.6em;
+  font-weight: 700;
+  min-height: 1.2em;
+  margin: 8px 0;
+}
+
+.wt-lv-cert-level {
+  font-size: 1.3em;
+  font-weight: 800;
+  color: rgb(var(--primary-dark));
+}
+
+.wt-lv-cert-by {
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.wt-lv-cert-disclaimer {
+  font-size: 0.8em;
+}
+
+.wt-lv-footnote {
+  margin-top: var(--gap-3);
+  font-size: 0.9em;
+}
+
+@media print {
+  body.wt-page--levels {
+    background: #fff;
+  }
+
+  body.wt-page--levels .wt-lv-noprint {
+    display: none !important;
+  }
+
+  body.wt-page--levels .wt-card {
+    border: 0;
+    box-shadow: none;
+  }
+
+  body.wt-page--levels .wt-lv-cert {
+    break-inside: avoid;
+  }
+}

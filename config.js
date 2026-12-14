@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.6.4",
+    version: "3.7.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -135,6 +135,23 @@
         enabled: true,
         queryParam: "levelPreview"
       }
+    },
+
+    // CEFR levels path (/levels/ page, levels-logic.js + levels.js)
+    // - A1 is free (practice, exam, certificate).
+    // - A2..C1 need Full access (same one-time unlock as the game) and the previous exam passed.
+    // - A level needs examSize/2 "same" and examSize/2 "different" cards, else it shows "coming soon".
+    // - Progress is kept apart from the game save, under its own key.
+    levelsPath: {
+      enabled: true,
+      pageUrl: "/levels/",
+      freeLevels: ["A1"],
+      examSize: 20,
+      passRatio: 0.8,
+      practiceSize: 10,
+      maxSameAnswerInARow: 2,
+      progressStorageKey: "tyf_wordtraps_levels_v1",
+      paywallUrl: "/?wt-open=paywall"
     },
 
     // Practice mode (Mistakes only)
@@ -668,7 +685,8 @@
       privacy: "Privacy",
       terms: "Terms",
       press: "Press",
-      wordLists: "Word lists"
+      wordLists: "Word lists",
+      levelsPath: "Levels A1 to C1"
     },
 
     success: {
@@ -869,6 +887,62 @@
           unlock: "Build a High Focus deck of 50+ and post an 85%+ run."
         }
       }
+    },
+
+    levelsPath: {
+      pageTitle: "French false friends by CEFR level: A1 to C1",
+      lead: "Train on the French and English look-alikes that match your level. Practise, then take a 20-word exam. Score 16 or more to pass and get your Word Traps certificate.",
+      homeLabel: "Home",
+      playLabel: "Play Word Traps",
+      loading: "Loading words...",
+      loadError: "The words could not load. Check your connection and reload the page.",
+      levelName: { A1: "Beginner", A2: "Elementary", B1: "Intermediate", B2: "Upper intermediate", C1: "Advanced" },
+      countTemplate: "{total} word pairs",
+      bestTemplate: "Best exam: {score}/{size}",
+      passedPill: "Passed",
+      freePill: "Free",
+      lockedPremiumPill: "Full access",
+      lockedPreviousPill: "Locked",
+      soonPill: "Coming soon",
+      lockedPremiumBody: "Included with Full access, the one-time unlock of Word Traps.",
+      lockedPreviousTemplate: "Pass the {previous} exam to open this level.",
+      soonBody: "More words are on the way for this level.",
+      unlockCta: "Unlock with Full access",
+      practiceCta: "Practise",
+      examCta: "Take the exam",
+      certificateCta: "See my certificate",
+      practiceTitleTemplate: "{level} practice",
+      examTitleTemplate: "{level} exam",
+      progressTemplate: "{current} of {total}",
+      question: "Same meaning in French and English?",
+      sameLabel: "Same meaning",
+      differentLabel: "Different meaning",
+      rightLabel: "Right",
+      wrongLabel: "Not quite",
+      sameVerdict: "Same meaning.",
+      differentVerdict: "Different meaning.",
+      nextLabel: "Next",
+      finishLabel: "See my score",
+      backLabel: "Back to levels",
+      practiceDoneTemplate: "{score} right out of {total}.",
+      practiceAgain: "Practise again",
+      examScoreTemplate: "{score}/{size}",
+      passedTitle: "You passed!",
+      notPassedTitle: "Not yet",
+      notPassedTemplate: "You need {pass} out of {size} to pass. Practise the words you missed and try again.",
+      retryExam: "Try the exam again",
+      reviewTitle: "Words to review",
+      certificateTitle: "Certificate",
+      certificateHeading: "Word Traps",
+      certificateLevelTemplate: "Level {level}: {name}",
+      certificateLine: "French and English false friends, CEFR reference level {level}",
+      certificateScoreTemplate: "Exam score: {score}/{size}",
+      certificateDateTemplate: "Passed on {date}",
+      certificateNameLabel: "Name on the certificate (optional, kept on this device)",
+      certificateNamePlaceholder: "Your name",
+      printCta: "Print or save as PDF",
+      certificateDisclaimer: "This is a Word Traps certificate from Test Your French. It is not an official CEFR certificate.",
+      certificateBy: "testyourfrench.com"
     },
 
     ui: {
