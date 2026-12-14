@@ -1,0 +1,16 @@
+# Word Traps
+
+> Word Traps is a French vocabulary quiz about false friends (faux amis), by Test Your French. Each card shows a French word and an English look-alike; the player decides whether they mean the same thing or something different, then reads a one-line explanation. 400 word pairs, tagged CEFR A1 to C1, in everyday life, business and food. Runs in any web browser at https://wordtraps.com/.
+
+## Word lists (generated from the quiz content)
+
+- [French false friends: everyday life](https://wordtraps.com/quiz/french-false-friends-everyday-life/): French words that look like English but mean something else, with the meaning in each language.
+- [French false friends: business](https://wordtraps.com/quiz/french-false-friends-business/): workplace and business false friends, pair by pair.
+- [French true friends: everyday life](https://wordtraps.com/quiz/french-true-friends-everyday-life/): look-alikes you can trust, with the small differences worth knowing.
+- [French true friends: business](https://wordtraps.com/quiz/french-true-friends-business/): business words that really do match their English look-alikes.
+
+## About
+
+- [Press](https://wordtraps.com/press.html)
+- [Privacy](https://wordtraps.com/privacy.html)
+- [Terms](https://wordtraps.com/terms.html)

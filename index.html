@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>French Word Game - Word Traps | Test Your French</title>
+  <title>Word Traps: French False Friends Quiz | Test Your French</title>
 
   <!-- SEO -->
   <meta name="description"
-    content="A fast French word game about false friends and tricky translations. Spot the traps, earn points, and test your French in seconds.">
+    content="French false friends quiz: 400 French words that look like English. Same meaning or different? 3 chances, an explanation after every answer, words from A1 to C1.">
   <meta name="author" content="Test Your French">
 
   <!-- Canonical Link -->
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://wordtraps.com/icons/og-image.png">
   <meta name="twitter:url" content="https://wordtraps.com/">
-  <meta name="twitter:title" content="French Word Game - Word Traps">
+  <meta name="twitter:title" content="Word Traps: French False Friends Quiz">
   <meta name="twitter:description"
     content="Spot French false friends and tricky translations. 400 words. 3 chances. Play in seconds.">
 
@@ -36,7 +36,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://wordtraps.com/">
-  <meta property="og:title" content="French Word Game - Word Traps">
+  <meta property="og:title" content="Word Traps: French False Friends Quiz">
   <meta property="og:description"
     content="A fast French word game about false friends and tricky translations. Spot the traps and earn points.">
   <meta property="og:site_name" content="Test Your French">
@@ -56,6 +56,37 @@
   <!-- Styles -->
   <link rel="preload" href="./style.css" as="style">
   <link rel="stylesheet" href="./style.css">
+
+  <!-- Structured data (v3.6.4): helps search engines and AI assistants describe the game -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://wordtraps.com/#website",
+        "url": "https://wordtraps.com/",
+        "name": "Word Traps",
+        "inLanguage": "en",
+        "publisher": { "@type": "Organization", "name": "Test Your French", "url": "https://www.testyourfrench.com/" }
+      },
+      {
+        "@type": ["WebApplication", "Quiz"],
+        "@id": "https://wordtraps.com/#game",
+        "name": "Word Traps: French False Friends Quiz",
+        "url": "https://wordtraps.com/",
+        "description": "A free French vocabulary quiz about false friends (faux amis): 400 French words that look like English words. For each pair, players decide whether the meaning is the same or different, with a short explanation after every answer.",
+        "applicationCategory": "EducationalApplication",
+        "genre": "Language learning game",
+        "operatingSystem": "Any (web browser)",
+        "inLanguage": ["en", "fr"],
+        "educationalLevel": "CEFR A1 to C1",
+        "about": { "@type": "Thing", "name": "French false friends (faux amis)" },
+        "publisher": { "@type": "Organization", "name": "Test Your French", "url": "https://www.testyourfrench.com/" }
+      }
+    ]
+  }
+  </script>
 
   <!-- Analytics: privacy-friendly funnel tracking (no cookies). Dedicated GoatCounter site. -->
   <script data-goatcounter="https://wordtraps.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -81,7 +112,28 @@
   <div class="wt-app">
     <main class="wt-main">
       <div class="wt-container">
-        <div id="app" tabindex="-1" aria-live="off" aria-label="Word Traps game content"></div>
+        <div id="app" tabindex="-1" aria-live="off" aria-label="Word Traps game content">
+          <!-- Static intro (v3.6.4): readable by search engines and AI crawlers that do not run JavaScript.
+               The game replaces this block as soon as it starts. -->
+          <section class="wt-card wt-static-intro">
+            <h1>Word Traps: the French false friends quiz</h1>
+            <p>French and English share thousands of words that look alike. Some mean the same thing (true
+              friends, like <em>chocolat</em> and chocolate). Others are traps (false friends, or
+              <em>faux amis</em>): <em>pain</em> means bread, <em>librairie</em> means bookstore and
+              <em>actuellement</em> means currently, not actually.</p>
+            <p>Word Traps shows you a French word and its English look-alike. You decide: same meaning or
+              different meaning? You get 3 chances, and a short explanation after every answer. The quiz has
+              400 word pairs, tagged from CEFR level A1 to C1, in everyday life, business and food.</p>
+            <h2>French word lists</h2>
+            <ul>
+              <li><a href="/quiz/french-false-friends-everyday-life/">French false friends: everyday life</a></li>
+              <li><a href="/quiz/french-false-friends-business/">French false friends: business</a></li>
+              <li><a href="/quiz/french-true-friends-everyday-life/">French true friends: everyday life</a></li>
+              <li><a href="/quiz/french-true-friends-business/">French true friends: business</a></li>
+            </ul>
+            <p><a href="/">Play Word Traps</a> in your browser, by Test Your French.</p>
+          </section>
+        </div>
       </div>
 
     </main>
