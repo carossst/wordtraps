@@ -570,12 +570,35 @@
       };
       window.addEventListener("storage-save-failed", window.__WT_ON_STORAGE_SAVE_FAILED__);
 
+      // Deep link from the levels page (/levels/): "?wt-open=paywall" opens Full access directly.
+      // Read and removed before ui.init() so the base history entry keeps a clean URL.
+      let openPaywallFromLink = false;
+      try {
+        const params = new URLSearchParams(window.location.search || "");
+        if (params.get("wt-open") === "paywall") {
+          openPaywallFromLink = true;
+          params.delete("wt-open");
+          const qs = params.toString();
+          window.history.replaceState(window.history.state, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+        }
+      } catch (_) { /* silent */ }
+
       ui.init();
 
       // Boot optimization: if a premium code was saved by success.html, prompt instant activation.
       // Single source of truth: ui.js (promptAutoRedeemIfReady + howto.autoActivate* wording).
       if (ui && typeof ui.promptAutoRedeemIfReady === "function") {
         try { ui.promptAutoRedeemIfReady(); } catch (_) { /* silent */ }
+      }
+
+      // Non-premium only; a pending unlock code prompt (modal) takes priority.
+      if (openPaywallFromLink) {
+        try {
+          const isPrem = !!(storage && typeof storage.isPremium === "function" && storage.isPremium());
+          const modalOpen = !!(ui.modalEl && ui.modalEl.classList && !ui.modalEl.classList.contains("wt-hidden"));
+          const PAYWALL = window.WT_ENUMS && window.WT_ENUMS.UI_STATES && window.WT_ENUMS.UI_STATES.PAYWALL;
+          if (!isPrem && !modalOpen && PAYWALL && typeof ui.setState === "function") ui.setState(PAYWALL);
+        } catch (_) { /* silent */ }
       }
 
 

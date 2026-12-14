@@ -1,0 +1,254 @@
+// levels-logic.js — Word Traps CEFR levels path (A1 → C1)
+// Pure logic, no DOM. Used by /levels/ (levels.js) and by tests (module.exports).
+// - A1 is free (practice, exam, certificate).
+// - A2..C1 need Full access (the existing one-time unlock) AND the previous level's exam passed.
+// - A level is "ready" only when it has enough cards for a balanced exam (half same, half different).
+//   Until then it shows as "coming soon" (C1 today).
+(function (root) {
+  "use strict";
+
+  const LEVELS = ["A1", "A2", "B1", "B2", "C1"];
+
+  const DEFAULTS = {
+    freeLevels: ["A1"],
+    examSize: 20,
+    passRatio: 0.8,
+    practiceSize: 10,
+    maxSameAnswerInARow: 2,
+    progressStorageKey: "tyf_wordtraps_levels_v1"
+  };
+
+  function settings(cfg) {
+    const src = cfg && cfg.levelsPath && typeof cfg.levelsPath === "object" ? cfg.levelsPath : {};
+    const out = Object.assign({}, DEFAULTS);
+    if (Array.isArray(src.freeLevels)) out.freeLevels = src.freeLevels.slice();
+    ["examSize", "passRatio", "practiceSize", "maxSameAnswerInARow"].forEach((k) => {
+      const n = Number(src[k]);
+      if (Number.isFinite(n) && n > 0) out[k] = n;
+    });
+    if (typeof src.progressStorageKey === "string" && src.progressStorageKey.trim()) {
+      out.progressStorageKey = src.progressStorageKey.trim();
+    }
+    return out;
+  }
+
+  function normLevel(level) {
+    const l = String(level || "").trim().toUpperCase();
+    return LEVELS.indexOf(l) >= 0 ? l : "";
+  }
+
+  function itemsForLevel(items, level) {
+    const l = normLevel(level);
+    if (!l || !Array.isArray(items)) return [];
+    return items.filter((it) => it && normLevel(it.level) === l && typeof it.correctAnswer === "boolean");
+  }
+
+  function levelStats(items) {
+    const out = {};
+    LEVELS.forEach((l) => {
+      const list = itemsForLevel(items, l);
+      const same = list.filter((it) => it.correctAnswer === true).length;
+      out[l] = { total: list.length, same, different: list.length - same };
+    });
+    return out;
+  }
+
+  function isLevelReady(items, level, cfg) {
+    const s = settings(cfg);
+    const half = Math.ceil(s.examSize / 2);
+    const st = levelStats(items)[normLevel(level)];
+    return !!st && st.same >= half && st.different >= half;
+  }
+
+  function shuffle(list, rng) {
+    const r = typeof rng === "function" ? rng : Math.random;
+    const a = list.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      const t = a[i];
+      a[i] = a[j];
+      a[j] = t;
+    }
+    return a;
+  }
+
+  // Reorder so that no more than `maxRun` identical answers follow each other, when possible.
+  function declusterAnswers(list, maxRun) {
+    const limit = Math.max(1, Number(maxRun) || 2);
+    const rest = list.slice();
+    const out = [];
+    while (rest.length) {
+      let run = 0;
+      const last = out.length ? out[out.length - 1].correctAnswer : null;
+      for (let i = out.length - 1; i >= 0 && out[i].correctAnswer === last; i--) run++;
+      let idx = 0;
+      if (run >= limit) {
+        const alt = rest.findIndex((it) => it.correctAnswer !== last);
+        if (alt >= 0) idx = alt;
+      }
+      out.push(rest.splice(idx, 1)[0]);
+    }
+    return out;
+  }
+
+  function longestRun(list) {
+    let best = 0;
+    let run = 0;
+    for (let i = 0; i < list.length; i++) {
+      run = i > 0 && list[i].correctAnswer === list[i - 1].correctAnswer ? run + 1 : 1;
+      if (run > best) best = run;
+    }
+    return best;
+  }
+
+  // Shuffle + decluster, retried a few times: the greedy pass can leave a run at the very end.
+  function orderCards(list, maxRun, rng) {
+    let out = declusterAnswers(shuffle(list, rng), maxRun);
+    for (let i = 0; i < 40 && longestRun(out) > maxRun; i++) {
+      out = declusterAnswers(shuffle(list, rng), maxRun);
+    }
+    return out;
+  }
+
+  function normSpelling(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
+
+  function sameSpelling(it) {
+    return normSpelling(it.termFr) === normSpelling(it.termEn);
+  }
+
+  // Take n cards, half spelled the same in both languages and half not (when the pool allows),
+  // so "identical spelling means same meaning" cannot pass an exam.
+  function pickMixedSpelling(list, n, rng) {
+    const ident = shuffle(list.filter(sameSpelling), rng);
+    const other = shuffle(list.filter((it) => !sameSpelling(it)), rng);
+    const wantIdent = Math.min(ident.length, Math.max(Math.floor(n / 2), n - other.length));
+    return ident.slice(0, wantIdent).concat(other.slice(0, n - wantIdent));
+  }
+
+  function buildExam(items, level, cfg, rng) {
+    const s = settings(cfg);
+    if (!isLevelReady(items, level, cfg)) return [];
+    const list = itemsForLevel(items, level);
+    const half = Math.ceil(s.examSize / 2);
+    const same = pickMixedSpelling(list.filter((it) => it.correctAnswer === true), half, rng);
+    const diff = pickMixedSpelling(list.filter((it) => it.correctAnswer === false), s.examSize - half, rng);
+    return orderCards(same.concat(diff), s.maxSameAnswerInARow, rng);
+  }
+
+  // Practice set: cards not yet answered right come first, then the rest.
+  function buildPractice(items, level, cfg, rng, knownIds) {
+    const s = settings(cfg);
+    const list = itemsForLevel(items, level);
+    const known = new Set(Array.isArray(knownIds) ? knownIds.map(Number) : []);
+    const fresh = shuffle(list.filter((it) => !known.has(Number(it.id))), rng);
+    const seen = shuffle(list.filter((it) => known.has(Number(it.id))), rng);
+    const picked = fresh.concat(seen).slice(0, s.practiceSize);
+    return orderCards(picked, s.maxSameAnswerInARow, rng);
+  }
+
+  function passMark(cfg) {
+    const s = settings(cfg);
+    return Math.ceil(s.examSize * s.passRatio);
+  }
+
+  function isPassed(score, cfg) {
+    return Number(score) >= passMark(cfg);
+  }
+
+  function emptyProgress() {
+    return { version: 1, name: "", levels: {} };
+  }
+
+  function sanitizeProgress(raw) {
+    const p = emptyProgress();
+    if (!raw || typeof raw !== "object") return p;
+    if (typeof raw.name === "string") p.name = raw.name.slice(0, 60);
+    const lv = raw.levels && typeof raw.levels === "object" ? raw.levels : {};
+    LEVELS.forEach((l) => {
+      const e = lv[l];
+      if (!e || typeof e !== "object") return;
+      const best = Number(e.bestExam);
+      p.levels[l] = {
+        bestExam: Number.isFinite(best) && best >= 0 ? Math.floor(best) : 0,
+        passedAt: typeof e.passedAt === "string" ? e.passedAt : "",
+        knownIds: Array.isArray(e.knownIds) ? e.knownIds.map(Number).filter(Number.isFinite) : []
+      };
+    });
+    return p;
+  }
+
+  function levelEntry(progress, level) {
+    const l = normLevel(level);
+    if (!progress.levels[l]) progress.levels[l] = { bestExam: 0, passedAt: "", knownIds: [] };
+    return progress.levels[l];
+  }
+
+  function recordExam(progress, level, score, cfg, nowIso) {
+    const e = levelEntry(progress, level);
+    const n = Math.max(0, Math.floor(Number(score) || 0));
+    if (n > e.bestExam) e.bestExam = n;
+    if (isPassed(n, cfg) && !e.passedAt) e.passedAt = String(nowIso || new Date().toISOString());
+    return progress;
+  }
+
+  function recordPracticeAnswer(progress, level, itemId, wasRight) {
+    const e = levelEntry(progress, level);
+    const id = Number(itemId);
+    if (!Number.isFinite(id)) return progress;
+    const has = e.knownIds.indexOf(id) >= 0;
+    if (wasRight && !has) e.knownIds.push(id);
+    if (!wasRight && has) e.knownIds = e.knownIds.filter((x) => x !== id);
+    return progress;
+  }
+
+  function isLevelPassed(progress, level) {
+    const e = progress && progress.levels ? progress.levels[normLevel(level)] : null;
+    return !!(e && e.passedAt);
+  }
+
+  // Returns { status, reason }:
+  // status "open" | "locked" | "soon"; reason "premium" | "previous" | "content" | ""
+  function levelAccess(items, level, progress, isPremium, cfg) {
+    const s = settings(cfg);
+    const l = normLevel(level);
+    if (!l) return { status: "locked", reason: "content" };
+    if (!isLevelReady(items, l, cfg)) return { status: "soon", reason: "content" };
+    if (s.freeLevels.indexOf(l) >= 0) return { status: "open", reason: "" };
+    if (!isPremium) return { status: "locked", reason: "premium" };
+    const prev = LEVELS[LEVELS.indexOf(l) - 1];
+    if (prev && !isLevelPassed(progress, prev)) return { status: "locked", reason: "previous" };
+    return { status: "open", reason: "" };
+  }
+
+  const api = {
+    LEVELS,
+    DEFAULTS,
+    settings,
+    itemsForLevel,
+    levelStats,
+    isLevelReady,
+    shuffle,
+    declusterAnswers,
+    longestRun,
+    sameSpelling,
+    buildExam,
+    buildPractice,
+    passMark,
+    isPassed,
+    emptyProgress,
+    sanitizeProgress,
+    recordExam,
+    recordPracticeAnswer,
+    isLevelPassed,
+    levelAccess
+  };
+
+  if (typeof module === "object" && module && module.exports) module.exports = api;
+  if (root) root.WT_Levels = api;
+})(typeof window !== "undefined" ? window : null);

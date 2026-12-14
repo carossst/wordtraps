@@ -17,9 +17,9 @@ const pattern = seo.defaults.urlPatterns.theme;
 const entry = (loc, lastmod) =>
   `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod || today}</lastmod>\n  </url>`;
 
-const entries = ["/", "/privacy.html", "/terms.html", "/press.html"].map((p) =>
-  entry(`${BASE}${p}`, fixed[p])
-);
+// Fixed pages: the core four, plus any other page listed in fixedPageLastmod (e.g. /levels/).
+const fixedPaths = [...new Set(["/", "/privacy.html", "/terms.html", "/press.html", ...Object.keys(fixed)])];
+const entries = fixedPaths.map((p) => entry(`${BASE}${p}`, fixed[p]));
 for (const t of seo.themes) {
   if (t.status === "live") entries.push(entry(`${BASE}${pattern.replace("{slug}", t.slug)}`, t.lastmod));
 }
