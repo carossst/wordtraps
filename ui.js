@@ -1627,6 +1627,24 @@ void function () {
           break;
 
 
+        case "open-levels": {
+          // Free path after the free games: the A1 level (practice, exam, certificate) on /levels/.
+          const levelsUrl = String(self.config?.levelsPath?.pageUrl || "").trim();
+          if (!levelsUrl) break;
+          try {
+            if (window.WT_Analytics && typeof window.WT_Analytics.trackFunnel === "function") {
+              window.WT_Analytics.trackFunnel(
+                "levels_click",
+                window.WT_Analytics.inferUiContext(self, {
+                  from_state: String(self.state || "").trim().toLowerCase() || "other"
+                })
+              );
+            }
+          } catch (_) { /* silent */ }
+          window.location.href = levelsUrl;
+          break;
+        }
+
         case "checkout-early":
           self.checkout("EARLY");
           break;
@@ -3835,6 +3853,7 @@ void function () {
     const body = fillTemplate(String(block.freeLimitReachedBody || "").trim(), mergedVars);
     const cta = String(block.freeLimitReachedCta || "").trim();
     const close = String(block.freeLimitReachedClose || "").trim();
+    const levelsCta = this.config?.levelsPath?.enabled ? String(block.freeLimitLevelsCta || "").trim() : "";
 
     if (!title || !body || typeof this.openModal !== "function") return false;
 
@@ -3842,7 +3861,8 @@ void function () {
       <p class="wt-text-preline">${escapeHtml(body)}</p>
       <div class="wt-actions">
         ${cta ? `<button class="wt-btn wt-btn--primary" data-action="open-paywall">${escapeHtml(cta)}</button>` : ``}
-        ${close ? `<button class="wt-btn wt-btn--secondary" data-action="close-modal">${escapeHtml(close)}</button>` : ``}
+        ${levelsCta ? `<button class="wt-btn wt-btn--secondary" data-action="open-levels">${escapeHtml(levelsCta)}</button>` : ``}
+        ${close ? `<button class="wt-btn wt-btn--${levelsCta ? "ghost" : "secondary"}" data-action="close-modal">${escapeHtml(close)}</button>` : ``}
       </div>
     `;
 
@@ -7297,6 +7317,23 @@ ${(() => {
 
      ${"" /* F4: secondary paywall CTA removed (primary handles exhausted state) */}
 
+      ${(() => {
+        // Levels path (A1 free): visible from home, stronger once the free games are used up.
+        if (!cfg?.levelsPath?.enabled) return ``;
+        let bal = null;
+        if (this.storage && typeof this.storage.getRunsBalance === "function") {
+          try { bal = Number(this.storage.getRunsBalance()); } catch (_) { bal = null; }
+        }
+        const used = Number.isFinite(bal) && bal <= 0;
+        const label = String((used ? landing.levelsCtaAfterFree : landing.levelsCta) || "").trim();
+        if (!label) return ``;
+        return `
+    <button class="wt-btn wt-btn--${used ? "secondary" : "ghost"}" data-action="open-levels">
+      ${escapeHtml(label)}
+    </button>
+  `;
+      })()}
+
       ${((this._runtime && this._runtime.contentLoading === true)
         ? (() => {
           const msg = String(this.wording?.ui?.contentLoadingToast || "").trim();
@@ -7779,9 +7816,28 @@ ${(() => {
         primaryLabel = runBonusPrimaryLabel;
         secondaryAction = runsExhausted ? "open-paywall" : "start-run";
         secondaryLabel = runsExhausted ? String(upgradeCta || "").trim() : String(runPlayAgain || "").trim();
+      } else if (runsExhausted) {
+        // Free games used up: fixing mistakes first when possible, else the free A1 level path;
+        // the paid unlock stays one tap away (secondary here, and in the bridge block below).
+        const levelsLabel = String(end.levelsFreeCta || "").trim();
+        if (canPractice) {
+          primaryAction = "start-practice";
+          primaryLabel = String(practiceCta || "").trim();
+        } else if (levelsLabel && cfg?.levelsPath?.enabled) {
+          primaryAction = "open-levels";
+          primaryLabel = levelsLabel;
+          if (ctx) ctx.levelsShown = true;
+        } else {
+          primaryAction = "open-paywall";
+          primaryLabel = String(upgradeCta || "").trim();
+        }
+        if (primaryAction !== "open-paywall") {
+          secondaryAction = "open-paywall";
+          secondaryLabel = String(upgradeCta || "").trim();
+        }
       } else {
-        primaryAction = runsExhausted ? "open-paywall" : "start-run";
-        primaryLabel = runsExhausted ? String(upgradeCta || "").trim() : String(runPlayAgain || "").trim();
+        primaryAction = "start-run";
+        primaryLabel = String(runPlayAgain || "").trim();
         if (canPractice) {
           secondaryAction = "start-practice";
           secondaryLabel = String(practiceCta || "").trim();
@@ -8607,7 +8663,7 @@ ${(() => {
       freeRunMessage,
       runPoolCompleteLine2Tpl
     });
-    const endActionsHtml = buildEndActionsHtml({
+    const endActionsCtx = {
       storage: this.storage,
       w,
       cfg,
@@ -8633,7 +8689,25 @@ ${(() => {
       poolCompleteCelebration,
       runLensBonusPrimaryTpl,
       runLensTpl
-    });
+    };
+    const endActionsHtml = buildEndActionsHtml(endActionsCtx);
+
+    // Free games used up: the A1 level path is free (practice, exam, certificate). Offer it here
+    // unless the main buttons already do.
+    const levelsBridgeHtml = (() => {
+      if (!isRun || !runsExhausted || endActionsCtx.levelsShown || !cfg?.levelsPath?.enabled) return ``;
+      const line = String(end.levelsFreeLine || "").trim();
+      const label = String(end.levelsFreeCta || "").trim();
+      if (!line || !label) return ``;
+      return `
+          <div>
+            <p class="wt-muted">${escapeHtml(line)}</p>
+            <div class="wt-actions">
+              <button class="wt-btn wt-btn--secondary" data-action="open-levels">${escapeHtml(label)}</button>
+            </div>
+          </div>
+        `;
+    })();
 
     // Email signup (Kit form). Off until WT_CONFIG.newsletter.formAction.en is set.
     const newsletterLinkHtml = (() => {
@@ -8686,6 +8760,7 @@ ${(() => {
   </div>
 
   ${paywallBridgeHtml}
+  ${levelsBridgeHtml}
 
   ${chestHintText ? `<p class="wt-muted">${escapeHtml(chestHintText)}</p>` : ``}
 

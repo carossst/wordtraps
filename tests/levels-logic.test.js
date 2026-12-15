@@ -128,8 +128,52 @@ describe("CEFR levels path (v3.7.0)", () => {
       levels: { A1: { bestExam: "x", knownIds: "no" }, Z9: {} }
     });
     expect(p.name).toBe("");
-    expect(p.levels.A1).toEqual({ bestExam: 0, passedAt: "", knownIds: [] });
+    expect(p.levels.A1).toEqual({
+      bestExam: 0,
+      passedAt: "",
+      knownIds: [],
+      lastExamIds: []
+    });
     expect(p.levels.Z9).toBeUndefined();
+  });
+
+  it("leans a retried exam on cards that were not in the last one", () => {
+    const api = L();
+    let overlap = 0;
+    const runs = 200;
+    for (let i = 0; i < runs; i++) {
+      const first = api.buildExam(items, "A1", cfg, seeded(i + 1));
+      const ids = first.map((it) => it.id);
+      const second = api.buildExam(items, "A1", cfg, seeded(i + 1001), ids);
+      expect(second.length).toBe(20);
+      expect(second.filter((it) => it.correctAnswer).length).toBe(10);
+      overlap += second.filter((it) => ids.includes(it.id)).length;
+    }
+    // Without avoidIds two A1 exams share about 10 cards; with it, clearly fewer.
+    expect(overlap / runs).toBeLessThan(7);
+  });
+
+  it("remembers the last exam's cards per level and keeps them through a reload", () => {
+    const api = L();
+    const p = api.emptyProgress();
+    api.rememberExamCards(p, "A1", [3, "4", "x"]);
+    expect(api.lastExamIds(p, "A1")).toEqual([3, 4]);
+    const back = api.sanitizeProgress(JSON.parse(JSON.stringify(p)));
+    expect(api.lastExamIds(back, "A1")).toEqual([3, 4]);
+    expect(api.lastExamIds(back, "B1")).toEqual([]);
+  });
+
+  it("gives everyone the same 5 traps on a given day, mixed, and new ones the next day", () => {
+    const api = L();
+    const a = api.buildDaily(items, "2026-12-15", cfg, 5);
+    const b = api.buildDaily(items, "2026-12-15", cfg, 5);
+    const c = api.buildDaily(items, "2026-12-16", cfg, 5);
+    expect(a.length).toBe(5);
+    expect(a.map((it) => it.id)).toEqual(b.map((it) => it.id));
+    expect(a.map((it) => it.id)).not.toEqual(c.map((it) => it.id));
+    const same = a.filter((it) => it.correctAnswer).length;
+    expect(same === 2 || same === 3).toBe(true);
+    expect(api.longestRun(a)).toBeLessThanOrEqual(2);
   });
 
   it("has a crawlable levels page linked from the home page, the sitemap and llms.txt", () => {

@@ -37,6 +37,10 @@ Just a decision: **is this actually correct, or not?**
   (A1 to C1): practice, a 20-card exam (16/20 to pass) and a printable Word Traps certificate.
   A1 is free; A2 to C1 need Full access and the previous level passed. C1 shows "coming soon"
   until it has 10 same + 10 different cards. Logic: `levels-logic.js`; UI: `levels.js`.
+* Since v3.8.0: "Today's 5 traps" on `/levels/` (same 5 cards for everyone each day, seeded by
+  the date, free, shareable, `/levels/?start=daily`); exams give no per-card answer (all at the
+  end) and a retry leans on cards not in the last exam; certificate share button and next-level
+  step; after the free games, the free A1 path is offered next to Full access.
 
 All linguistic content is loaded from `content.json`.
 
