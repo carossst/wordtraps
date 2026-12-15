@@ -9,7 +9,7 @@ const content = JSON.parse(
 );
 const byId = new Map(content.items.map((it) => [it.id, it]));
 
-describe("contested answers reviewed by Caro (3.8.1)", () => {
+describe("contested answers reviewed by Caro (3.8.2)", () => {
   it("switches the 8 shared-meaning pairs to same meaning", () => {
     for (const id of [91, 99, 237, 241, 271, 275, 279, 285]) {
       const it = byId.get(id);

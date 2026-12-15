@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.8.1",
+    version: "3.8.2",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -527,7 +527,7 @@
       // Must match leaderboard-worker/src/content-key.js (LEADERBOARD_CONTENT_VERSION)
       // and content.json `version`. Regenerate the key after changing this:
       //   npm run generate:leaderboard-key
-      contentVersion: "3.8.1-release-400",
+      contentVersion: "3.8.2-release-400",
       nicknameMinLen: 3,
       nicknameMaxLen: 24,
       nicknameRegexSource: "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{2,23}$",
