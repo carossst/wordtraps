@@ -1,9 +1,9 @@
 {
-  "version": "3.8.2-release-400",
-  "totalItems": 400,
+  "version": "3.9.0-release-412",
+  "totalItems": 412,
   "breakdown": {
-    "falseItems": 201,
-    "trueItems": 199
+    "falseItems": 204,
+    "trueItems": 208
   },
   "items": [
     {
@@ -124,7 +124,9 @@
       "explanationShort": "monnaie (FR) = coins, change, or currency in circulation.\nmoney (EN) = money in general, including cash or wealth.\nFrench counts the change; English counts the wealth.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Tu as de la monnaie pour le parking ?",
+      "usageEn": "Do you have change for the parking?"
     },
     {
       "id": 13,
@@ -296,7 +298,9 @@
       "explanationShort": "travail (FR) = work or labour.\ntravel (EN) = going on a journey.\nFrench works; English moves.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Je vais au travail en bus.",
+      "usageEn": "I go to work by bus."
     },
     {
       "id": 30,
@@ -326,7 +330,9 @@
       "explanationShort": "chat (FR) = a cat.\nchat (EN) = an online written conversation.\nFrench purrs; English messages.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Mon chat dort sur le canapé.",
+      "usageEn": "My cat is sleeping on the sofa."
     },
     {
       "id": 33,
@@ -476,7 +482,9 @@
       "explanationShort": "rester (FR) = to stay or remain somewhere.\nrest (EN) = to relax or stop working.\nFrench stays; English relaxes.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Je reste à la maison ce soir.",
+      "usageEn": "I'm staying at home tonight."
     },
     {
       "id": 48,
@@ -576,7 +584,9 @@
       "explanationShort": "pain (FR) = bread.\npain (EN) = physical or emotional suffering.\nSame spelling, totally different meaning.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "J'achète du pain à la boulangerie.",
+      "usageEn": "I buy bread at the bakery."
     },
     {
       "id": 58,
@@ -586,7 +596,9 @@
       "explanationShort": "sale (FR) = dirty, filthy.\nsale (EN) = a discount event, or the act of selling.\nUnrelated roots: French from Frankish (dirty), English from Old Norse (selling).",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Mes chaussures sont sales.",
+      "usageEn": "My shoes are dirty."
     },
     {
       "id": 59,
@@ -596,7 +608,9 @@
       "explanationShort": "table (FR) = table, the furniture.\ntable (EN) = the same piece of furniture.\nSame word, but English says it more like TAY-b'l; French keeps the final syllable clearer.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le dîner est sur la table.",
+      "usageEn": "Dinner is on the table."
     },
     {
       "id": 60,
@@ -606,7 +620,9 @@
       "explanationShort": "orange (FR) = the fruit and the colour.\norange (EN) = the same fruit and colour.\nA safe transparent word, with stress on the first syllable in English: OR-inj.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Gastronomie"
+      "category": "Gastronomie",
+      "usageFr": "Je mange une orange.",
+      "usageEn": "I'm eating an orange."
     },
     {
       "id": 61,
@@ -616,7 +632,9 @@
       "explanationShort": "chocolat (FR) = chocolate.\nchocolate (EN) = the same cacao-based food.\nThe spelling stays close, but English often compresses the middle: CHOK-lut.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Gastronomie"
+      "category": "Gastronomie",
+      "usageFr": "Elle adore le chocolat noir.",
+      "usageEn": "She loves dark chocolate."
     },
     {
       "id": 62,
@@ -626,7 +644,9 @@
       "explanationShort": "fruit (FR) = fruit.\nfruit (EN) = fruit.\nPerfectly transparent, but pronunciation changes: English sounds like FROOT, not a French-style 'frui'.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Gastronomie"
+      "category": "Gastronomie",
+      "usageFr": "Je mange un fruit le matin.",
+      "usageEn": "I eat a piece of fruit in the morning."
     },
     {
       "id": 63,
@@ -636,7 +656,9 @@
       "explanationShort": "restaurant (FR) = a place where meals are served.\nrestaurant (EN) = the same place.\nBorrowed from French, but English usually pronounces the final consonant more clearly.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Gastronomie"
+      "category": "Gastronomie",
+      "usageFr": "On dîne au restaurant samedi.",
+      "usageEn": "We're having dinner at a restaurant on Saturday."
     },
     {
       "id": 64,
@@ -646,7 +668,9 @@
       "explanationShort": "zoo (FR) = zoo.\nzoo (EN) = zoo.\nA fully international word. In English, stretch the 'oo' sound like a long French 'ou'.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Les enfants vont au zoo.",
+      "usageEn": "The children are going to the zoo."
     },
     {
       "id": 65,
@@ -656,7 +680,9 @@
       "explanationShort": "appartement (FR) = an apartment.\napartment (EN) = a residential unit in a building.\nVery close, but English drops the French '-e-ment' feel; in UK English, 'flat' is also common.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Mon appartement est au troisième étage.",
+      "usageEn": "My apartment is on the third floor."
     },
     {
       "id": 66,
@@ -726,7 +752,9 @@
       "explanationShort": "important (FR) = important.\nimportant (EN) = important.\nSame meaning, different rhythm: English avoids the French nasal ending and stresses the middle.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "C'est un rendez-vous important.",
+      "usageEn": "It's an important appointment."
     },
     {
       "id": 73,
@@ -736,7 +764,9 @@
       "explanationShort": "possible (FR) = possible.\npossible (EN) = possible.\nThe '-ible' ending is a useful bridge; English stress is on the first syllable: POS-si-b'l.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "C'est possible demain ?",
+      "usageEn": "Is tomorrow possible?"
     },
     {
       "id": 74,
@@ -746,7 +776,9 @@
       "explanationShort": "impossible (FR) = impossible.\nimpossible (EN) = impossible.\nThe negative prefix 'im-' works the same way in both languages. One pattern, many useful words.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Ce soir, c'est impossible.",
+      "usageEn": "Tonight is impossible."
     },
     {
       "id": 75,
@@ -756,7 +788,9 @@
       "explanationShort": "excellent (FR) = excellent.\nexcellent (EN) = excellent.\nSame written form, but English strongly stresses the first syllable: EK-suh-lent.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Ce gâteau est excellent !",
+      "usageEn": "This cake is excellent!"
     },
     {
       "id": 76,
@@ -786,7 +820,9 @@
       "explanationShort": "taxi (FR) = taxi.\ntaxi (EN) = taxi.\nThe meaning travels everywhere. In English, the stress is on the first syllable: TAK-see.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Je prends un taxi pour la gare.",
+      "usageEn": "I'm taking a taxi to the station."
     },
     {
       "id": 79,
@@ -796,7 +832,9 @@
       "explanationShort": "bus (FR) = bus.\nbus (EN) = bus.\nSame everyday word, but the English vowel sounds like 'uh' or 'bus' in 'but,' not the French 'u'.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le bus arrive dans cinq minutes.",
+      "usageEn": "The bus arrives in five minutes."
     },
     {
       "id": 80,
@@ -806,7 +844,9 @@
       "explanationShort": "menu (FR) = menu.\nmenu (EN) = menu.\nBorrowed from French. English often adds a small 'y' sound before the final vowel: MEN-yoo.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Gastronomie"
+      "category": "Gastronomie",
+      "usageFr": "Le menu est en anglais ?",
+      "usageEn": "Is the menu in English?"
     },
     {
       "id": 81,
@@ -816,7 +856,9 @@
       "explanationShort": "animal (FR) = animal.\nanimal (EN) = animal.\nSame spelling and meaning. English stresses the first syllable: AN-i-m'l.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le chien est mon animal préféré.",
+      "usageEn": "The dog is my favourite animal."
     },
     {
       "id": 82,
@@ -826,7 +868,9 @@
       "explanationShort": "musique (FR) = music.\nmusic (EN) = music.\nThe French '-ique' often becomes English '-ic'. Meaning stays aligned; spelling gets shorter.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "J'écoute de la musique dans le train.",
+      "usageEn": "I listen to music on the train."
     },
     {
       "id": 83,
@@ -846,7 +890,9 @@
       "explanationShort": "minute (FR) = a minute of time.\nminute (EN) = a minute of time.\nSame time word. Extra trap: English 'minute' pronounced my-NYOOT is an adjective meaning very small.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Attends une minute, s'il te plaît.",
+      "usageEn": "Wait a minute, please."
     },
     {
       "id": 85,
@@ -856,7 +902,9 @@
       "explanationShort": "seconde (FR) = a second of time, or second position.\nsecond (EN) = the same time unit or position.\nFrench adds a final '-e'; English stops at the 'd'.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le train part dans trente secondes.",
+      "usageEn": "The train leaves in thirty seconds."
     },
     {
       "id": 86,
@@ -886,7 +934,9 @@
       "explanationShort": "normal (FR) = normal.\nnormal (EN) = normal.\nZero difference in meaning. English stresses the first syllable: NOR-m'l.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "C'est normal d'être fatigué le lundi.",
+      "usageEn": "It's normal to be tired on Mondays."
     },
     {
       "id": 89,
@@ -1076,7 +1126,9 @@
       "explanationShort": "garage means the same in both languages: a place for parking or repairing vehicles.\nPronunciation varies in English, especially between British and American accents, but the meaning stays aligned.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "La voiture est au garage.",
+      "usageEn": "The car is in the garage."
     },
     {
       "id": 108,
@@ -1086,7 +1138,9 @@
       "explanationShort": "touriste (FR) = tourist (EN), the same traveller.\nPattern to remember: French -iste often becomes English -ist.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Il y a beaucoup de touristes à Paris en été.",
+      "usageEn": "There are lots of tourists in Paris in summer."
     },
     {
       "id": 109,
@@ -1136,7 +1190,9 @@
       "explanationShort": "pet (FR) = a fart, gas released from the body.\npet (EN) = a domesticated animal kept for companionship.\nFlatulence in French; furry friend in English.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le bébé a fait un petit pet.",
+      "usageEn": "The baby made a little fart."
     },
     {
       "id": 114,
@@ -1166,7 +1222,9 @@
       "explanationShort": "massage means massage in both languages.\nEnglish often keeps a French-like ending and stresses the last part of the word.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Je réserve un massage pour samedi.",
+      "usageEn": "I'm booking a massage for Saturday."
     },
     {
       "id": 117,
@@ -1176,7 +1234,9 @@
       "explanationShort": "surprise means surprise in both languages.\nIn English, the final -se sounds like z, and the r is usually pronounced in rhotic accents.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "J'ai une surprise pour toi.",
+      "usageEn": "I have a surprise for you."
     },
     {
       "id": 118,
@@ -1186,7 +1246,9 @@
       "explanationShort": "concert means a live musical performance in both languages.\nIn English, the noun usually stresses the first syllable, and the final t is pronounced.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "On va au concert vendredi soir.",
+      "usageEn": "We're going to the concert on Friday night."
     },
     {
       "id": 119,
@@ -1196,7 +1258,9 @@
       "explanationShort": "effort means effort in both languages.\nThe useful detail is stress: English puts the weight at the start of the word.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Encore un petit effort !",
+      "usageEn": "Just a little more effort!"
     },
     {
       "id": 120,
@@ -1266,7 +1330,9 @@
       "explanationShort": "train is fully transparent in writing and meaning.\nPronunciation trap: English has no French nasal sound here; say a clear 'ay' sound, as in trayn.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le train pour Lyon est en retard.",
+      "usageEn": "The train to Lyon is late."
     },
     {
       "id": 127,
@@ -1296,7 +1362,9 @@
       "explanationShort": "The French suffix -iste becomes the shorter English -ist. Same role: someone who creates art. English stresses the first syllable: AR-tist.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Ma sœur est une artiste.",
+      "usageEn": "My sister is an artist."
     },
     {
       "id": 130,
@@ -1316,7 +1384,9 @@
       "explanationShort": "blanc (FR) = white, the colour.\nblank (EN) = empty, unmarked, or without content.\nBoth from a Germanic root meaning bright or shining, but one became a colour and the other an absence.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Je porte une chemise blanche.",
+      "usageEn": "I'm wearing a white shirt."
     },
     {
       "id": 132,
@@ -1366,7 +1436,9 @@
       "explanationShort": "Same spelling and same meaning. The oral trap is stress: English puts the weight at the start, as in SY-lence.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Silence, s'il vous plaît !",
+      "usageEn": "Silence, please!"
     },
     {
       "id": 137,
@@ -1376,7 +1448,9 @@
       "explanationShort": "An international word from Italian, with the same meaning in both languages. English usually stresses the middle: pi-A-no.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Il joue du piano tous les jours.",
+      "usageEn": "He plays the piano every day."
     },
     {
       "id": 138,
@@ -1386,7 +1460,9 @@
       "explanationShort": "Identical in writing and meaning. English stretches the ending and says it more like RAY-dee-oh.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "J'écoute la radio dans la voiture.",
+      "usageEn": "I listen to the radio in the car."
     },
     {
       "id": 139,
@@ -1396,7 +1472,9 @@
       "explanationShort": "The accent disappears in English, but the meaning stays the same. Both languages shorten it the same way: telephone becomes phone.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Mon téléphone n'a plus de batterie.",
+      "usageEn": "My phone has no battery left."
     },
     {
       "id": 140,
@@ -1466,7 +1544,9 @@
       "explanationShort": "village = a small rural settlement, smaller than a town.\nFrom Old French, both name the same type of community.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Mes grands-parents habitent dans un petit village.",
+      "usageEn": "My grandparents live in a small village."
     },
     {
       "id": 147,
@@ -1496,7 +1576,9 @@
       "explanationShort": "parc = a public green space, or an enclosed area like a theme park.\nFrom Old French, both kept the recreational outdoor meaning.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "On pique-nique au parc.",
+      "usageEn": "We're having a picnic in the park."
     },
     {
       "id": 150,
@@ -1506,7 +1588,9 @@
       "explanationShort": "océan = a vast body of saltwater covering much of the Earth.\nNamed after the Greek titan Okeanos, who personified the world-encircling river.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "L'océan est froid en juin.",
+      "usageEn": "The ocean is cold in June."
     },
     {
       "id": 151,
@@ -1626,7 +1710,9 @@
       "explanationShort": "pull (FR) = a sweater or jumper.\npull (EN) = to draw something toward you.\nFrench wears it; English tugs it.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Mets ton pull, il fait froid.",
+      "usageEn": "Put your sweater on, it's cold."
     },
     {
       "id": 163,
@@ -1656,7 +1742,9 @@
       "explanationShort": "robe (FR) = a dress worn by women.\nrobe (EN) = a gown or bathrobe.\nFrench means a dress; English means a robe or gown.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Elle porte une robe rouge.",
+      "usageEn": "She's wearing a red dress."
     },
     {
       "id": 166,
@@ -1686,7 +1774,9 @@
       "explanationShort": "page = a leaf of a book, document, or website.\nFrom Latin 'pagina,' both kept the written surface meaning.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Lis la page dix.",
+      "usageEn": "Read page ten."
     },
     {
       "id": 169,
@@ -1696,7 +1786,9 @@
       "explanationShort": "route = a road or path taken to reach a destination.\nFrom Latin 'rupta via' (broken path, a road cleared through terrain), both describe a travel way.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "La route est longue jusqu'à Nice.",
+      "usageEn": "The road to Nice is long."
     },
     {
       "id": 170,
@@ -1766,7 +1858,9 @@
       "explanationShort": "guitare = a stringed instrument played by plucking or strumming.\nThe word travelled from Arabic 'qitara' through Spanish and French to English, unchanged in meaning.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Il apprend la guitare.",
+      "usageEn": "He's learning the guitar."
     },
     {
       "id": 177,
@@ -1786,7 +1880,9 @@
       "explanationShort": "cinéma = a movie theatre, or the film industry as a whole.\nShort for 'cinématographe,' invented by the Lumière brothers in Lyon in 1895.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "On va au cinéma ce soir ?",
+      "usageEn": "Shall we go to the cinema tonight?"
     },
     {
       "id": 179,
@@ -1846,7 +1942,9 @@
       "explanationShort": "slip (FR) = briefs or underwear.\nslip (EN) = to slide or make a mistake.\nFrench puts it on; English loses balance.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "J'achète des slips pour mon fils.",
+      "usageEn": "I'm buying briefs for my son."
     },
     {
       "id": 185,
@@ -1886,7 +1984,9 @@
       "explanationShort": "décembre = the twelfth and final month of the year.\nFrom Latin 'decem' (ten): it was the tenth month in the old Roman calendar before January and February were added.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Noël est en décembre.",
+      "usageEn": "Christmas is in December."
     },
     {
       "id": 189,
@@ -1946,7 +2046,9 @@
       "explanationShort": "bague (FR) = a ring worn on a finger.\nbag (EN) = a container used to carry items.\nFrench wears rings; English carries bags.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Il m'a offert une bague.",
+      "usageEn": "He gave me a ring."
     },
     {
       "id": 195,
@@ -1966,7 +2068,9 @@
       "explanationShort": "festival = a large public event centred on music, film, or culture.\nFrom Latin 'festivalis,' both name the same joyful public gatherings.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Le festival de Cannes est en mai.",
+      "usageEn": "The Cannes festival is in May."
     },
     {
       "id": 197,
@@ -1986,7 +2090,9 @@
       "explanationShort": "ambulance = an emergency vehicle that transports patients to hospital.\nFrom French 'hôpital ambulant' (mobile hospital), the word was born on Napoleonic battlefields.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "L'ambulance arrive.",
+      "usageEn": "The ambulance is coming."
     },
     {
       "id": 199,
@@ -2420,7 +2526,9 @@
       "explanationShort": "balle (FR) = a small ball (une balle de tennis).\nball (EN) = a ball.\nSame meaning. In French, a large ball is usually un ballon, and une balle can also be a bullet.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Il lance la balle au chien.",
+      "usageEn": "He throws the ball to the dog."
     },
     {
       "id": 242,
@@ -2500,7 +2608,9 @@
       "explanationShort": "bureau (FR) = an office, desk, or department.\nbureau (EN) = a chest of drawers or an agency.\nFrench is where you work; English can be furniture.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Business"
+      "category": "Business",
+      "usageFr": "Je suis au bureau jusqu'à 18 heures.",
+      "usageEn": "I'm at the office until 6 pm."
     },
     {
       "id": 250,
@@ -2704,7 +2814,9 @@
       "explanationShort": "baskets (FR) = sneakers or trainers.\nbaskets (EN) = containers used for carrying or holding things.\nFrench goes on your feet; English holds objects.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "J'ai des baskets neuves.",
+      "usageEn": "I have new sneakers."
     },
     {
       "id": 270,
@@ -2956,7 +3068,9 @@
       "explanationShort": "footing (FR) = jogging or a run.\nfooting (EN) = a base, foundation, or financial standing.\nFrench runs; English stands on a base.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Je fais un footing tous les matins.",
+      "usageEn": "I go for a run every morning."
     },
     {
       "id": 295,
@@ -2986,7 +3100,9 @@
       "explanationShort": "sweat (FR) = a sweatshirt.\nsweat (EN) = perspiration.\nFrench wears it; English produces it.",
       "tag": "false_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Il porte un sweat gris.",
+      "usageEn": "He's wearing a grey sweatshirt."
     },
     {
       "id": 298,
@@ -3296,7 +3412,9 @@
       "explanationShort": "A perfect twin: an option is a possible choice in both languages. English pronounces it with an open first sound: OP-shun.",
       "tag": "true_friend",
       "level": "A1",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "usageFr": "Tu as deux options.",
+      "usageEn": "You have two options."
     },
     {
       "id": 329,
@@ -4017,6 +4135,150 @@
       "tag": "true_friend",
       "level": "B2",
       "category": "Business"
+    },
+    {
+      "id": 401,
+      "termFr": "paradigme",
+      "termEn": "paradigm",
+      "correctAnswer": true,
+      "explanationShort": "French -igme becomes English -igm. Same meaning: a model or way of thinking. A paradigm shift is un changement de paradigme. English says PA-ruh-dime.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Le télétravail a changé le paradigme du bureau.",
+      "usageEn": "Remote work changed the office paradigm."
+    },
+    {
+      "id": 402,
+      "termFr": "exacerber",
+      "termEn": "exacerbate",
+      "correctAnswer": true,
+      "explanationShort": "French -er becomes English -ate. Same meaning: to make a problem, a tension, or a pain worse.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Ces retards ont exacerbé les tensions dans l'équipe.",
+      "usageEn": "These delays made the tensions in the team worse."
+    },
+    {
+      "id": 403,
+      "termFr": "corroborer",
+      "termEn": "corroborate",
+      "correctAnswer": true,
+      "explanationShort": "French -er becomes English -ate. Same meaning: to confirm a statement with more evidence. Common in law, journalism, and research.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Deux témoins corroborent sa version.",
+      "usageEn": "Two witnesses corroborate his account."
+    },
+    {
+      "id": 404,
+      "termFr": "éphémère",
+      "termEn": "ephemeral",
+      "correctAnswer": true,
+      "explanationShort": "Same meaning: short-lived, lasting only a moment. English adds -al and drops the accents. Used for trends, art, and social media stories.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Cette mode est éphémère.",
+      "usageEn": "This trend is short-lived."
+    },
+    {
+      "id": 405,
+      "termFr": "fallacieux",
+      "termEn": "fallacious",
+      "correctAnswer": true,
+      "explanationShort": "French -eux often becomes English -ous. Same meaning: misleading or based on a false argument. Un prétexte fallacieux is a fallacious pretext.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Il a refusé sous un prétexte fallacieux.",
+      "usageEn": "He refused on a misleading pretext."
+    },
+    {
+      "id": 406,
+      "termFr": "magnanime",
+      "termEn": "magnanimous",
+      "correctAnswer": true,
+      "explanationShort": "Same meaning: generous and forgiving, especially toward a rival or someone who did wrong. English adds -ous.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Elle a été magnanime après sa victoire.",
+      "usageEn": "She was magnanimous after her win."
+    },
+    {
+      "id": 407,
+      "termFr": "dichotomie",
+      "termEn": "dichotomy",
+      "correctAnswer": true,
+      "explanationShort": "French -ie becomes English -y. Same meaning: a sharp split between two opposite things. The ch sounds like k in both languages.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Il refuse la dichotomie entre travail et plaisir.",
+      "usageEn": "He rejects the dichotomy between work and pleasure."
+    },
+    {
+      "id": 408,
+      "termFr": "inéluctable",
+      "termEn": "ineluctable",
+      "correctAnswer": true,
+      "explanationShort": "Same meaning: impossible to avoid. The word is rare and formal in English; inevitable is far more common in everyday speech.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Ce changement semble inéluctable.",
+      "usageEn": "This change seems inevitable."
+    },
+    {
+      "id": 409,
+      "termFr": "laconique",
+      "termEn": "laconic",
+      "correctAnswer": true,
+      "explanationShort": "French -ique becomes English -ic. Same meaning: using very few words. Une réponse laconique is a laconic reply.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Il m'a envoyé une réponse laconique.",
+      "usageEn": "He sent me a very short reply."
+    },
+    {
+      "id": 410,
+      "termFr": "versatile",
+      "termEn": "versatile",
+      "correctAnswer": false,
+      "explanationShort": "versatile (FR) = fickle, changing opinion or mood easily.\nversatile (EN) = adaptable, good at many different things.\nFrench is a criticism; English is a compliment.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "L'opinion publique est versatile.",
+      "usageEn": "Public opinion is fickle."
+    },
+    {
+      "id": 411,
+      "termFr": "ostensiblement",
+      "termEn": "ostensibly",
+      "correctAnswer": false,
+      "explanationShort": "ostensiblement (FR) = openly, in a way meant to be seen.\nostensibly (EN) = apparently or supposedly, though maybe not really.\nFrench shows on purpose; English doubts the stated reason.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Il a regardé sa montre ostensiblement.",
+      "usageEn": "He looked at his watch so everyone would see."
+    },
+    {
+      "id": 412,
+      "termFr": "rétribution",
+      "termEn": "retribution",
+      "correctAnswer": false,
+      "explanationShort": "rétribution (FR) = payment for work done.\nretribution (EN) = punishment or revenge for a wrong.\nFrench pays you; English punishes you.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "La rétribution des stagiaires est fixée par contrat.",
+      "usageEn": "Interns' pay is set by contract."
     }
   ]
 }
