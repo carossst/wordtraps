@@ -115,7 +115,7 @@
       }
     },
 
-    // Progression levels
+    // Progression badges (shown to players as "badges", so "level" means only CEFR A1..C1)
     // - No default badge before phase 1 is completed
     // - Levels are permanent once unlocked
     // - Unlocks are phase-gated:
@@ -855,11 +855,11 @@
     },
 
     levels: {
-      modalTitle: "Levels",
+      modalTitle: "Badges",
       placeholder: "",
-      openDetailsAria: "Open level details",
-      unlockKicker: "New level",
-      reachedTemplate: "You reached {label}.",
+      openDetailsAria: "Open badge details",
+      unlockKicker: "New badge",
+      reachedTemplate: "You earned {label}.",
       currentLabel: "Current",
       unlockedByLabel: "",
       nextLabel: "Next",
@@ -867,7 +867,7 @@
       progressionLabel: "Path",
       noLevelTitle: "Locked",
       noLevelBody: "Finish your first full pass.",
-      maxLevelBody: "You reached the top level.",
+      maxLevelBody: "You earned the top badge.",
       currentPill: "Current",
       unlockedPill: "Unlocked",
       lockedPill: "Locked",
@@ -877,15 +877,15 @@
           unlock: "Finish your first full pass."
         },
         2: {
-          label: "CONVERSATIONAL-LEVEL",
+          label: "MISTAKE FIXER",
           unlock: "Clear all active mistakes."
         },
         3: {
-          label: "FLUENT-LEVEL",
+          label: "HIGH FOCUS",
           unlock: "Build a High Focus deck of 16+ and post a 70%+ run."
         },
         4: {
-          label: "NATIVE-LEVEL",
+          label: "TRAP MASTER",
           unlock: "Build a High Focus deck of 50+ and post an 85%+ run."
         }
       }
