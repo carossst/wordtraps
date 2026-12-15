@@ -300,7 +300,9 @@ void function () {
       termFr: String(it.termFr || "").trim(),
       termEn: String(it.termEn || "").trim(),
       correctAnswer: (it.correctAnswer === true || it.correctAnswer === false) ? it.correctAnswer : null,
-      explanationShort: String(it.explanationShort || it.explanation || "").trim()
+      explanationShort: String(it.explanationShort || it.explanation || "").trim(),
+      usageFr: String(it.usageFr || "").trim(),
+      usageEn: String(it.usageEn || "").trim()
     };
   }
 
@@ -7505,7 +7507,7 @@ ${(() => {
   }
 
   function buildEndMistakesRecap(ctx) {
-    const { isRun, isPractice, isBonus, lastRun, maxChances, bonusW, practiceW, end, runtime, cfg, vars } = ctx;
+    const { isRun, isPractice, isBonus, lastRun, maxChances, bonusW, practiceW, end, runtime, cfg, vars, usageLabel } = ctx;
     if (!isRun && !isPractice && !isBonus) return "";
 
     const rawIds = Array.isArray(lastRun.mistakeIds) ? lastRun.mistakeIds : [];
@@ -7545,7 +7547,10 @@ ${(() => {
       const expl = String(t.explanationShort || "").trim();
       const pairHtml = `<span class="wt-mistake-pair">${escapeHtml(fr)} (FR) ${rel} ${escapeHtml(en)} (EN)</span>`;
       const explHtml = expl ? `<span class="wt-mistake-expl">${formatExplanationForDisplay(expl, cfg)}</span>` : "";
-      items.push(`<div class="wt-mistake-item">${pairHtml}${explHtml}</div>`);
+      const usageHtml = (t.usageFr && t.usageEn && usageLabel)
+        ? `<span class="wt-mistake-usage">${escapeHtml(usageLabel)} <span lang="fr">${escapeHtml(t.usageFr)}</span> <span lang="en">(${escapeHtml(t.usageEn)})</span></span>`
+        : "";
+      items.push(`<div class="wt-mistake-item">${pairHtml}${explHtml}${usageHtml}</div>`);
     }
 
     const openAttr = (vars && Number(vars.backlog) > 0) ? " open" : "";
@@ -8480,7 +8485,8 @@ ${(() => {
       end,
       runtime: this._runtime,
       cfg,
-      vars
+      vars,
+      usageLabel: String(this.wording?.system?.usageLabel || "").trim()
     });
 
     const poolCompleteCelebration = isRun && !!lastRun.poolCompleteCelebration;
@@ -9135,6 +9141,9 @@ ${(() => {
     const exampleFr = String(item.exampleFr || "").trim();
     const exampleEn = String(item.exampleEn || "").trim();
     const hasExamples = !!(exampleFr && exampleEn);
+    // v3.9.0: a French sentence using the word, shown only after the answer (never on the question card).
+    const usageFr = String(item.usageFr || "").trim();
+    const usageEn = String(item.usageEn || "").trim();
 
     const bonusPrompt = String(this.wording?.secretBonus?.questionPrompt || "").trim();
 
@@ -9232,6 +9241,11 @@ ${questionPrompt ? `
         }</p>`
         : "";
 
+      const usageLabel = String(wAll.system?.usageLabel || "").trim();
+      const usageHtml = (stableExplanation && usageFr && usageEn && usageLabel)
+        ? `<p class="wt-usage"><span class="wt-usage__label">${escapeHtml(usageLabel)}</span> <span lang="fr">${escapeHtml(usageFr)}</span> <span class="wt-usage__en" lang="en">(${escapeHtml(usageEn)})</span></p>`
+        : "";
+
       return renderShell(`
   <div class="wt-card" role="status" aria-live="polite"${feedbackActionAttr}>
     ${questionHtml}
@@ -9248,6 +9262,7 @@ ${questionPrompt ? `
     </div>
 
             ${explanationHtml}
+            ${usageHtml}
 
 
             ${continueCta ? `

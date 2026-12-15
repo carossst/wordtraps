@@ -9,8 +9,8 @@ adaptée à Word Traps. Sert aussi `POST /redeem-code` (codes admin/invité).
   (`wrangler.jsonc`: name `wt-leaderboard`)
 - D1: `wt-leaderboard` (id dans `wrangler.jsonc`), 4 tables — `players`,
   `score_submissions`, `leaderboard_best`, `code_redemptions`
-- `src/content-key.js` : answer key des 400 items,
-  `LEADERBOARD_CONTENT_VERSION = "3.8.2-release-400"` (= `content.json` `version`
+- `src/content-key.js` : answer key des 412 items,
+  `LEADERBOARD_CONTENT_VERSION = "3.9.0-release-412"` (= `content.json` `version`
   = `WT_CONFIG.leaderboard.contentVersion`)
 - Origins autorisés: `wordtraps.com` / `www.wordtraps.com` (+ localhost)
 - Secrets `ADMIN_CODE` / `GUEST_CODE` définis (valeurs dans le

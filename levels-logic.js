@@ -3,7 +3,7 @@
 // - A1 is free (practice, exam, certificate).
 // - A2..C1 need Full access (the existing one-time unlock) AND the previous level's exam passed.
 // - A level is "ready" only when it has enough cards for a balanced exam (half same, half different).
-//   Until then it shows as "coming soon" (C1 today).
+//   Until then it shows as "coming soon" (every level is ready since 3.9.0).
 (function (root) {
   "use strict";
 

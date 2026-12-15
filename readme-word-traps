@@ -27,15 +27,15 @@ Just a decision: **is this actually correct, or not?**
 
 ## 🎯 What It Does
 
-* A fixed pool of **400 word traps**
+* A fixed pool of **412 word traps**
   (false friends, semantic shifts, misleading similarities)
 * **True / False** judgment format
 * **Continuous runs** until **3 mistakes**
 * The main game has no levels and no difficulty curve
 * A pure **judgment game**, not a learning flow
-* Since v3.7.0, a separate **levels page** (`/levels/`) groups the same 400 cards by CEFR level
+* Since v3.7.0, a separate **levels page** (`/levels/`) groups the same cards by CEFR level
   (A1 to C1): practice, a 20-card exam (16/20 to pass) and a printable Word Traps certificate.
-  A1 is free; A2 to C1 need Full access and the previous level passed. C1 shows "coming soon"
+  A1 is free; A2 to C1 need Full access and the previous level passed. A level shows "coming soon"
   until it has 10 same + 10 different cards. Logic: `levels-logic.js`; UI: `levels.js`.
 * Since v3.8.0: "Today's 5 traps" on `/levels/` (same 5 cards for everyone each day, seeded by
   the date, free, shareable, `/levels/?start=daily`); exams give no per-card answer (all at the
@@ -46,6 +46,12 @@ Just a decision: **is this actually correct, or not?**
   an example sentence (`exampleFr` / `exampleEn`, optional, always both), shown under the two
   words in the game and on `/levels/`. Content version `3.8.2-release-400`: the leaderboard Worker
   must be redeployed with the new answer key (see `leaderboard-worker/README.md`).
+* Since v3.9.0: every A1 card has a French sentence using the word (`usageFr` / `usageEn`,
+  optional, always both), shown only after the answer: game feedback, mistakes recap, practice
+  feedback and the review list on `/levels/`. Not to be confused with `exampleFr` / `exampleEn`,
+  which show on the question card. C1 is complete with 12 new cards (ids 401 to 412: 9 same
+  meaning, 3 different) and opens after B2. Content version `3.9.0-release-412`: the leaderboard
+  Worker must be redeployed with the new answer key.
 
 All linguistic content is loaded from `content.json`.
 

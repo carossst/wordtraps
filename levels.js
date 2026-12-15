@@ -273,6 +273,7 @@
         <div class="wt-lv-feedback wt-lv-feedback--${right ? "right" : "wrong"}" role="status">
           <p class="wt-lv-verdict">${esc(right ? t("rightLabel") : t("wrongLabel"))}. ${esc(it.correctAnswer ? t("sameVerdict") : t("differentVerdict"))}</p>
           <p>${esc(it.explanationShort || "")}</p>
+          ${usageLine(it, "p")}
         </div>
         <div class="wt-actions">
           <button class="wt-btn wt-btn--primary" data-lv-action="next">${esc(last ? t("finishLabel") : t("nextLabel"))}</button>
@@ -294,11 +295,18 @@
     finish();
   }
 
+  // v3.9.0: a French sentence using the word, shown only after the answer.
+  function usageLine(it, tag) {
+    const label = t("usageLabel");
+    if (!label || !it || !it.usageFr || !it.usageEn) return "";
+    return `<${tag} class="wt-lv-usage">${esc(label)} <span lang="fr">${esc(it.usageFr)}</span> <span lang="en">(${esc(it.usageEn)})</span></${tag}>`;
+  }
+
   function reviewList(missed) {
     if (!missed.length) return "";
     const rows = missed
       .map(
-        (it) => `<li><strong>${esc(it.termFr)}</strong> / ${esc(it.termEn)}: ${esc(it.correctAnswer ? t("sameVerdict") : t("differentVerdict"))} ${esc(it.explanationShort || "")}</li>`
+        (it) => `<li><strong>${esc(it.termFr)}</strong> / ${esc(it.termEn)}: ${esc(it.correctAnswer ? t("sameVerdict") : t("differentVerdict"))} ${esc(it.explanationShort || "")} ${usageLine(it, "span")}</li>`
       )
       .join("");
     return `<h3 class="wt-h2">${esc(t("reviewTitle"))}</h3><ul class="wt-lv-review">${rows}</ul>`;

@@ -37,20 +37,23 @@ describe("CEFR levels path (v3.7.0)", () => {
     expect(total).toBe(items.length);
   });
 
-  it("has A1 to B2 ready for a balanced exam, C1 shown as coming soon", () => {
+  it("has every level from A1 to C1 ready for a balanced exam (C1 since 3.9.0)", () => {
     const api = L();
-    for (const l of ["A1", "A2", "B1", "B2"]) {
+    for (const l of api.LEVELS) {
       expect(api.isLevelReady(items, l, cfg)).toBe(true);
     }
-    expect(api.isLevelReady(items, "C1", cfg)).toBe(false);
-    expect(
-      api.levelAccess(items, "C1", api.emptyProgress(), true, cfg).status
-    ).toBe("soon");
+    const p = api.emptyProgress();
+    expect(api.levelAccess(items, "C1", p, true, cfg).status).toBe("locked");
+    api.recordExam(p, "B2", 18, cfg, "2026-12-15T00:00:00Z");
+    expect(api.levelAccess(items, "C1", p, true, cfg)).toEqual({
+      status: "open",
+      reason: ""
+    });
   });
 
   it("builds exams of 20 cards, 10 same and 10 different, from the right level, never 3 identical answers in a row", () => {
     const api = L();
-    for (const l of ["A1", "A2", "B1", "B2"]) {
+    for (const l of ["A1", "A2", "B1", "B2", "C1"]) {
       for (let seed = 1; seed <= 30; seed++) {
         const exam = api.buildExam(items, l, cfg, seeded(seed));
         expect(exam.length).toBe(20);
