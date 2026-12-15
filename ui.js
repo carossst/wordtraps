@@ -4593,6 +4593,19 @@ void function () {
                 words[1].textContent = String(nextItem.termEn || "").trim();
               }
 
+              // Keep the optional example sentences in step with the swapped words.
+              const exBox = root ? root.querySelector(".wt-term-examples") : null;
+              if (exBox) {
+                const exFr = String(nextItem.exampleFr || "").trim();
+                const exEn = String(nextItem.exampleEn || "").trim();
+                const exLines = exBox.querySelectorAll(".wt-term-example");
+                if (exLines.length >= 2) {
+                  exLines[0].textContent = exFr;
+                  exLines[1].textContent = exEn;
+                }
+                exBox.hidden = !(exFr && exEn);
+              }
+
               const sbf = this._runtime?.secretBonusFall;
               if (sbf) {
                 sbf.itemKey = "";
@@ -9119,6 +9132,9 @@ ${(() => {
 
     const termFr = String(item.termFr || "").trim();
     const termEn = String(item.termEn || "").trim();
+    const exampleFr = String(item.exampleFr || "").trim();
+    const exampleEn = String(item.exampleEn || "").trim();
+    const hasExamples = !!(exampleFr && exampleEn);
 
     const bonusPrompt = String(this.wording?.secretBonus?.questionPrompt || "").trim();
 
@@ -9152,6 +9168,10 @@ ${questionPrompt ? `
   <div class="wt-term-row">
     <span class="wt-term-word">${escapeHtml(termEn)}</span>
     <span class="wt-term-lang">EN</span>
+  </div>
+  <div class="wt-term-examples"${hasExamples ? "" : " hidden"}>
+    <p class="wt-term-example" lang="fr">${escapeHtml(exampleFr)}</p>
+    <p class="wt-term-example" lang="en">${escapeHtml(exampleEn)}</p>
   </div>
 </div>
 `;

@@ -1,9 +1,9 @@
 {
-  "version": "3.6-release-400",
+  "version": "3.8.1-release-400",
   "totalItems": 400,
   "breakdown": {
-    "falseItems": 209,
-    "trueItems": 191
+    "falseItems": 201,
+    "trueItems": 199
   },
   "items": [
     {
@@ -224,7 +224,9 @@
       "explanationShort": "charger (FR) = to load something or charge a battery.\ncharge (EN) = to ask for payment or accuse someone.\nSome overlap exists, but French usually means to load.",
       "tag": "false_friend",
       "level": "B1",
-      "category": "Business"
+      "category": "Business",
+      "exampleFr": "Je charge les valises dans la voiture.",
+      "exampleEn": "The hotel will charge you for parking."
     },
     {
       "id": 23,
@@ -910,9 +912,9 @@
       "id": 91,
       "termFr": "valeur",
       "termEn": "value",
-      "correctAnswer": false,
-      "explanationShort": "valeur (FR) = worth, importance, moral principle.\nvalue (EN) = numerical or economic amount.\nFrench can mean importance; English usually means a quantity.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "valeur (FR) = worth, importance, or a moral principle.\nvalue (EN) = the same: worth, importance, or a principle (family values).\nBoth words cover the price of something and what you believe in.",
+      "tag": "true_friend",
       "level": "B1",
       "category": "Business"
     },
@@ -990,9 +992,9 @@
       "id": 99,
       "termFr": "historique",
       "termEn": "historical",
-      "correctAnswer": false,
-      "explanationShort": "historique (FR) = historic, significant in history.\nhistorical (EN) = related to history in general.\nFrench often means important; English simply relates to history.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "historique (FR) = related to history, or historic.\nhistorical (EN) = related to history (a historical novel = un roman historique).\nFrench covers both historical and historic; the core meaning is shared.",
+      "tag": "true_friend",
       "level": "B1",
       "category": "Business"
     },
@@ -2144,7 +2146,9 @@
       "explanationShort": "défini (FR) = defined or specified.\ndefinite (EN) = certain, clear, or without doubt.\nFrench marks definition; English marks certainty.",
       "tag": "false_friend",
       "level": "B1",
-      "category": "Business"
+      "category": "Business",
+      "exampleFr": "Le rôle de chacun est bien défini.",
+      "exampleEn": "We need a definite answer by Friday."
     },
     {
       "id": 215,
@@ -2201,10 +2205,12 @@
       "termFr": "sentence",
       "termEn": "sentence",
       "correctAnswer": false,
-      "explanationShort": "sentence (FR) = a court judgment or a formal maxim.\nsentence (EN) = a complete grammatical unit of words.\nFrench is legal or moral; English is grammar.",
+      "explanationShort": "sentence (FR) = a court judgment (formal).\nsentence (EN) = a group of words in grammar, or a prison sentence.\nThe trap: a sentence in grammar is une phrase in French.",
       "tag": "false_friend",
       "level": "B2",
-      "category": "Business"
+      "category": "Business",
+      "exampleFr": "Le juge a prononcé une sentence sévère.",
+      "exampleEn": "Write one sentence about your weekend."
     },
     {
       "id": 221,
@@ -2370,9 +2376,9 @@
       "id": 237,
       "termFr": "assistance",
       "termEn": "assistance",
-      "correctAnswer": false,
-      "explanationShort": "assistance (FR) = an audience, attendance, or help.\nassistance (EN) = help or support.\nFrench can mean the people present; English mainly means help.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "assistance (FR) = help or support (assistance technique).\nassistance (EN) = help or support.\nSame everyday meaning. The trap is the verb: assister à means to attend.",
+      "tag": "true_friend",
       "level": "B1",
       "category": "Business"
     },
@@ -2410,9 +2416,9 @@
       "id": 241,
       "termFr": "balle",
       "termEn": "ball",
-      "correctAnswer": false,
-      "explanationShort": "balle (FR) = a small ball, bullet, or bale.\nball (EN) = a round object used in games.\nFrench can be a bullet; English is usually a game ball.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "balle (FR) = a small ball (une balle de tennis).\nball (EN) = a ball.\nSame meaning. In French, a large ball is usually un ballon, and une balle can also be a bullet.",
+      "tag": "true_friend",
       "level": "A1",
       "category": "Vie quotidienne"
     },
@@ -2544,7 +2550,9 @@
       "explanationShort": "campagne (FR) = the countryside, or a campaign.\ncampaign (EN) = a planned political, military, or marketing effort.\nFrench can mean rural land; English is organized action.",
       "tag": "false_friend",
       "level": "B1",
-      "category": "Business"
+      "category": "Business",
+      "exampleFr": "On passe le week-end à la campagne.",
+      "exampleEn": "The company launched a new ad campaign."
     },
     {
       "id": 255,
@@ -2651,10 +2659,12 @@
       "termFr": "chèque",
       "termEn": "check",
       "correctAnswer": false,
-      "explanationShort": "chèque (FR) = a cheque or payment document.\ncheck (EN) = a verification, mark, or bill in US restaurants.\nFrench pays; English checks.",
+      "explanationShort": "chèque (FR) = a cheque, a payment document.\ncheck (EN) = to verify; in US English, also a cheque or a restaurant bill.\nHere, check means to verify, which is vérifier in French.",
       "tag": "false_friend",
       "level": "A2",
-      "category": "Business"
+      "category": "Business",
+      "exampleFr": "Je paie par chèque.",
+      "exampleEn": "Can you check my homework?"
     },
     {
       "id": 266,
@@ -2710,9 +2720,9 @@
       "id": 271,
       "termFr": "clinique",
       "termEn": "clinic",
-      "correctAnswer": false,
-      "explanationShort": "clinique (FR) = a private hospital or clinic.\nclinic (EN) = an outpatient medical center or specialist service.\nFrench can mean a private hospital; English is usually a consultation center.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "clinique (FR) = a clinic, often a private hospital.\nclinic (EN) = a place where patients see doctors.\nSame core meaning: a place for medical care.",
+      "tag": "true_friend",
       "level": "A2",
       "category": "Vie quotidienne"
     },
@@ -2750,9 +2760,9 @@
       "id": 275,
       "termFr": "commentaire",
       "termEn": "comment",
-      "correctAnswer": false,
-      "explanationShort": "commentaire (FR) = a comment, note, or commentary.\ncomment (EN) = a remark or response.\nFrench can be a full analytical commentary; English is often a short remark.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "commentaire (FR) = a comment or remark.\ncomment (EN) = a comment or remark (leave a comment).\nSame everyday meaning. At school, un commentaire de texte is a written analysis.",
+      "tag": "true_friend",
       "level": "B1",
       "category": "Business"
     },
@@ -2790,9 +2800,9 @@
       "id": 279,
       "termFr": "compagnie",
       "termEn": "company",
-      "correctAnswer": false,
-      "explanationShort": "compagnie (FR) = companionship, guests, or a company.\ncompany (EN) = a business or group of people.\nFrench can mean keeping someone company; English is usually a business or group.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "compagnie (FR) = a company, or companionship (tenir compagnie).\ncompany (EN) = a company, or companionship (keep someone company).\nBoth senses exist in both languages; une compagnie aérienne = an airline company.",
+      "tag": "true_friend",
       "level": "B1",
       "category": "Business"
     },
@@ -2801,10 +2811,12 @@
       "termFr": "complet",
       "termEn": "complete",
       "correctAnswer": false,
-      "explanationShort": "complet (FR) = a suit, or full as an adjective.\ncomplete (EN) = finished, whole, or entire.\nFrench can be clothing; English is completion.",
+      "explanationShort": "complet (FR) = full, no room left (un hôtel complet), or whole.\ncomplete (EN) = finished or whole.\nThe trap: a full hotel or train is complet, but in English it's full, not complete.",
       "tag": "false_friend",
       "level": "A2",
-      "category": "Vie quotidienne"
+      "category": "Vie quotidienne",
+      "exampleFr": "Désolé, l'hôtel est complet ce soir.",
+      "exampleEn": "The work is complete, we can go home."
     },
     {
       "id": 281,
@@ -2850,9 +2862,9 @@
       "id": 285,
       "termFr": "compromis",
       "termEn": "compromise",
-      "correctAnswer": false,
-      "explanationShort": "compromis (FR) = a compromise, or a property sale agreement.\ncompromise (EN) = an agreement after concessions, or damage to integrity.\nFrench can be a sales agreement; English is the concession itself.",
-      "tag": "false_friend",
+      "correctAnswer": true,
+      "explanationShort": "compromis (FR) = a compromise (trouver un compromis).\ncompromise (EN) = an agreement where each side gives something up.\nSame meaning. In real estate, un compromis de vente is also a preliminary sale contract.",
+      "tag": "true_friend",
       "level": "B2",
       "category": "Business"
     },

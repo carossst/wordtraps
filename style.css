@@ -1766,6 +1766,23 @@ button.wt-level-chip {
   color: rgb(var(--text-strong));
 }
 
+.wt-term-examples {
+  border-top: 1px solid rgb(var(--border));
+  padding-top: var(--space-4);
+}
+
+.wt-term-examples[hidden],
+.wt-container[data-wt-bonus="fall"] .wt-term-examples {
+  display: none;
+}
+
+.wt-term-example {
+  margin: var(--space-2) 0;
+  font-size: var(--fs-sm);
+  font-style: italic;
+  color: rgb(var(--text-muted));
+}
+
 .wt-term-lang {
   font-size: var(--fs-xs);
   font-weight: 700;
@@ -4441,6 +4458,13 @@ particle rings"
   color: rgb(var(--text-strong));
   margin: 6px 0;
   overflow-wrap: anywhere;
+}
+
+.wt-lv-example {
+  margin: 4px 0;
+  font-size: 0.95em;
+  font-style: italic;
+  color: rgb(var(--text-muted));
 }
 
 .wt-lv-lang {
