@@ -231,6 +231,7 @@
         <div class="wt-lv-pair" aria-live="polite">
           <p class="wt-lv-term"><span class="wt-lv-lang">FR</span> ${esc(it.termFr)}</p>
           <p class="wt-lv-term"><span class="wt-lv-lang">EN</span> ${esc(it.termEn)}</p>
+          ${it.exampleFr && it.exampleEn ? `<p class="wt-lv-example" lang="fr">${esc(it.exampleFr)}</p><p class="wt-lv-example" lang="en">${esc(it.exampleEn)}</p>` : ""}
         </div>
         <p class="wt-lv-question">${esc(t("question"))}</p>
         <div class="wt-actions wt-lv-answers" id="wt-lv-answers">

@@ -41,6 +41,11 @@ Just a decision: **is this actually correct, or not?**
   the date, free, shareable, `/levels/?start=daily`); exams give no per-card answer (all at the
   end) and a retry leans on cards not in the last exam; certificate share button and next-level
   step; after the free games, the free A1 path is offered next to Full access.
+* Since v3.8.2: 14 contested answers reviewed by the owner. 8 pairs that share their main
+  meaning now count as same meaning (tag `true_friend`); 6 traps keep different meaning and carry
+  an example sentence (`exampleFr` / `exampleEn`, optional, always both), shown under the two
+  words in the game and on `/levels/`. Content version `3.8.2-release-400`: the leaderboard Worker
+  must be redeployed with the new answer key (see `leaderboard-worker/README.md`).
 
 All linguistic content is loaded from `content.json`.
 
