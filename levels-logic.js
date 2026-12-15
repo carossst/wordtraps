@@ -131,14 +131,63 @@
     return ident.slice(0, wantIdent).concat(other.slice(0, n - wantIdent));
   }
 
-  function buildExam(items, level, cfg, rng) {
+  // Pick n cards, preferring those not in `avoid` (the previous exam), then topping up from the rest.
+  function pickPreferFresh(list, n, rng, avoid) {
+    if (!avoid || !avoid.size) return pickMixedSpelling(list, n, rng);
+    const fresh = list.filter((it) => !avoid.has(Number(it.id)));
+    const used = list.filter((it) => avoid.has(Number(it.id)));
+    const first = pickMixedSpelling(fresh, Math.min(n, fresh.length), rng);
+    return first.concat(pickMixedSpelling(used, n - first.length, rng));
+  }
+
+  // avoidIds (optional): ids of the previous exam, so a retry is not the same test again.
+  function buildExam(items, level, cfg, rng, avoidIds) {
     const s = settings(cfg);
     if (!isLevelReady(items, level, cfg)) return [];
     const list = itemsForLevel(items, level);
+    const avoid = new Set(Array.isArray(avoidIds) ? avoidIds.map(Number).filter(Number.isFinite) : []);
     const half = Math.ceil(s.examSize / 2);
-    const same = pickMixedSpelling(list.filter((it) => it.correctAnswer === true), half, rng);
-    const diff = pickMixedSpelling(list.filter((it) => it.correctAnswer === false), s.examSize - half, rng);
+    const same = pickPreferFresh(list.filter((it) => it.correctAnswer === true), half, rng, avoid);
+    const diff = pickPreferFresh(list.filter((it) => it.correctAnswer === false), s.examSize - half, rng, avoid);
     return orderCards(same.concat(diff), s.maxSameAnswerInARow, rng);
+  }
+
+  // "Today's traps": the same few cards for everyone on a given day (seeded by the date string).
+  function seededRng(seedStr) {
+    let h = 2166136261;
+    const str = String(seedStr || "");
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    let a = h >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildDaily(items, dateStr, cfg, size) {
+    const s = settings(cfg);
+    const n = Math.max(1, Math.floor(Number(size) || 5));
+    const list = Array.isArray(items)
+      ? items
+          .filter((it) => it && normLevel(it.level) && typeof it.correctAnswer === "boolean")
+          .slice()
+          .sort((x, y) => Number(x.id) - Number(y.id))
+      : [];
+    if (list.length < n) return [];
+    const rng = seededRng("wt-daily-" + String(dateStr || ""));
+    const half = Math.floor(n / 2);
+    const same = shuffle(list.filter((it) => it.correctAnswer === true), rng);
+    const diff = shuffle(list.filter((it) => it.correctAnswer === false), rng);
+    const wantSame = rng() < 0.5 ? half : n - half;
+    const picked = same.slice(0, wantSame).concat(diff.slice(0, n - wantSame));
+    if (picked.length < n) return [];
+    return orderCards(picked, s.maxSameAnswerInARow, rng);
   }
 
   // Practice set: cards not yet answered right come first, then the rest.
@@ -177,7 +226,8 @@
       p.levels[l] = {
         bestExam: Number.isFinite(best) && best >= 0 ? Math.floor(best) : 0,
         passedAt: typeof e.passedAt === "string" ? e.passedAt : "",
-        knownIds: Array.isArray(e.knownIds) ? e.knownIds.map(Number).filter(Number.isFinite) : []
+        knownIds: Array.isArray(e.knownIds) ? e.knownIds.map(Number).filter(Number.isFinite) : [],
+        lastExamIds: Array.isArray(e.lastExamIds) ? e.lastExamIds.map(Number).filter(Number.isFinite) : []
       };
     });
     return p;
@@ -185,7 +235,8 @@
 
   function levelEntry(progress, level) {
     const l = normLevel(level);
-    if (!progress.levels[l]) progress.levels[l] = { bestExam: 0, passedAt: "", knownIds: [] };
+    if (!progress.levels[l]) progress.levels[l] = { bestExam: 0, passedAt: "", knownIds: [], lastExamIds: [] };
+    if (!Array.isArray(progress.levels[l].lastExamIds)) progress.levels[l].lastExamIds = [];
     return progress.levels[l];
   }
 
@@ -195,6 +246,18 @@
     if (n > e.bestExam) e.bestExam = n;
     if (isPassed(n, cfg) && !e.passedAt) e.passedAt = String(nowIso || new Date().toISOString());
     return progress;
+  }
+
+  // Keep the ids of the exam just taken, so the next try leans on other cards.
+  function rememberExamCards(progress, level, ids) {
+    const e = levelEntry(progress, level);
+    e.lastExamIds = Array.isArray(ids) ? ids.map(Number).filter(Number.isFinite) : [];
+    return progress;
+  }
+
+  function lastExamIds(progress, level) {
+    const e = progress && progress.levels ? progress.levels[normLevel(level)] : null;
+    return e && Array.isArray(e.lastExamIds) ? e.lastExamIds.slice() : [];
   }
 
   function recordPracticeAnswer(progress, level, itemId, wasRight) {
@@ -239,12 +302,16 @@
     sameSpelling,
     buildExam,
     buildPractice,
+    buildDaily,
+    seededRng,
     passMark,
     isPassed,
     emptyProgress,
     sanitizeProgress,
     recordExam,
     recordPracticeAnswer,
+    rememberExamCards,
+    lastExamIds,
     isLevelPassed,
     levelAccess
   };

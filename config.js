@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.7.0",
+    version: "3.8.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -760,6 +760,8 @@
       postPaywallBody: "Unlock all {poolSize} traps, unlimited play, Mistakes Mode, and High Focus Mode on this device.",
       practiceCtaTemplate: "Fix your {count} mistake{pluralS}",
       postPaywallCta: "Unlock full access",
+      levelsCta: "Play by level, A1 to C1",
+      levelsCtaAfterFree: "Keep going free: level A1",
 
       postPaywallSbTitle: "Before you decide...",
       postPaywallSbBody: "High Focus Mode is also available from the target icon."
@@ -942,7 +944,20 @@
       certificateNamePlaceholder: "Your name",
       printCta: "Print or save as PDF",
       certificateDisclaimer: "This is a Word Traps certificate from Test Your French. It is not an official CEFR certificate.",
-      certificateBy: "testyourfrench.com"
+      certificateBy: "testyourfrench.com",
+      certificateShareCta: "Share my result",
+      certificateShareTemplate: "I passed level {level} ({name}) of French false friends on Word Traps, {score}/{size}. Try it: {url}",
+      shareCopied: "Copied. Paste it wherever you like.",
+      nextStepTemplate: "Next step: {level}, {name}.",
+      nextPracticeTemplate: "Practise {level}",
+      nextUnlockTemplate: "Unlock {level} with Full access",
+      examNoFeedback: "Your answers and the explanations come at the end.",
+      dailyTitle: "Today's 5 traps",
+      dailyBody: "Five word pairs, the same for everyone today. Free, with new ones tomorrow.",
+      dailyCta: "Play today's 5",
+      dailyTomorrow: "New traps tomorrow.",
+      dailyShareCta: "Share my score",
+      dailyShareTemplate: "Word Traps, today's 5 French traps: {score}/{total}. Your turn: {url}"
     },
 
     ui: {
@@ -1238,9 +1253,14 @@
       poolCompleteCtaPractice: "Fix your mistakes",
 
       freeLimitReachedTitle: "Nice game.",
-      freeLimitReachedBody: "You've used your {limit} free games.\n\nFull access unlocks all {poolSize} traps, unlimited play, Mistakes Mode, and High Focus Mode on this device.",
+      freeLimitReachedBody: "You've used your {limit} free games.\n\nFull access unlocks all {poolSize} traps, unlimited play, Mistakes Mode, and High Focus Mode on this device.\n\nNot ready? Level A1 stays free: practice, a 20-word exam and a certificate.",
       freeLimitReachedCta: "Keep playing",
+      freeLimitLevelsCta: "Try level A1, free",
       freeLimitReachedClose: "Not now",
+
+      // Free games used up: the A1 level path (practice, exam, certificate) stays free on /levels/.
+      levelsFreeCta: "Keep going free: level A1",
+      levelsFreeLine: "Not ready to unlock? Level A1 is free: practice, a 20-word exam and a certificate.",
 
       // No redundancy: do not mention chances on END (player already knows).
       endLine: "",
@@ -1261,7 +1281,7 @@
         legendary: "Hardly a trap gets past you."
       },
       labelByVerdict: {
-        none: "FALSE START",
+        none: "WARMING UP",
         start: "FIRST PASS",
         building: "GETTING THE FEEL",
         strong: "SHARPER READS",

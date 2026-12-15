@@ -62,6 +62,59 @@
     }
   }
 
+  function todayKey() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+
+  function siteUrl(path) {
+    const base = String((cfg.identity && cfg.identity.appUrl) || "https://wordtraps.com").replace(/\/+$/, "");
+    return base + path;
+  }
+
+  // Share text: native share sheet when there is one, else copy to the clipboard.
+  function shareText(text, statusEl) {
+    const done = (msg) => {
+      if (statusEl) statusEl.textContent = msg;
+    };
+    if (navigator.share) {
+      navigator.share({ text }).catch(() => {
+        /* closed by the player */
+      });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => done(t("shareCopied")),
+        () => done(text)
+      );
+      return;
+    }
+    done(text);
+  }
+
+  function nextLevel(level) {
+    const i = api.LEVELS.indexOf(level);
+    return i >= 0 && i < api.LEVELS.length - 1 ? api.LEVELS[i + 1] : "";
+  }
+
+  // "Next step" block after a pass: the next level's own way in (open, Full access, or coming soon).
+  function nextStepHtml(level) {
+    const nl = nextLevel(level);
+    if (!nl) return "";
+    const acc = api.levelAccess(items, nl, progress, isPremium(), cfg);
+    if (acc.status === "soon") return "";
+    const line = `<p class="wt-lv-next">${esc(fill(t("nextStepTemplate"), { level: nl, name: levelName(nl) }))}</p>`;
+    if (acc.status === "open") {
+      return `${line}<div class="wt-actions"><button class="wt-btn wt-btn--secondary" data-lv-action="practice" data-lv-level="${nl}">${esc(fill(t("nextPracticeTemplate"), { level: nl }))}</button></div>`;
+    }
+    if (acc.reason === "premium") {
+      return `${line}<p class="wt-muted">${esc(t("lockedPremiumBody"))}</p><div class="wt-actions"><a class="wt-btn wt-btn--secondary" href="${esc(lp.paywallUrl || "/")}" data-lv-track="unlock-${nl}-after-${level}">${esc(fill(t("nextUnlockTemplate"), { level: nl }))}</a></div>`;
+    }
+    return line;
+  }
+
   // ---------- render helpers ----------
   function pill(text, mod) {
     return text ? `<span class="wt-lv-pill wt-lv-pill--${mod}">${esc(text)}</span>` : "";
@@ -120,18 +173,40 @@
         </section>`;
     }).join("");
 
-    render(`<div class="wt-lv-list">${cards}</div>`);
+    const daily = `
+        <section class="wt-lv-level wt-lv-level--daily" aria-labelledby="wt-lv-daily">
+          <div class="wt-lv-level-head">
+            <h2 class="wt-h2" id="wt-lv-daily">${esc(t("dailyTitle"))}</h2>
+            <div class="wt-lv-pills">${pill(t("freePill"), "free")}</div>
+          </div>
+          <p class="wt-muted">${esc(t("dailyBody"))}</p>
+          <div class="wt-actions wt-lv-actions">
+            <button class="wt-btn wt-btn--primary" data-lv-action="daily">${esc(t("dailyCta"))}</button>
+          </div>
+        </section>`;
+
+    render(`<div class="wt-lv-list">${daily}${cards}</div>`);
   }
 
   // ---------- practice / exam ----------
   function startSession(kind, level) {
+    if (kind === "daily") {
+      const day = todayKey();
+      const dailyCards = api.buildDaily(items, day, cfg, 5);
+      if (!dailyCards.length) return renderList();
+      session = { kind, level: "", day, cards: dailyCards, index: 0, score: 0, answered: false, missed: [] };
+      track("daily-start");
+      renderCard();
+      return;
+    }
+
     const premium = isPremium();
     if (api.levelAccess(items, level, progress, premium, cfg).status !== "open") return renderList();
 
     const entry = progress.levels[level];
     const cards =
       kind === "exam"
-        ? api.buildExam(items, level, cfg)
+        ? api.buildExam(items, level, cfg, null, api.lastExamIds(progress, level))
         : api.buildPractice(items, level, cfg, null, entry ? entry.knownIds : []);
     if (!cards.length) return renderList();
 
@@ -143,7 +218,8 @@
   function renderCard() {
     const s = session;
     const it = s.cards[s.index];
-    const title = fill(t(s.kind === "exam" ? "examTitleTemplate" : "practiceTitleTemplate"), { level: s.level });
+    const titleKey = s.kind === "exam" ? "examTitleTemplate" : s.kind === "daily" ? "dailyTitle" : "practiceTitleTemplate";
+    const title = fill(t(titleKey), { level: s.level });
     const progressText = fill(t("progressTemplate"), { current: s.index + 1, total: s.cards.length });
 
     render(`
@@ -161,6 +237,7 @@
           <button class="wt-btn wt-btn--primary" data-lv-answer="true">${esc(t("sameLabel"))}</button>
           <button class="wt-btn wt-btn--secondary" data-lv-answer="false">${esc(t("differentLabel"))}</button>
         </div>
+        ${s.kind === "exam" ? `<p class="wt-muted wt-lv-exam-note">${esc(t("examNoFeedback"))}</p>` : ""}
         <div id="wt-lv-feedback"></div>
       </div>`);
   }
@@ -181,6 +258,12 @@
 
     const answers = document.getElementById("wt-lv-answers");
     if (answers) answers.querySelectorAll("button").forEach((b) => (b.disabled = true));
+
+    // Exam: no right/wrong or explanation per card (they come at the end), so a retry is a real test.
+    if (s.kind === "exam") {
+      next();
+      return;
+    }
 
     const last = s.index >= s.cards.length - 1;
     const fb = document.getElementById("wt-lv-feedback");
@@ -220,8 +303,33 @@
     return `<h3 class="wt-h2">${esc(t("reviewTitle"))}</h3><ul class="wt-lv-review">${rows}</ul>`;
   }
 
+  function dailyShareText(s) {
+    return fill(t("dailyShareTemplate"), {
+      score: s.score,
+      total: s.cards.length,
+      url: siteUrl("/levels/?start=daily&wt-source=share")
+    });
+  }
+
   function finish() {
     const s = session;
+    if (s.kind === "daily") {
+      track("daily-done-" + s.score);
+      render(`
+        <div class="wt-lv-result">
+          <h2 class="wt-h2">${esc(t("dailyTitle"))}</h2>
+          <p class="wt-lv-score">${esc(fill(t("examScoreTemplate"), { score: s.score, size: s.cards.length }))}</p>
+          <p class="wt-muted">${esc(t("dailyTomorrow"))}</p>
+          ${reviewList(s.missed)}
+          <div class="wt-actions">
+            <button class="wt-btn wt-btn--primary" data-lv-action="share-daily">${esc(t("dailyShareCta"))}</button>
+            <button class="wt-btn wt-btn--secondary" data-lv-action="practice" data-lv-level="A1">${esc(fill(t("nextPracticeTemplate"), { level: "A1" }))}</button>
+            <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
+          </div>
+          <p class="wt-muted wt-lv-share-status" id="wt-lv-share-status" role="status"></p>
+        </div>`);
+      return;
+    }
     if (s.kind === "practice") {
       track("practice-done-" + s.level);
       render(`
@@ -240,6 +348,7 @@
 
     const passed = api.isPassed(s.score, cfg);
     api.recordExam(progress, s.level, s.score, cfg, new Date().toISOString());
+    api.rememberExamCards(progress, s.level, s.cards.map((it) => it.id));
     saveProgress();
     track((passed ? "exam-passed-" : "exam-failed-") + s.level);
 
@@ -256,6 +365,7 @@
                <button class="wt-btn wt-btn--secondary" data-lv-action="exam" data-lv-level="${s.level}">${esc(t("retryExam"))}</button>`}
           <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
         </div>
+        ${passed ? nextStepHtml(s.level) : ""}
       </div>`);
   }
 
@@ -293,8 +403,11 @@
         </article>
         <div class="wt-actions wt-lv-noprint">
           <button class="wt-btn wt-btn--primary" data-lv-action="print">${esc(t("printCta"))}</button>
+          <button class="wt-btn wt-btn--secondary" data-lv-action="share-certificate" data-lv-level="${level}">${esc(t("certificateShareCta"))}</button>
           <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
         </div>
+        <p class="wt-muted wt-lv-noprint wt-lv-share-status" id="wt-lv-share-status" role="status"></p>
+        <div class="wt-lv-noprint">${nextStepHtml(level)}</div>
       </div>`);
 
     const input = document.getElementById("wt-lv-name-input");
@@ -328,6 +441,22 @@
     else if (action === "back") renderList();
     else if (action === "certificate") renderCertificate(level);
     else if (action === "print") window.print();
+    else if (action === "daily") startSession("daily", "");
+    else if (action === "share-daily" && session && session.kind === "daily") {
+      track("daily-share");
+      shareText(dailyShareText(session), document.getElementById("wt-lv-share-status"));
+    } else if (action === "share-certificate" && api.isLevelPassed(progress, level)) {
+      track("certificate-share-" + level);
+      const entry = progress.levels[level];
+      const text = fill(t("certificateShareTemplate"), {
+        level,
+        name: levelName(level),
+        score: entry.bestExam,
+        size: S.examSize,
+        url: siteUrl("/levels/?wt-source=share")
+      });
+      shareText(text, document.getElementById("wt-lv-share-status"));
+    }
   });
 
   // Refresh lock state if Full access is bought in another tab.
@@ -343,7 +472,14 @@
     .then((data) => {
       items = Array.isArray(data && data.items) ? data.items : [];
       if (!items.length) throw new Error("empty");
-      renderList();
+      let start = "";
+      try {
+        start = new URLSearchParams(window.location.search).get("start") || "";
+      } catch (_) {
+        start = "";
+      }
+      if (start === "daily") startSession("daily", "");
+      else renderList();
     })
     .catch(() => {
       root.innerHTML = `<p class="wt-muted">${esc(t("loadError"))}</p>`;
