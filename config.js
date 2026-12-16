@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.12.0",
+    version: "3.13.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -776,6 +776,17 @@
       homeDoneCta: "Play a quick game",
       quickGameCta: "Quick game",
       dailyLinkCta: "Today's 5 traps",
+      dailyCardTitle: "Today's 5 traps",
+      dailyCardBody: "Five word pairs a day, the same for everyone. Free.",
+      dailyCardStreakTemplate: "{n}-day streak. Play today to keep it.",
+      dailyCardDoneTemplate: "Done for today. {n}-day streak. New traps tomorrow.",
+      dailyCardStreakBadge: "{n} d",
+      dailyCardStreakAria: "{n}-day streak",
+      dailyCardCta: "Play today's 5",
+      dailyCardReviewCta: "Play them again",
+      dailyCardForgiveNote: "Missing one day a week keeps your streak.",
+      dailyReminderCta: "Daily reminder in my calendar",
+      dailyReminderFile: "reminder.ics",
       roadAria: "Your levels, A1 to C1",
       roadPassedTemplate: "Passed · {score}/{size}",
       roadKnownTemplate: "{known}/{total} words",
@@ -981,6 +992,7 @@
       dailyBody: "Five word pairs, the same for everyone today. Free, with new ones tomorrow.",
       dailyCta: "Play today's 5",
       dailyTomorrow: "New traps tomorrow.",
+      dailyStreakTemplate: "{n}-day streak. Missing one day a week keeps it.",
       dailyShareCta: "Share my score",
       dailyShareTemplate: "Word Traps, today's 5 French traps: {score}/{total}. Your turn: {url}"
     },

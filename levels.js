@@ -350,10 +350,18 @@
     const s = session;
     if (s.kind === "daily") {
       track("daily-done-" + s.score);
+      // Daily habit: one missed day per week keeps the series (daily-habit.js).
+      let habit = null;
+      try {
+        const store = (cfg.storage && cfg.storage.storageKey) || "wordtraps";
+        habit = window.WT_DailyHabit ? window.WT_DailyHabit.record(store + ":daily-habit", s.day || todayKey()) : null;
+      } catch (_) { habit = null; }
+      const streakLine = habit && habit.streak > 0 ? fill(t("dailyStreakTemplate"), { n: habit.streak }) : "";
       render(`
         <div class="wt-lv-result">
           <h2 class="wt-h2">${esc(t("dailyTitle"))}</h2>
           <p class="wt-lv-score">${esc(fill(t("examScoreTemplate"), { score: s.score, size: s.cards.length }))}</p>
+          ${streakLine ? `<p class="wt-lv-streak">${esc(streakLine)}</p>` : ``}
           <p class="wt-muted">${esc(t("dailyTomorrow"))}</p>
           ${reviewList(s.missed)}
           <div class="wt-actions">

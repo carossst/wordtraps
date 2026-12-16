@@ -151,6 +151,30 @@ describe("levels-first home (v3.9.2)", () => {
     expect(t).not.toContain("A1 is free.");
   });
 
+  it("shows today's 5 traps as a card, then the series once played", () => {
+    const win = loadAll();
+    loadBrowserScript("daily-habit.js", { window: win });
+    const fresh = renderHome(win);
+    expect(fresh).toContain("wt-daily-card");
+    expect(text(fresh)).toContain(
+      "Five word pairs a day, the same for everyone. Free."
+    );
+    expect(text(fresh)).toContain("Play today&#39;s 5");
+    expect(fresh).toContain('href="/reminder.ics"');
+
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const today =
+      d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const key = win.WT_CONFIG.storage.storageKey + ":daily-habit";
+    win.WT_DailyHabit.record(key, win.WT_DailyHabit.shiftDay(today, -1));
+    win.WT_DailyHabit.record(key, today);
+    const done = text(renderHome(win));
+    expect(done).toContain("Done for today. 2-day streak. New traps tomorrow.");
+    expect(done).toContain("Play them again");
+    expect(done).toContain("Missing one day a week keeps your streak.");
+  });
+
   it("shows the first step disabled while the words load", () => {
     const html = renderHome(loadAll(), { loading: true });
     expect(html).toMatch(/wt-btn--primary"[^>]*disabled/);

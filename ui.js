@@ -7343,8 +7343,36 @@ void function () {
       if (!mainIsRun && !runsExhausted && tx("quickGameCta")) {
         links.push(`<button type="button" class="wt-text-action" data-action="start-run"${contentReady ? "" : " disabled"}>${escapeHtml(tx("quickGameCta"))}</button>`);
       }
-      if (tx("dailyLinkCta")) {
-        links.push(`<button type="button" class="wt-text-action" data-action="open-levels" data-levels-query="start=daily">${escapeHtml(tx("dailyLinkCta"))}</button>`);
+      // Daily card: today's 5 traps, the series of days and a calendar reminder.
+      let dailyCardHtml = "";
+      if (tx("dailyCardTitle")) {
+        let habit = { streak: 0, doneToday: false };
+        try {
+          const d = new Date();
+          const pad = (n) => String(n).padStart(2, "0");
+          const dayKey = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+          const store = (cfg && cfg.storage && cfg.storage.storageKey) || "wordtraps";
+          habit = (window.WT_DailyHabit && window.WT_DailyHabit.read(store + ":daily-habit", dayKey)) || habit;
+        } catch (_) { /* silent */ }
+        const n = clampInt(habit.streak, 0, 9999);
+        const vars = { n: String(n) };
+        const line = habit.doneToday
+          ? fillTemplate(tx("dailyCardDoneTemplate"), vars)
+          : (n > 0 ? fillTemplate(tx("dailyCardStreakTemplate"), vars) : tx("dailyCardBody"));
+        const reminderFile = tx("dailyReminderFile");
+        dailyCardHtml = `
+    <section class="wt-daily-card${habit.doneToday ? " is-done" : ""}" aria-labelledby="wt-daily-card-title">
+      <div class="wt-daily-card__head">
+        <h2 class="wt-daily-card__title" id="wt-daily-card-title">${escapeHtml(tx("dailyCardTitle"))}</h2>
+        ${n > 0 ? `<span class="wt-daily-card__streak" aria-label="${escapeHtml(fillTemplate(tx("dailyCardStreakAria"), vars))}">${escapeHtml(fillTemplate(tx("dailyCardStreakBadge") || "{n}", vars))}</span>` : ``}
+      </div>
+      <p class="wt-daily-card__line">${escapeHtml(line)}</p>
+      <div class="wt-daily-card__actions">
+        <button type="button" class="wt-btn ${habit.doneToday ? "wt-btn--ghost" : "wt-btn--secondary"} wt-daily-card__cta" data-action="open-levels" data-levels-query="start=daily">${escapeHtml(habit.doneToday ? tx("dailyCardReviewCta") : tx("dailyCardCta"))}</button>
+        ${reminderFile ? `<a class="wt-text-action wt-daily-card__remind" href="/${escapeHtml(reminderFile)}">${escapeHtml(tx("dailyReminderCta"))}</a>` : ``}
+      </div>
+      ${n > 0 && tx("dailyCardForgiveNote") ? `<p class="wt-daily-card__note">${escapeHtml(tx("dailyCardForgiveNote"))}</p>` : ``}
+    </section>`;
       }
       try {
         const minWrong = clampInt(Number(cfg?.mistakesOnly?.minWrongItemsToShowToggle), 1, 9999);
@@ -7375,6 +7403,7 @@ ${landingHeaderRowHtml}
       <button type="button" class="wt-btn wt-btn--primary" ${mainAttrs}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
       ${mainNote ? `<p class="wt-meta wt-home-next">${escapeHtml(mainNote)}</p>` : ``}
     </div>
+    ${dailyCardHtml}
     <ol class="wt-road wt-road--5" aria-label="${escapeHtml(tx("roadAria"))}">${road}
     </ol>
     ${offer}
