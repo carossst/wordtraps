@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.9.3",
+    version: "3.10.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
