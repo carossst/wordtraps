@@ -7304,7 +7304,9 @@ void function () {
       // Road: one step per level.
       const road = model.levels.map((x, i) => {
         let status = "";
-        if (x.passed) status = fillTemplate(tx("roadPassedTemplate"), { score: x.best, size: model.examSize });
+        // While the words load, the model cannot tell open from soon: show the plain offer.
+        if (!contentReady) status = x.free ? tx("roadFree") : (premium ? "" : tx("roadFullAccess"));
+        else if (x.passed) status = fillTemplate(tx("roadPassedTemplate"), { score: x.best, size: model.examSize });
         else if (x.access.status === "soon") status = tx("roadSoon");
         else if (x.access.reason === "premium") status = tx("roadFullAccess");
         else if (x.access.reason === "previous") status = fillTemplate(tx("roadAfterTemplate"), { previous: model.levels[i - 1] ? model.levels[i - 1].level : "" });
@@ -7316,7 +7318,7 @@ void function () {
           "wt-road__item",
           x.passed ? "is-passed" : "",
           isCurrent ? "is-current" : "",
-          (x.access.status !== "open" && !x.passed) ? "is-locked" : ""
+          (contentReady ? (x.access.status !== "open" && !x.passed) : (!x.free && !premium)) ? "is-locked" : ""
         ].filter(Boolean).join(" ");
         return `
           <li class="${cls}">

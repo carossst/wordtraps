@@ -155,5 +155,7 @@ describe("levels-first home (v3.9.2)", () => {
     const html = renderHome(loadAll(), { loading: true });
     expect(html).toMatch(/wt-btn--primary"[^>]*disabled/);
     expect(text(html)).toContain("Start level A1");
+    expect(text(html)).not.toContain("Coming soon");
+    expect(text(html)).toContain("Full access");
   });
 });
