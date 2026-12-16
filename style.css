@@ -5139,3 +5139,51 @@ body.wt-lv-in-session .wt-lv-footnote {
 #wt-levels-app:focus {
   outline: none;
 }
+
+/* v3.9.3: the answer shows on the word box, like the Pickleball Rules Quiz:
+   green when right, red when wrong, until Next. Keyed on the feedback block,
+   so a re-render keeps the colour. */
+.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok) .wt-terms-box,
+.wt-lv-play:has(.wt-lv-feedback--right) .wt-lv-pair {
+  background: rgb(var(--success-dark));
+  border-color: rgb(var(--success-dark));
+  box-shadow: 0 0 0 5px rgb(var(--success) / 0.35);
+  animation: none;
+}
+
+.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--bad) .wt-terms-box,
+.wt-lv-play:has(.wt-lv-feedback--wrong) .wt-lv-pair {
+  background: rgb(var(--danger-dark));
+  border-color: rgb(var(--danger-dark));
+  box-shadow: 0 0 0 5px rgb(var(--danger) / 0.35);
+  animation: none;
+}
+
+.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok, .wt-feedback--bad) .wt-terms-box :is(.wt-term-word, .wt-term-example),
+.wt-lv-play:has(.wt-lv-feedback) .wt-lv-pair :is(.wt-lv-term, .wt-lv-example) {
+  color: #fff;
+}
+
+.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok, .wt-feedback--bad) .wt-terms-box .wt-term-lang,
+.wt-lv-play:has(.wt-lv-feedback) .wt-lv-pair .wt-lv-lang {
+  background: #fff;
+}
+
+.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok, .wt-feedback--bad) .wt-terms-box .wt-term-row + .wt-term-row {
+  border-top-color: rgb(255 255 255 / 0.35);
+}
+
+/* v3.9.3: the +1 is a solid green badge, easy to see on any background. */
+.wt-fx-plus {
+  top: 30%;
+  padding: 2px 16px;
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #1f9d55;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1.2;
+  text-shadow: none;
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.35);
+  animation-duration: 1300ms;
+}
