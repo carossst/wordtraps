@@ -1189,10 +1189,51 @@ body.wt-state--playing .wt-main .wt-container>.wt-card:last-child {
 }
 
 
+/* v3.9.1: two filled answer buttons side by side, blue "=" and orange "\2260".
+   Neutral colours (not green/red) so the buttons never look like right/wrong before the answer. */
+.wt-choices:has(.wt-choice--same) {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
 .wt-choice--same,
 .wt-choice--diff {
-  border-color: rgb(var(--primary) / var(--wt-a-40));
-  background: rgb(var(--primary) / var(--wt-a-08));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  min-height: 84px;
+  color: #fff;
+  border: 0;
+  border-bottom: 4px solid rgb(var(--answer-edge));
+  background: rgb(var(--answer-fill));
+  box-shadow: 0 6px 16px rgb(var(--answer-fill) / 0.28);
+  font-size: clamp(16px, 4.2vw, 18px);
+  line-height: 1.2;
+}
+
+.wt-choice--same {
+  --answer-fill: 29 78 216;
+  --answer-edge: 23 52 140;
+}
+
+.wt-choice--diff {
+  --answer-fill: 194 65 12;
+  --answer-edge: 124 45 18;
+}
+
+.wt-choice--same:active,
+.wt-choice--diff:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.wt-choice--same:focus-visible,
+.wt-choice--diff:focus-visible {
+  outline: 3px solid rgb(var(--text-strong));
+  outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1202,8 +1243,7 @@ body.wt-state--playing .wt-main .wt-container>.wt-card:last-child {
 
   .wt-choice--same:hover,
   .wt-choice--diff:hover {
-    background: rgb(var(--primary) / var(--wt-a-14));
-    border-color: rgb(var(--primary) / var(--wt-a-55));
+    filter: brightness(1.08);
   }
 }
 
@@ -1213,14 +1253,33 @@ body.wt-state--playing .wt-main .wt-container>.wt-card:last-child {
   opacity: var(--wt-a-70);
 }
 
-.wt-choice--same .wt-choice-icon {
-  /* WCAG AA on light surfaces */
-  color: rgb(var(--success-dark));
+.wt-choice--same .wt-choice-icon,
+.wt-choice--diff .wt-choice-icon {
+  margin: 0;
+  opacity: 1;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.wt-choice--diff .wt-choice-icon {
-  /* WCAG AA on light surfaces */
-  color: rgb(var(--danger-dark));
+.wt-choice-label {
+  display: block;
+}
+
+/* After a tap: the green/red flash stays readable on the filled buttons */
+.wt-choice--same.wt-choice--flash-ok,
+.wt-choice--diff.wt-choice--flash-ok {
+  background: rgb(var(--success-dark));
+  border-bottom-color: rgb(var(--success-dark));
+  box-shadow: 0 0 0 3px rgb(var(--success) / 0.45);
+}
+
+.wt-choice--same.wt-choice--flash-bad,
+.wt-choice--diff.wt-choice--flash-bad {
+  background: rgb(var(--danger-dark));
+  border-bottom-color: rgb(var(--danger-dark));
+  box-shadow: 0 0 0 3px rgb(var(--danger) / 0.45);
 }
 
 
@@ -1758,13 +1817,40 @@ button.wt-level-chip {
 
 .wt-term-row {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--gap-2);
   padding: var(--space-4) 0;
 }
 
 .wt-term-row+.wt-term-row {
   border-top: 1px solid rgb(var(--border));
+}
+
+/* v3.9.1: "=?" badge on the line between the French and English words */
+.wt-term-vs {
+  position: relative;
+  height: 0;
+  border-top: 1px solid rgb(var(--border));
+  margin: var(--space-6) 0;
+}
+
+.wt-term-vs span {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: rgb(var(--text-muted));
+  line-height: 1.3;
+}
+
+.wt-term-vs+.wt-term-row {
+  border-top: 0;
 }
 
 .wt-term-word {
@@ -1791,6 +1877,7 @@ button.wt-level-chip {
 }
 
 .wt-term-lang {
+  flex: 0 0 auto;
   font-size: var(--fs-xs);
   font-weight: 700;
   color: rgb(var(--text-muted));
@@ -1799,6 +1886,23 @@ button.wt-level-chip {
   padding: var(--space-2) var(--gap-1);
   background: rgb(var(--primary) / var(--wt-a-10));
   border-radius: var(--r-sm);
+}
+
+.wt-term-lang--fr {
+  color: rgb(29 78 216);
+  background: rgb(29 78 216 / 0.12);
+}
+
+.wt-term-lang--en {
+  color: rgb(var(--text-strong));
+  background: rgb(var(--text-muted) / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  .wt-term-lang--fr {
+    color: rgb(147 197 253);
+    background: rgb(147 197 253 / 0.16);
+  }
 }
 
 /* PLAYING: HUD bar (mistakes + score) */
@@ -2020,6 +2124,15 @@ button.wt-level-chip {
 
 .wt-momentum__seg--max {
   filter: saturate(1.04);
+}
+
+.wt-momentum__label {
+  flex: 0 0 auto;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: rgb(var(--text-muted));
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .wt-momentum__combo {
@@ -3989,11 +4102,11 @@ particle rings"
     border-color: rgb(var(--text-muted));
   }
 
-  /* Strengthen choice fills (non-semantic: keep decisions readable without color-coding) */
+  /* Filled answer buttons already have strong contrast: add an outline only */
   .wt-choice--same,
   .wt-choice--diff {
-    background: rgb(var(--primary) / var(--wt-a-16));
-    border-color: rgb(var(--primary) / var(--wt-a-65));
+    outline: 2px solid rgb(var(--text-strong));
+    outline-offset: -2px;
   }
 }
 
@@ -4515,6 +4628,14 @@ particle rings"
 
 .wt-lv-answers {
   justify-content: center;
+}
+
+.wt-choice--same:disabled,
+.wt-choice--diff:disabled {
+  opacity: 0.55;
+  cursor: default;
+  filter: none;
+  transform: none;
 }
 
 .wt-lv-feedback {

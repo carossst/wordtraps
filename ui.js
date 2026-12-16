@@ -4175,7 +4175,7 @@ void function () {
         const pbEnabled = !!(pbCfg && pbCfg.enabled === true);
 
         const toastMs = Number(cfg?.ui?.newBestScoreToastMs);
-        const toastLine = String(this.wording?.playing?.newBestScore || "").trim();
+        const toastLine = String(this.wording?.playing?.newBestScore || this.wording?.practice?.playing?.newBestScore || "").trim();
 
         let bestScoreFP = null;
 
@@ -4405,7 +4405,7 @@ void function () {
     try {
       const liveEl = document.getElementById("answer-feedback");
       if (liveEl) {
-        const pw = (this.wording && this.wording.playing) ? this.wording.playing : {};
+        const pw = Object.assign({}, this.wording?.practice?.playing || {}, this.wording?.playing || {});
 
         const verdictText = (res.isCorrect === true)
           ? String(pw.feedbackTitleOk || "").trim()
@@ -8799,7 +8799,8 @@ ${(() => {
 
   UI.prototype._renderPlaying = function () {
     const wAll = this.wording || {};
-    const w = wAll.playing || {};
+    // v3.9.1: the playing wording sits under practice in WT_WORDING; RUN reads it too.
+    const w = Object.assign({}, wAll.practice?.playing || {}, wAll.playing || {});
     const ui = wAll.ui || {};
     const cfg = this.config || {};
     const premium = (this.storage && typeof this.storage.isPremium === "function") ? (this.storage.isPremium() === true) : false;
@@ -9014,10 +9015,12 @@ ${(() => {
     const momentumLevel = clampInt(this._runtime?.microPics?.momentumLevel, 0, 6);
     const momentumState = getMomentumMeterState(cfg, correctStreak, modeNow, momentumLevel);
 
+    const streakLabel = String(ui.streakLabel || "").trim();
     const momentumHtml = momentumState
       ? `
         <div class="wt-momentum-wrap">
-          <div class="wt-momentum" aria-label="Momentum ${momentumState.filled}/${momentumState.segments}">
+          ${streakLabel ? `<span class="wt-momentum__label" aria-hidden="true">${escapeHtml(streakLabel)}</span>` : ``}
+          <div class="wt-momentum" aria-label="${escapeHtml(streakLabel || "Momentum")} ${momentumState.filled}/${momentumState.segments}">
             ${Array(momentumState.segments).fill(null).map((_, i) => `
               <span class="wt-momentum__seg${i < momentumState.filled ? " wt-momentum__seg--on" : ""}${momentumState.filled === momentumState.segments && i === momentumState.segments - 1 ? " wt-momentum__seg--max" : ""}" aria-hidden="true"></span>
             `).join("")}
@@ -9157,7 +9160,7 @@ ${(() => {
       questionPrompt = (progressTpl && deckTotal > 0)
         ? fillTemplate(progressTpl, { current: qNum, total: deckTotal })
         : "";
-    } else if (modeNow !== "BONUS") {
+    } else if (modeNow !== "BONUS" && !this._runtime.feedbackPending) {
       questionPrompt = String(w.assertion || "").trim();
     }
 
@@ -9170,13 +9173,14 @@ ${questionPrompt ? `
   </p>
 ` : ``}
 <div class="wt-terms-box">
-  <div class="wt-term-row">
-    <span class="wt-term-word">${escapeHtml(termFr)}</span>
-    <span class="wt-term-lang">FR</span>
+  <div class="wt-term-row wt-term-row--fr">
+    <span class="wt-term-lang wt-term-lang--fr">FR</span>
+    <span class="wt-term-word" lang="fr">${escapeHtml(termFr)}</span>
   </div>
-  <div class="wt-term-row">
-    <span class="wt-term-word">${escapeHtml(termEn)}</span>
-    <span class="wt-term-lang">EN</span>
+  <div class="wt-term-vs" aria-hidden="true"><span>=?</span></div>
+  <div class="wt-term-row wt-term-row--en">
+    <span class="wt-term-lang wt-term-lang--en">EN</span>
+    <span class="wt-term-word" lang="en">${escapeHtml(termEn)}</span>
   </div>
   <div class="wt-term-examples"${hasExamples ? "" : " hidden"}>
     <p class="wt-term-example" lang="fr">${escapeHtml(exampleFr)}</p>
@@ -9314,13 +9318,12 @@ ${questionPrompt ? `
 
       <div class="wt-choices">
   <button class="wt-choice wt-choice--same" data-action="answer-true" aria-label="${escapeHtml([trueLabel, fillTemplate(String(w.feedbackRelationSameTemplate || "").trim(), { termFr, termEn })].filter(Boolean).join(": "))}">
-    <span class="wt-choice-icon">\u2714
-    </span>
-    ${escapeHtml(trueLabel)}
+    <span class="wt-choice-icon" aria-hidden="true">=</span>
+    <span class="wt-choice-label">${escapeHtml(trueLabel)}</span>
   </button>
   <button class="wt-choice wt-choice--diff" data-action="answer-false" aria-label="${escapeHtml([falseLabel, fillTemplate(String(w.feedbackRelationDifferentTemplate || "").trim(), { termFr, termEn })].filter(Boolean).join(": "))}">
-    <span class="wt-choice-icon">\u2716</span>
-    ${escapeHtml(falseLabel)}
+    <span class="wt-choice-icon" aria-hidden="true">\u2260</span>
+    <span class="wt-choice-label">${escapeHtml(falseLabel)}</span>
   </button>
 </div>
 
