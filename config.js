@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.9.0",
+    version: "3.9.1",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -772,7 +772,7 @@
       titleRun2: "Quick reminder",
       titleRun3: "Last tip before you play",
       run1Lines: [
-        "You'll see French word traps one by one.\nDecide whether each one is true or false.",
+        "You'll see a French word and an English word.\nDecide whether they have the same meaning or a different meaning.",
         "Correct answer: +1 point.",
         "Wrong answer: +1 mistake.",
         "After {maxChances} mistakes, the game ends.",
@@ -971,6 +971,8 @@
       fpLong: "",
       trueLabel: "Same meaning",
       falseLabel: "Different meaning",
+      // v3.9.1: caption on the streak bar during a run
+      streakLabel: "Streak",
       gameOverTitle: "Game over",
 
       // Content loading (LANDING guard)

@@ -234,9 +234,9 @@
           ${it.exampleFr && it.exampleEn ? `<p class="wt-lv-example" lang="fr">${esc(it.exampleFr)}</p><p class="wt-lv-example" lang="en">${esc(it.exampleEn)}</p>` : ""}
         </div>
         <p class="wt-lv-question">${esc(t("question"))}</p>
-        <div class="wt-actions wt-lv-answers" id="wt-lv-answers">
-          <button class="wt-btn wt-btn--primary" data-lv-answer="true">${esc(t("sameLabel"))}</button>
-          <button class="wt-btn wt-btn--secondary" data-lv-answer="false">${esc(t("differentLabel"))}</button>
+        <div class="wt-choices wt-lv-answers" id="wt-lv-answers">
+          <button class="wt-choice wt-choice--same" data-lv-answer="true"><span class="wt-choice-icon" aria-hidden="true">=</span><span class="wt-choice-label">${esc(t("sameLabel"))}</span></button>
+          <button class="wt-choice wt-choice--diff" data-lv-answer="false"><span class="wt-choice-icon" aria-hidden="true">\u2260</span><span class="wt-choice-label">${esc(t("differentLabel"))}</span></button>
         </div>
         ${s.kind === "exam" ? `<p class="wt-muted wt-lv-exam-note">${esc(t("examNoFeedback"))}</p>` : ""}
         <div id="wt-lv-feedback"></div>
