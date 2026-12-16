@@ -120,7 +120,10 @@
     return text ? `<span class="wt-lv-pill wt-lv-pill--${mod}">${esc(text)}</span>` : "";
   }
 
-  function render(html) {
+  // v3.9.2: during a practice, exam or daily card, the page intro is hidden so the
+  // word and both answers fit on a phone screen.
+  function render(html, inSession) {
+    document.body.classList.toggle("wt-lv-in-session", inSession === true);
     root.innerHTML = html;
     root.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -240,7 +243,7 @@
         </div>
         ${s.kind === "exam" ? `<p class="wt-muted wt-lv-exam-note">${esc(t("examNoFeedback"))}</p>` : ""}
         <div id="wt-lv-feedback"></div>
-      </div>`);
+      </div>`, true);
   }
 
   function answer(value) {

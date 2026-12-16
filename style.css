@@ -5128,3 +5128,9 @@ particle rings"
 .wt-lv-play {
   position: relative;
 }
+
+/* v3.9.2: a levels session shows the card only (the intro comes back on the list and the result). */
+body.wt-lv-in-session .wt-lv-intro,
+body.wt-lv-in-session .wt-lv-footnote {
+  display: none;
+}
