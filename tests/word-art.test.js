@@ -71,9 +71,12 @@ describe("word art above the words (v3.10.0)", () => {
     expect(sw).toContain('path === "/word-art.js"');
   });
 
-  test("the words sit on the quiz's navy panel", () => {
+  test("calm colours: white word card, one blue for both answers", () => {
     const css = read("style.css");
-    expect(css).toContain("--wt-panel: 30 58 138;");
+    expect(css).toContain("v3.11.0: CALM COLOURS");
+    expect(css).not.toContain("--wt-panel: 30 58 138;");
+    const block = css.slice(css.indexOf("v3.11.0: CALM COLOURS"));
+    expect(block).toContain("--answer-fill: 3 105 161;");
     expect(css).toContain(".wt-word-art[data-still]");
     expect(css).toContain("prefers-reduced-motion");
   });

@@ -22,8 +22,8 @@
     trap: "Different meanings: it's a trap!"
   };
 
-  const NAVY = "#1e3a8a";
-  const SKY = "#dbeafe";
+  const NAVY = "#0e5a8a";
+  const SKY = "#e0f2fe";
 
   function themeFor(item) {
     const cat = item && typeof item.category === "string" ? item.category.trim() : "";
@@ -72,7 +72,7 @@
 
   // Between the bubbles: a question mark before the answer.
   const ASK = () =>
-    `<g class="wa-ask"><circle cx="115" cy="28" r="14" fill="#facc15" stroke="${NAVY}" stroke-width="2.5"/>` +
+    `<g class="wa-ask"><circle cx="115" cy="28" r="14" fill="#fff" stroke="${NAVY}" stroke-width="2.5"/>` +
     `<text x="115" y="35" fill="${NAVY}" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="20" text-anchor="middle">?</text></g>`;
 
   // Same meaning: a bridge builds itself from the FR side to the EN side,

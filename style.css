@@ -5189,45 +5189,66 @@ body.wt-lv-in-session .wt-lv-footnote {
 }
 
 /* ==========================================
-   v3.10.0: QUIZ LOOK
-   The two words sit on a navy panel with a white border, like the statement
-   of the Pickleball Rules Quiz, and slide in at each new word. Green or red
-   after the answer (rules above) still win, as they come with the feedback.
+   v3.11.0: CALM COLOURS
+   One job per colour: the words sit on a white card (content), the two
+   answer buttons share the Word Traps blue (what you can tap), and only the
+   answer brings green or red (status). The card arrives with a short,
+   non-bouncy slide, and it adapts to dark mode through the surface tokens.
+   Green or red after the answer (rules above) still win.
 ============================================ */
 .wt-container:not([data-wt-bonus="fall"]) .wt-terms-box,
 .wt-lv-pair {
-  --wt-panel: 30 58 138;
-  background: rgb(var(--wt-panel));
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 6px rgb(var(--wt-panel) / 0.16), 0 14px 28px rgb(var(--wt-panel) / 0.25);
-  animation: wt-word-serve 260ms ease-out;
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 12px 32px rgb(14 90 138 / 0.12);
+  animation: wt-word-serve 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.wt-container:not([data-wt-bonus="fall"]) .wt-terms-box :is(.wt-term-word, .wt-term-example),
-.wt-lv-pair :is(.wt-lv-term, .wt-lv-example) {
-  color: #fff;
+.wt-container:not([data-wt-bonus="fall"]) .wt-terms-box .wt-term-word,
+.wt-lv-pair .wt-lv-term {
+  color: rgb(var(--text-strong));
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .wt-container:not([data-wt-bonus="fall"]) .wt-terms-box .wt-term-lang,
 .wt-lv-pair .wt-lv-lang {
-  color: rgb(30 58 138);
-  background: #fff;
-  border-color: #fff;
-}
-
-.wt-container:not([data-wt-bonus="fall"]) .wt-terms-box :is(.wt-term-vs, .wt-term-examples, .wt-term-row + .wt-term-row) {
-  border-top-color: rgb(255 255 255 / 0.35);
+  color: rgb(var(--primary-dark));
+  background: rgb(var(--primary) / 0.14);
+  border-color: transparent;
+  letter-spacing: 0.06em;
 }
 
 .wt-container:not([data-wt-bonus="fall"]) .wt-terms-box .wt-term-vs span {
-  background: #facc15;
-  border-color: #fff;
-  color: rgb(30 58 138);
+  background: rgb(var(--surface));
+  border-color: rgb(var(--primary) / 0.45);
+  color: rgb(var(--primary-dark));
 }
 
 @keyframes wt-word-serve {
-  from { transform: translateY(10px) scale(0.97); opacity: 0; }
+  from { transform: translateY(8px); opacity: 0; }
   to { transform: none; opacity: 1; }
+}
+
+/* Both answers share one blue, so neither looks like the right one before you answer */
+.wt-choice--same,
+.wt-choice--diff {
+  --answer-fill: 3 105 161;
+  --answer-edge: 12 74 110;
+  transition: transform 90ms ease-out, border-bottom-width 90ms ease-out, filter 120ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wt-container:not([data-wt-bonus="fall"]) .wt-terms-box,
+  .wt-lv-pair {
+    animation: wt-word-fade 200ms ease-out;
+  }
+}
+
+@keyframes wt-word-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* ==========================================
@@ -5247,15 +5268,15 @@ body.wt-lv-in-session .wt-lv-footnote {
   width: min(100%, 250px);
   height: auto;
   border-radius: 12px;
-  box-shadow: 0 6px 14px rgb(30 58 138 / 0.18);
+  box-shadow: 0 6px 14px rgb(14 90 138 / 0.14);
 }
 
 .wt-q-art__label {
   display: inline-block;
   padding: 3px 12px;
   border-radius: var(--r-pill);
-  background: rgb(30 58 138 / 0.08);
-  color: rgb(30 58 138);
+  background: rgb(var(--primary) / 0.14);
+  color: rgb(var(--primary-dark));
   font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.02em;
