@@ -485,7 +485,7 @@
 
   // ---------- boot ----------
   root.innerHTML = `<p class="wt-muted">${esc(t("loading"))}</p>`;
-  const url = "/content.json" + (cfg.version ? "?v=" + encodeURIComponent(cfg.version) : "");
+  const url = "../content.json" + (cfg.version ? "?v=" + encodeURIComponent(cfg.version) : "");
   fetch(url, { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
     .then((data) => {
