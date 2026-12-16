@@ -289,6 +289,38 @@
     return { status: "open", reason: "" };
   }
 
+  // Home page model (v3.9.2): where the player stands on the A1 -> C1 road and the one next step.
+  // next.kind: "practice" | "exam" | "paid" | "done". next.resume: the level was already started.
+  function homeModel(items, progress, isPremium, cfg) {
+    const s = settings(cfg);
+    const p = sanitizeProgress(progress);
+    const stats = levelStats(items);
+    const levels = LEVELS.map((l) => {
+      const e = p.levels[l] || null;
+      return {
+        level: l,
+        access: levelAccess(items, l, p, isPremium, cfg),
+        free: s.freeLevels.indexOf(l) >= 0,
+        passed: isLevelPassed(p, l),
+        best: e ? e.bestExam : 0,
+        known: e ? e.knownIds.length : 0,
+        total: stats[l].total,
+        current: false
+      };
+    });
+    const started = levels.some((x) => x.known > 0 || x.best > 0);
+    const target = levels.find((x) => !x.passed && x.access.status !== "soon") || null;
+    let next = { kind: "done", level: "", resume: false };
+    if (target && target.access.status === "open") {
+      const ready = target.known >= Math.min(target.total, s.examSize);
+      next = { kind: ready ? "exam" : "practice", level: target.level, resume: target.known > 0 || target.best > 0 };
+    } else if (target && target.access.reason === "premium") {
+      next = { kind: "paid", level: target.level, resume: false };
+    }
+    if (target && next.kind !== "done") target.current = true;
+    return { started, levels, next, premium: !!isPremium, examSize: s.examSize };
+  }
+
   const api = {
     LEVELS,
     DEFAULTS,
@@ -313,7 +345,8 @@
     rememberExamCards,
     lastExamIds,
     isLevelPassed,
-    levelAccess
+    levelAccess,
+    homeModel
   };
 
   if (typeof module === "object" && module && module.exports) module.exports = api;

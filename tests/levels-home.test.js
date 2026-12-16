@@ -1,0 +1,159 @@
+"use strict";
+
+const fs = require("node:fs");
+const path = require("node:path");
+const {
+  createWindowLike,
+  loadBrowserScript
+} = require("./helpers/browser-loader");
+
+const root = path.resolve(__dirname, "..");
+const items = JSON.parse(
+  fs.readFileSync(path.join(root, "content.json"), "utf8")
+).items;
+
+function loadAll() {
+  const windowLike = createWindowLike({ open: () => {} });
+  loadBrowserScript("config.js", { window: windowLike });
+  loadBrowserScript("levels-logic.js", { window: windowLike });
+  loadBrowserScript("ui.js", { window: windowLike });
+  return windowLike;
+}
+
+function idsFor(level, n) {
+  return items
+    .filter((it) => it.level === level)
+    .slice(0, n)
+    .map((it) => Number(it.id));
+}
+
+function progressWith(levels) {
+  return { version: 1, name: "", levels };
+}
+
+function renderHome(win, opts) {
+  const o = opts || {};
+  const cfg = win.WT_CONFIG;
+  if (o.progress) {
+    win.localStorage.setItem(
+      cfg.levelsPath.progressStorageKey,
+      JSON.stringify(o.progress)
+    );
+  }
+  const storage = {
+    isPremium: () => o.premium === true,
+    getRunsBalance: () => (o.runsLeft == null ? 3 : o.runsLeft),
+    getRunNumber: () => o.runs || 0,
+    getCounters: () => ({ runCompletes: o.runs || 0, runStarts: o.runs || 0 })
+  };
+  const fakeThis = {
+    config: cfg,
+    wording: win.WT_WORDING,
+    storage,
+    _nav: {},
+    _runtime: {
+      contentItems: o.loading ? [] : items,
+      contentTotal: o.loading ? 0 : items.length
+    }
+  };
+  return win.WT_UI.prototype._renderLanding.call(fakeThis);
+}
+
+function text(html) {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+describe("levels-first home (v3.9.2)", () => {
+  it("homeModel leads a new player to A1 practice", () => {
+    const api = loadAll().WT_Levels;
+    const m = api.homeModel(items, null, false, {});
+    expect(m.started).toBe(false);
+    expect(m.next).toEqual({ kind: "practice", level: "A1", resume: false });
+    expect(m.levels.map((x) => x.access.reason)).toEqual([
+      "",
+      "premium",
+      "premium",
+      "premium",
+      "premium"
+    ]);
+    expect(m.levels[0].current).toBe(true);
+  });
+
+  it("homeModel asks for the exam once enough A1 words are known", () => {
+    const api = loadAll().WT_Levels;
+    const p = progressWith({ A1: { knownIds: idsFor("A1", 20) } });
+    const m = api.homeModel(items, p, false, {});
+    expect(m.next).toEqual({ kind: "exam", level: "A1", resume: true });
+  });
+
+  it("homeModel asks a free player to unlock A2 after passing A1", () => {
+    const api = loadAll().WT_Levels;
+    const p = progressWith({
+      A1: { bestExam: 19, passedAt: "2026-12-01T00:00:00Z", knownIds: [] }
+    });
+    expect(api.homeModel(items, p, false, {}).next).toEqual({
+      kind: "paid",
+      level: "A2",
+      resume: false
+    });
+    expect(api.homeModel(items, p, true, {}).next).toEqual({
+      kind: "practice",
+      level: "A2",
+      resume: false
+    });
+  });
+
+  it("homeModel has nothing left once every level is passed", () => {
+    const api = loadAll().WT_Levels;
+    const passed = {};
+    api.LEVELS.forEach((l) => {
+      passed[l] = { bestExam: 18, passedAt: "2026-12-01T00:00:00Z" };
+    });
+    const m = api.homeModel(items, progressWith(passed), true, {});
+    expect(m.next.kind).toBe("done");
+    expect(m.levels.every((x) => !x.current)).toBe(true);
+  });
+
+  it("shows one main step, the 5-level road and the offer to a new player", () => {
+    const html = renderHome(loadAll());
+    const t = text(html);
+    expect(html).toContain("wt-card--levels-home");
+    expect(t).toContain("French false friends in 5 levels");
+    expect(html.match(/wt-btn--primary/g)).toHaveLength(1);
+    expect(html).toContain('data-levels-query="level=A1&amp;start=practice"');
+    expect(t).toContain("Start level A1");
+    expect(html.match(/class="wt-road__item/g)).toHaveLength(5);
+    expect(t).toContain("A1 is free.");
+    expect(html).toContain('data-action="start-run"');
+    expect(html).toContain('data-levels-query="start=daily"');
+  });
+
+  it("keeps the free A1 path first when the free games are used up", () => {
+    const p = progressWith({ A1: { knownIds: idsFor("A1", 6) } });
+    const html = renderHome(loadAll(), { progress: p, runsLeft: 0, runs: 3 });
+    const t = text(html);
+    expect(t).toContain("Continue level A1");
+    expect(t).toContain("6 of 59 words known so far");
+    expect(html).not.toContain('data-action="start-run"');
+  });
+
+  it("shows the A1 score and asks for Full access after A1 is passed", () => {
+    const p = progressWith({
+      A1: { bestExam: 19, passedAt: "2026-12-01T00:00:00Z" }
+    });
+    const html = renderHome(loadAll(), { progress: p, runs: 2 });
+    const t = text(html);
+    expect(t).toContain("Unlock level A2");
+    expect(t).toContain("Passed · 19/20");
+    expect(t).not.toContain("A1 is free.");
+  });
+
+  it("shows the first step disabled while the words load", () => {
+    const html = renderHome(loadAll(), { loading: true });
+    expect(html).toMatch(/wt-btn--primary"[^>]*disabled/);
+    expect(text(html)).toContain("Start level A1");
+  });
+});
