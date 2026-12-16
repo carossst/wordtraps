@@ -5290,12 +5290,12 @@ body.wt-lv-in-session .wt-lv-footnote {
 }
 
 .wt-word-art[data-state="trap"] .wt-q-art__label {
-  background: rgb(var(--danger-dark));
-  color: #fff;
+  background: #f59e0b;
+  color: #1f2937;
 }
 
 .wt-word-art[data-state="bridge"] .wt-q-art__label {
-  background: rgb(var(--success-dark));
+  background: rgb(3 105 161);
   color: #fff;
 }
 

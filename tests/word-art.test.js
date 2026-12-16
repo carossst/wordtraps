@@ -80,4 +80,23 @@ describe("word art above the words (v3.10.0)", () => {
     expect(css).toContain(".wt-word-art[data-still]");
     expect(css).toContain("prefers-reduced-motion");
   });
+  test("the drawings keep green and red for the player's result only", () => {
+    const all = [true, false].map((same) =>
+      art.render(
+        {
+          id: 1,
+          termFr: "a",
+          termEn: "b",
+          category: "Business",
+          correctAnswer: same
+        },
+        { reveal: true }
+      )
+    );
+    for (const svg of all) {
+      expect(svg).not.toMatch(
+        /#(16a34a|22c55e|15803d|dc2626|b91c1c|ef4444|7f1d1d)/i
+      );
+    }
+  });
 });
