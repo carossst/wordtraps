@@ -5134,3 +5134,8 @@ body.wt-lv-in-session .wt-lv-intro,
 body.wt-lv-in-session .wt-lv-footnote {
   display: none;
 }
+
+/* The levels root only takes focus to move screen readers; no box around the whole card. */
+#wt-levels-app:focus {
+  outline: none;
+}
