@@ -218,6 +218,15 @@
     renderCard();
   }
 
+  // v3.10.0: animated picture above the words (word-art.js), same as the main game.
+  function wordArt(it, reveal) {
+    try {
+      return window.WT_WordArt ? window.WT_WordArt.render(it, { reveal }) : "";
+    } catch (_) {
+      return "";
+    }
+  }
+
   function renderCard() {
     const s = session;
     const it = s.cards[s.index];
@@ -231,6 +240,7 @@
           <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
           <p class="wt-muted wt-lv-progress">${esc(title)} · ${esc(progressText)}</p>
         </div>
+        <div id="wt-lv-art">${wordArt(it, false)}</div>
         <div class="wt-lv-pair" aria-live="polite">
           <p class="wt-lv-term"><span class="wt-lv-lang">FR</span> ${esc(it.termFr)}</p>
           <p class="wt-lv-term"><span class="wt-lv-lang">EN</span> ${esc(it.termEn)}</p>
@@ -278,6 +288,9 @@
       next();
       return;
     }
+
+    const art = document.getElementById("wt-lv-art");
+    if (art) art.innerHTML = wordArt(it, true);
 
     const last = s.index >= s.cards.length - 1;
     const fb = document.getElementById("wt-lv-feedback");

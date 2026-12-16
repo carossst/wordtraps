@@ -1,0 +1,11 @@
+{
+  "note": "Files that are exactly the same in the Pickleball Rules Quiz and Word Traps. Change them in the quiz repo (carossst/pickleballgame), then run: npm run shared:sync -- --to <Word Traps folder>",
+  "files": {
+    "icons.js": "d1ca878df5d642ea9270be59e96216c54522100edad2620b71cc94816fbb190d",
+    "newsletter.js": "627370810c1b080af5de5cb448d9ef7b0f4ab2c9529606fcca2e9ed11d910712",
+    "play-fx.js": "24809aea583d51437984717c76932513091a1f60b86f31a3aaffcb0c92d73a26",
+    "pwa.js": "b1ba02ab7a5507b096b63307e5d30ce0d1065ed7fd864c62cc1a774be9a066c7",
+    "sfx.js": "62bd28e4e61bbe4939ec43774f78f73968cc9df47fff41700c41cb95dc21ed01",
+    "ui-newsletter.js": "82754e2a0825a9dc64fdfcd7188285ec9d8fba18164a7098061fa90a0c3c550f"
+  }
+}

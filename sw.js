@@ -58,6 +58,7 @@ const ASSETS_TO_CACHE = [
   "./sfx.js",
   "./end-fx.js",
   "./play-fx.js",
+  "./word-art.js",
   "./levels-logic.js",
   "./newsletter.js",
   "./ui-newsletter.js",
@@ -227,6 +228,7 @@ function isNetworkFirstAppShellRequest(req, url) {
     path === "/sfx.js" ||
     path === "/end-fx.js" ||
     path === "/play-fx.js" ||
+    path === "/word-art.js" ||
     path === "/newsletter.js" ||
     path === "/ui-newsletter.js" ||
     path === "/pwa.js" ||

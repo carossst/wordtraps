@@ -133,3 +133,14 @@ describe("levels home and flourishes (v3.9.2)", () => {
     expect(sw).toContain('"./levels-logic.js"');
   });
 });
+
+describe("answer shown on the word box (v3.9.3)", () => {
+  test("colours the word box from the feedback block and shows the +1 as a badge", () => {
+    const css = read("style.css");
+    expect(css).toContain(".wt-card:has(.wt-feedback--ok) .wt-terms-box");
+    expect(css).toContain(
+      ".wt-lv-play:has(.wt-lv-feedback--right) .wt-lv-pair"
+    );
+    expect(css).toMatch(/\.wt-fx-plus \{[^}]*background: #1f9d55/);
+  });
+});

@@ -9320,6 +9320,18 @@ ${(() => {
       questionPrompt = String(w.assertion || "").trim();
     }
 
+    // v3.10.0: animated picture above the words (word-art.js): the theme before
+    // the answer, a trap or a bridge after it. Not in Rapid Fire.
+    let wordArtHtml = "";
+    try {
+      wordArtHtml =
+        modeNow !== "BONUS" && window.WT_WordArt && typeof window.WT_WordArt.render === "function"
+          ? window.WT_WordArt.render(item, { reveal: !!(this._runtime.feedbackPending && this._runtime.lastAnswer) })
+          : "";
+    } catch (_) {
+      wordArtHtml = "";
+    }
+
     const questionHtml = `
 
 
@@ -9328,6 +9340,7 @@ ${questionPrompt ? `
     ${escapeHtml(questionPrompt)}
   </p>
 ` : ``}
+${wordArtHtml}
 <div class="wt-terms-box">
   <div class="wt-term-row wt-term-row--fr">
     <span class="wt-term-lang wt-term-lang--fr">FR</span>
