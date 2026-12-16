@@ -71,12 +71,15 @@ describe("word art above the words (v3.10.0)", () => {
     expect(sw).toContain('path === "/word-art.js"');
   });
 
-  test("calm colours: white word card, one blue for both answers", () => {
+  test("app style: white word card and white answer buttons, like the rest of the game", () => {
     const css = read("style.css");
-    expect(css).toContain("v3.11.0: CALM COLOURS");
+    expect(css).toContain("v3.12.0: APP STYLE");
     expect(css).not.toContain("--wt-panel: 30 58 138;");
-    const block = css.slice(css.indexOf("v3.11.0: CALM COLOURS"));
-    expect(block).toContain("--answer-fill: 3 105 161;");
+    const block = css.slice(css.indexOf("v3.12.0: APP STYLE"));
+    expect(block).not.toContain("--answer-fill: 3 105 161;");
+    expect(block).toMatch(
+      /\.wt-choice--diff \{\s*background: rgb\(var\(--surface\)\)/
+    );
     expect(css).toContain(".wt-word-art[data-still]");
     expect(css).toContain("prefers-reduced-motion");
   });

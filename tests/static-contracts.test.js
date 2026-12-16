@@ -141,6 +141,8 @@ describe("answer shown on the word box (v3.9.3)", () => {
     expect(css).toContain(
       ".wt-lv-play:has(.wt-lv-feedback--right) .wt-lv-pair"
     );
-    expect(css).toMatch(/\.wt-fx-plus \{[^}]*background: #1f9d55/);
+    expect(css).toMatch(
+      /\.wt-fx-plus \{[^}]*background: rgb\(var\(--surface\)\)/
+    );
   });
 });

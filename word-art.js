@@ -23,7 +23,7 @@
   };
 
   const NAVY = "#0e5a8a";
-  const SKY = "#e0f2fe";
+  const SKY = "#f0f9ff";
 
   function themeFor(item) {
     const cat = item && typeof item.category === "string" ? item.category.trim() : "";
