@@ -78,14 +78,17 @@
   // Same meaning: a bridge builds itself from the FR side to the EN side,
   // then a check pops up between the two words.
   const BRIDGE = () =>
-    `<rect x="0" y="100" width="230" height="20" fill="#93c5fd"/>` +
-    `<g fill="none" stroke="#16a34a" stroke-linecap="round" stroke-linejoin="round">` +
+    `<rect x="0" y="100" width="230" height="20" fill="#bae6fd"/>` +
+    `<g fill="none" stroke="#0369a1" stroke-linecap="round" stroke-linejoin="round">` +
     `<path class="wa-bridge" d="M28 96 H202" stroke-width="7" pathLength="100"/>` +
     `<path class="wa-bridge wa-bridge--arch" d="M40 96 Q115 46 190 96" stroke-width="5" pathLength="100"/>` +
     `<path class="wa-bridge wa-bridge--struts" d="M77 96 V79 M115 96 V71 M153 96 V79" stroke-width="3.5" pathLength="100"/></g>` +
-    `<g class="wa-pop"><circle cx="115" cy="28" r="15" fill="#16a34a" stroke="#fff" stroke-width="3"/>` +
+    `<g class="wa-pop"><circle cx="115" cy="28" r="15" fill="#0369a1" stroke="#fff" stroke-width="3"/>` +
     `<path d="M107 28 l6 6 l10 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 
+  // Colours: the drawings never use green or red, which belong to the player's
+  // result (right or wrong). Same meaning is a blue bridge, a false friend is a
+  // steel trap with an amber warning.
   // Different meanings: a big trap snaps shut under the two words.
   function TRAP() {
     const teeth = (dir) =>
@@ -96,13 +99,13 @@
       `<rect x="66" y="106" width="98" height="7" rx="3.5" fill="#475569"/>` +
       `<path d="M78 106 q-8 -10 -2 -22 M152 106 q8 -10 2 -22" fill="none" stroke="#475569" stroke-width="3"/>` +
       `<g class="wa-jaw wa-jaw--top">` +
-      `<path d="M76 82 a39 26 0 0 1 78 0 z" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>${teeth(1)}</g>` +
+      `<path d="M76 82 a39 26 0 0 1 78 0 z" fill="#64748b" stroke="#1e293b" stroke-width="3"/>${teeth(1)}</g>` +
       `<g class="wa-jaw wa-jaw--bottom">` +
-      `<path d="M76 82 a39 22 0 0 0 78 0 z" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>${teeth(-1)}</g>` +
+      `<path d="M76 82 a39 22 0 0 0 78 0 z" fill="#475569" stroke="#1e293b" stroke-width="3"/>${teeth(-1)}</g>` +
       `<g class="wa-snap" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round">` +
       `<line x1="64" y1="66" x2="52" y2="58"/><line x1="166" y1="66" x2="178" y2="58"/>` +
       `<line x1="62" y1="84" x2="48" y2="84"/><line x1="168" y1="84" x2="182" y2="84"/></g>` +
-      `<g class="wa-pop"><circle cx="115" cy="28" r="15" fill="#dc2626" stroke="#fff" stroke-width="3"/>` +
+      `<g class="wa-pop"><circle cx="115" cy="28" r="15" fill="#f59e0b" stroke="#fff" stroke-width="3"/>` +
       `<text x="115" y="36" fill="#fff" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="22" text-anchor="middle">!</text></g>`
     );
   }
