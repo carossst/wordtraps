@@ -1,4 +1,4 @@
-// pwa.js v2.0 - Word Traps
+// pwa.js - PWA helpers
 // Install prompt logic (A2HS) - KISS
 // UI owns when to show; copy is in WT_WORDING.installPrompt.*
 
