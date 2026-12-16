@@ -5140,56 +5140,44 @@ body.wt-lv-in-session .wt-lv-footnote {
   outline: none;
 }
 
-/* v3.9.3: the answer shows on the word box, like the Pickleball Rules Quiz:
-   green when right, red when wrong, until Next. Keyed on the feedback block,
-   so a re-render keeps the colour. */
+/* v3.9.3, lighter in v3.12.0: the word box shows the answer until Next,
+   in the same soft style as the explanation box (pale green or red, coloured
+   border), so it stays in the game's light look. Keyed on the feedback
+   block, so a re-render keeps the colour. */
 .wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok) .wt-terms-box,
 .wt-lv-play:has(.wt-lv-feedback--right) .wt-lv-pair {
-  background: rgb(var(--success-dark));
-  border-color: rgb(var(--success-dark));
-  box-shadow: 0 0 0 5px rgb(var(--success) / 0.35);
+  background: rgb(var(--success) / 0.10);
+  border: 2px solid rgb(var(--success) / 0.65);
+  box-shadow: none;
   animation: none;
 }
 
 .wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--bad) .wt-terms-box,
 .wt-lv-play:has(.wt-lv-feedback--wrong) .wt-lv-pair {
-  background: rgb(var(--danger-dark));
-  border-color: rgb(var(--danger-dark));
-  box-shadow: 0 0 0 5px rgb(var(--danger) / 0.35);
+  background: rgb(var(--danger) / 0.08);
+  border: 2px solid rgb(var(--danger) / 0.65);
+  box-shadow: none;
   animation: none;
 }
 
-.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok, .wt-feedback--bad) .wt-terms-box :is(.wt-term-word, .wt-term-example),
-.wt-lv-play:has(.wt-lv-feedback) .wt-lv-pair :is(.wt-lv-term, .wt-lv-example) {
-  color: #fff;
-}
-
-.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok, .wt-feedback--bad) .wt-terms-box .wt-term-lang,
-.wt-lv-play:has(.wt-lv-feedback) .wt-lv-pair .wt-lv-lang {
-  background: #fff;
-}
-
-.wt-container:not([data-wt-bonus="fall"]) .wt-card:has(.wt-feedback--ok, .wt-feedback--bad) .wt-terms-box .wt-term-row + .wt-term-row {
-  border-top-color: rgb(255 255 255 / 0.35);
-}
-
-/* v3.9.3: the +1 is a solid green badge, easy to see on any background. */
+/* v3.9.3, lighter in v3.12.0: the +1 is a small white badge with green
+   text and a green border, like the game's other chips. */
 .wt-fx-plus {
   top: 30%;
-  padding: 2px 16px;
-  border: 3px solid #fff;
+  padding: 0 12px;
+  border: 2px solid rgb(var(--success) / 0.7);
   border-radius: 999px;
-  background: #1f9d55;
-  color: #fff;
-  font-size: 32px;
-  line-height: 1.2;
+  background: rgb(var(--surface));
+  color: rgb(var(--success-dark));
+  font-size: 24px;
+  line-height: 1.3;
   text-shadow: none;
-  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.35);
-  animation-duration: 1300ms;
+  box-shadow: var(--shadow-1);
+  animation-duration: 1100ms;
 }
 
 /* ==========================================
-   v3.11.0: CALM COLOURS
+   v3.12.0: APP STYLE (was v3.11.0 calm colours)
    One job per colour: the words sit on a white card (content), the two
    answer buttons share the Word Traps blue (what you can tap), and only the
    answer brings green or red (status). The card arrives with a short,
@@ -5200,8 +5188,8 @@ body.wt-lv-in-session .wt-lv-footnote {
 .wt-lv-pair {
   background: rgb(var(--surface));
   border: 1px solid rgb(var(--border));
-  border-radius: 20px;
-  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 12px 32px rgb(14 90 138 / 0.12);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-1);
   animation: wt-word-serve 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -5231,12 +5219,50 @@ body.wt-lv-in-session .wt-lv-footnote {
   to { transform: none; opacity: 1; }
 }
 
-/* Both answers share one blue, so neither looks like the right one before you answer */
+/* v3.12.0: both answers look like the game's other buttons (white, thin
+   border), the same for both so neither looks like the right one. */
 .wt-choice--same,
 .wt-choice--diff {
-  --answer-fill: 3 105 161;
-  --answer-edge: 12 74 110;
-  transition: transform 90ms ease-out, border-bottom-width 90ms ease-out, filter 120ms ease-out;
+  background: rgb(var(--surface));
+  color: rgb(var(--text-strong));
+  border: 1px solid rgb(var(--border));
+  border-bottom: 3px solid rgb(var(--border));
+  box-shadow: var(--shadow-1);
+  transition: transform 90ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out;
+}
+
+.wt-choice--same .wt-choice-icon,
+.wt-choice--diff .wt-choice-icon {
+  color: rgb(var(--primary-dark));
+}
+
+.wt-choice--same:active,
+.wt-choice--diff:active {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+  background: rgb(var(--surface-muted));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wt-choice--same:hover,
+  .wt-choice--diff:hover {
+    filter: none;
+    border-color: rgb(var(--primary) / 0.6);
+  }
+}
+
+.wt-choice--same.wt-choice--flash-ok,
+.wt-choice--diff.wt-choice--flash-ok {
+  background: rgb(var(--success) / 0.12);
+  border-color: rgb(var(--success) / 0.7);
+  box-shadow: none;
+}
+
+.wt-choice--same.wt-choice--flash-bad,
+.wt-choice--diff.wt-choice--flash-bad {
+  background: rgb(var(--danger) / 0.10);
+  border-color: rgb(var(--danger) / 0.7);
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5267,8 +5293,8 @@ body.wt-lv-in-session .wt-lv-footnote {
   display: block;
   width: min(100%, 250px);
   height: auto;
-  border-radius: 12px;
-  box-shadow: 0 6px 14px rgb(14 90 138 / 0.14);
+  border-radius: var(--r-card);
+  border: 1px solid rgb(var(--border));
 }
 
 .wt-q-art__label {
@@ -5290,13 +5316,13 @@ body.wt-lv-in-session .wt-lv-footnote {
 }
 
 .wt-word-art[data-state="trap"] .wt-q-art__label {
-  background: #f59e0b;
-  color: #1f2937;
+  background: rgb(245 158 11 / 0.16);
+  color: rgb(146 64 14);
 }
 
 .wt-word-art[data-state="bridge"] .wt-q-art__label {
-  background: rgb(3 105 161);
-  color: #fff;
+  background: rgb(var(--primary) / 0.14);
+  color: rgb(var(--primary-dark));
 }
 
 .wt-word-art svg * {
