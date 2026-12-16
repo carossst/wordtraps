@@ -117,3 +117,19 @@ describe("static app contracts", () => {
     expect(ui).toMatch(/!isFirstVisit && microTrust/);
   });
 });
+
+describe("levels home and flourishes (v3.9.2)", () => {
+  test("loads play-fx.js and levels-logic.js on the home and levels pages", () => {
+    const index = read("index.html");
+    const levels = read("levels/index.html");
+    const sw = read("sw.js");
+    expect(index).toContain('src="./levels-logic.js"');
+    expect(index.indexOf("levels-logic.js")).toBeLessThan(
+      index.indexOf('src="./ui.js"')
+    );
+    expect(index).toContain('src="./play-fx.js"');
+    expect(levels).toContain('src="/play-fx.js"');
+    expect(sw).toContain('"./play-fx.js"');
+    expect(sw).toContain('"./levels-logic.js"');
+  });
+});

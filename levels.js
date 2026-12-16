@@ -120,7 +120,10 @@
     return text ? `<span class="wt-lv-pill wt-lv-pill--${mod}">${esc(text)}</span>` : "";
   }
 
-  function render(html) {
+  // v3.9.2: during a practice, exam or daily card, the page intro is hidden so the
+  // word and both answers fit on a phone screen.
+  function render(html, inSession) {
+    document.body.classList.toggle("wt-lv-in-session", inSession === true);
     root.innerHTML = html;
     root.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -240,7 +243,7 @@
         </div>
         ${s.kind === "exam" ? `<p class="wt-muted wt-lv-exam-note">${esc(t("examNoFeedback"))}</p>` : ""}
         <div id="wt-lv-feedback"></div>
-      </div>`);
+      </div>`, true);
   }
 
   function answer(value) {
@@ -251,6 +254,16 @@
     const right = value === it.correctAnswer;
     if (right) s.score++;
     else s.missed.push(it);
+    s.streak = right ? (s.streak || 0) + 1 : 0;
+
+    // v3.9.2: +1 and streak flourishes in practice and today's 5 (play-fx.js). Not in the exam.
+    if (s.kind !== "exam" && window.WT_PlayFx) {
+      try {
+        window.WT_PlayFx.note({ correct: right, streak: s.streak });
+      } catch (_) {
+        /* decoration only */
+      }
+    }
 
     if (s.kind === "practice") {
       api.recordPracticeAnswer(progress, s.level, it.id, right);
@@ -482,13 +495,27 @@
       items = Array.isArray(data && data.items) ? data.items : [];
       if (!items.length) throw new Error("empty");
       let start = "";
+      let level = "";
       try {
-        start = new URLSearchParams(window.location.search).get("start") || "";
+        const q = new URLSearchParams(window.location.search);
+        start = q.get("start") || "";
+        level = String(q.get("level") || "").toUpperCase();
       } catch (_) {
         start = "";
       }
+      if (api.LEVELS.indexOf(level) < 0) level = "";
+      // v3.9.2: the home page opens a level (?level=A2) or starts a session there (&start=practice|exam).
+      // startSession falls back to the list when the level is not open.
       if (start === "daily") startSession("daily", "");
-      else renderList();
+      else if (level && (start === "practice" || start === "exam")) startSession(start, level);
+      else {
+        renderList();
+        if (level) {
+          const el = document.getElementById("wt-lv-" + level);
+          const box = el && el.closest(".wt-lv-level");
+          if (box && box.scrollIntoView) box.scrollIntoView({ block: "start" });
+        }
+      }
     })
     .catch(() => {
       root.innerHTML = `<p class="wt-muted">${esc(t("loadError"))}</p>`;

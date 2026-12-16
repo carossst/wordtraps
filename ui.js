@@ -1643,7 +1643,12 @@ void function () {
               );
             }
           } catch (_) { /* silent */ }
-          window.location.href = levelsUrl;
+          // v3.9.2: the home road and main button can open one level or start a session there.
+          const levelsSource = event && event.target && event.target.closest
+            ? event.target.closest("[data-levels-query]")
+            : null;
+          const levelsQuery = levelsSource ? String(levelsSource.getAttribute("data-levels-query") || "").trim() : "";
+          window.location.href = /^[a-z0-9=&]+$/i.test(levelsQuery) ? `${levelsUrl}?${levelsQuery}` : levelsUrl;
           break;
         }
 
@@ -4400,6 +4405,16 @@ void function () {
       correctAnswer: (res.correctAnswer === true || res.correctAnswer === false) ? res.correctAnswer : null,
       feedbackLine: String(res.feedbackLine || "").trim()
     };
+
+    // v3.9.2: +1, streak flame and ball flourishes (play-fx.js, shared with the Pickleball Rules Quiz).
+    try {
+      if (window.WT_PlayFx) {
+        window.WT_PlayFx.note({
+          correct: res.isCorrect === true,
+          streak: Number(this._runtime?.microPics?.correctStreak || 0)
+        });
+      }
+    } catch (_) { /* decoration only */ }
 
     // A11Y: announce answer feedback via dedicated live region (avoid full-screen aria-live churn)
     try {
@@ -7231,6 +7246,147 @@ void function () {
     // First visit (no run played yet): headline, one CTA and one muted line only.
     // Leaderboard card and the second muted line appear after the first run.
     const isFirstVisit = !(Number.isFinite(runPlays) && runPlays >= 1);
+
+    // v3.9.2: levels-first home (same layout as the Pickleball Rules Quiz home).
+    // One main step on the A1 -> C1 road, the road itself, the offer, then quiet links.
+    // The one-shot post-paywall variant keeps the classic landing below.
+    const levelsHomeHtml = (() => {
+      const lpCfg = cfg?.levelsPath || {};
+      const api = window.WT_Levels;
+      if (!lpCfg.enabled || !api || typeof api.homeModel !== "function" || isPostPaywallVariant) return "";
+      const items = (this._runtime && Array.isArray(this._runtime.contentItems)) ? this._runtime.contentItems : [];
+      const contentReady = items.length > 0;
+      let progress = null;
+      try {
+        const key = api.settings(cfg).progressStorageKey;
+        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+        progress = raw ? JSON.parse(raw) : null;
+      } catch (_) { progress = null; }
+      const model = api.homeModel(items, progress, premium, cfg);
+      const lvW = w.levelsPath || {};
+      const levelName = (l) => String((lvW.levelName && lvW.levelName[l]) || l);
+      const tx = (k) => String(landing[k] || "").trim();
+
+      let bal = null;
+      if (!premium && this.storage && typeof this.storage.getRunsBalance === "function") {
+        try { bal = Number(this.storage.getRunsBalance()); } catch (_) { bal = null; }
+      }
+      const runsExhausted = (!premium && Number.isFinite(bal) && bal <= 0);
+
+      // Main step. While the words load, show the first step disabled.
+      const next = contentReady ? model.next : { kind: "practice", level: "A1", resume: false };
+      const cur = model.levels.find((x) => x.level === next.level) || null;
+      let mainAttrs = "";
+      let mainLabel = "";
+      let mainNote = "";
+      if (next.kind === "practice") {
+        mainAttrs = `data-action="open-levels" data-levels-query="level=${next.level}&amp;start=practice"`;
+        mainLabel = fillTemplate(tx(next.resume ? "homeContinueTemplate" : "homeStartTemplate"), { level: next.level });
+        if (next.resume && cur) mainNote = fillTemplate(tx("homeKnownTemplate"), { known: cur.known, total: cur.total, level: next.level });
+      } else if (next.kind === "exam") {
+        mainAttrs = `data-action="open-levels" data-levels-query="level=${next.level}&amp;start=exam"`;
+        mainLabel = fillTemplate(tx("homeExamTemplate"), { level: next.level });
+        if (cur) mainNote = fillTemplate(tx("homeExamNoteTemplate"), { known: cur.known, total: cur.total, size: model.examSize });
+      } else if (next.kind === "paid") {
+        mainAttrs = `data-action="open-paywall"`;
+        mainLabel = fillTemplate(tx("homePaidTemplate"), { level: next.level });
+      } else if (runsExhausted) {
+        mainAttrs = `data-action="open-paywall"`;
+        mainLabel = tx("postPaywallCta");
+      } else {
+        mainAttrs = `data-action="start-run"`;
+        mainLabel = tx("homeDoneCta");
+      }
+      if (!mainLabel) return "";
+      const mainIsRun = /start-run/.test(mainAttrs);
+      const mainIsPaywall = /open-paywall/.test(mainAttrs);
+
+      // Road: one step per level.
+      const road = model.levels.map((x, i) => {
+        let status = "";
+        // While the words load, the model cannot tell open from soon: show the plain offer.
+        if (!contentReady) status = x.free ? tx("roadFree") : (premium ? "" : tx("roadFullAccess"));
+        else if (x.passed) status = fillTemplate(tx("roadPassedTemplate"), { score: x.best, size: model.examSize });
+        else if (x.access.status === "soon") status = tx("roadSoon");
+        else if (x.access.reason === "premium") status = tx("roadFullAccess");
+        else if (x.access.reason === "previous") status = fillTemplate(tx("roadAfterTemplate"), { previous: model.levels[i - 1] ? model.levels[i - 1].level : "" });
+        else if (x.known > 0 && !x.current) status = fillTemplate(tx("roadKnownTemplate"), { known: x.known, total: x.total });
+        else if (x.free) status = tx("roadFree");
+        else status = tx("roadOpen");
+        const isCurrent = contentReady ? x.current : (i === 0);
+        const cls = [
+          "wt-road__item",
+          x.passed ? "is-passed" : "",
+          isCurrent ? "is-current" : "",
+          (contentReady ? (x.access.status !== "open" && !x.passed) : (!x.free && !premium)) ? "is-locked" : ""
+        ].filter(Boolean).join(" ");
+        return `
+          <li class="${cls}">
+            <button type="button" class="wt-road__step" data-action="open-levels" data-levels-query="level=${x.level}"${isCurrent ? ` aria-current="step"` : ``}>
+              <span class="wt-road__mark" aria-hidden="true">${escapeHtml(x.level)}</span>
+              <span class="wt-road__name"><span class="sr-only">${escapeHtml(x.level)} </span>${escapeHtml(levelName(x.level))}</span>
+              <span class="wt-road__status">${escapeHtml(status)}</span>
+            </button>
+          </li>`;
+      }).join("");
+
+      const offer = (!premium && !mainIsPaywall && tx("offerLine"))
+        ? `
+          <div class="wt-road-offer">
+            <p class="wt-muted wt-m-0">${escapeHtml(tx("offerLine"))}</p>
+            ${tx("offerCta") ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(tx("offerCta"))}</button>` : ``}
+          </div>`
+        : ``;
+
+      // Quiet links: quick game, today's 5, mistakes.
+      const links = [];
+      if (!mainIsRun && !runsExhausted && tx("quickGameCta")) {
+        links.push(`<button type="button" class="wt-text-action" data-action="start-run"${contentReady ? "" : " disabled"}>${escapeHtml(tx("quickGameCta"))}</button>`);
+      }
+      if (tx("dailyLinkCta")) {
+        links.push(`<button type="button" class="wt-text-action" data-action="open-levels" data-levels-query="start=daily">${escapeHtml(tx("dailyLinkCta"))}</button>`);
+      }
+      try {
+        const minWrong = clampInt(Number(cfg?.mistakesOnly?.minWrongItemsToShowToggle), 1, 9999);
+        let mistakesCount = 0;
+        if (this.storage && typeof this.storage.getActiveMistakesCount === "function") {
+          mistakesCount = Number(this.storage.getActiveMistakesCount()) || 0;
+        }
+        let practiceLeft = true;
+        if (!premium && this.storage && typeof this.storage.getPracticeRunsRemaining === "function") {
+          const r = Number(this.storage.getPracticeRunsRemaining());
+          practiceLeft = Number.isFinite(r) && r > 0;
+        }
+        const tpl = tx("practiceCtaTemplate");
+        if (runCompletes >= 1 && mistakesCount >= minWrong && practiceLeft && tpl) {
+          links.push(`<button type="button" class="wt-text-action" data-action="start-practice">${escapeHtml(fillTemplate(tpl, { count: String(mistakesCount), pluralS: mistakesCount > 1 ? "s" : "" }))}</button>`);
+        }
+      } catch (_) { /* no mistakes link */ }
+
+      const lead = fillTemplate(tx("homeLead"), { size: model.examSize });
+
+      return `
+  <div class="wt-card wt-card--landing wt-card--levels-home">
+${landingHeaderRowHtml}
+    ${landingUrgencyHtml}
+    ${tx("homeTitle") ? `<h1 class="wt-home-title">${escapeHtml(tx("homeTitle"))}</h1>` : ``}
+    ${lead ? `<p class="wt-sub wt-home-lead">${escapeHtml(lead)}</p>` : ``}
+    <div class="wt-actions wt-actions--landing">
+      <button type="button" class="wt-btn wt-btn--primary" ${mainAttrs}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
+      ${mainNote ? `<p class="wt-meta wt-home-next">${escapeHtml(mainNote)}</p>` : ``}
+    </div>
+    <ol class="wt-road wt-road--5" aria-label="${escapeHtml(tx("roadAria"))}">${road}
+    </ol>
+    ${offer}
+    ${links.length ? `<div class="wt-home-links">${links.join("")}</div>` : ``}
+    ${postCompletionHtml}
+    ${(!isFirstVisit && window.WT_UI_Leaderboard && typeof window.WT_UI_Leaderboard.renderLandingCard === "function")
+      ? window.WT_UI_Leaderboard.renderLandingCard(this, { escapeHtml })
+      : ``}
+  </div>
+`;
+    })();
+    if (levelsHomeHtml) return levelsHomeHtml;
 
     return `
   <div class="wt-card wt-card--landing">

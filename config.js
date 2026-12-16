@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.9.1",
+    version: "3.9.2",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -763,6 +763,29 @@
       postPaywallCta: "Unlock full access",
       levelsCta: "Play by level, A1 to C1",
       levelsCtaAfterFree: "Keep going free: level A1",
+
+      // v3.9.2: levels-first home (same layout as the Pickleball Rules Quiz home)
+      homeTitle: "French false friends in 5 levels",
+      homeLead: "A French word, an English word: same meaning or not? Practise each level, then pass a {size}-word exam to get your certificate.",
+      homeStartTemplate: "Start level {level}",
+      homeContinueTemplate: "Continue level {level}",
+      homeKnownTemplate: "{known} of {total} words known so far",
+      homeExamTemplate: "Take the {level} exam",
+      homeExamNoteTemplate: "You know {known} of {total} words. The exam has {size}.",
+      homePaidTemplate: "Unlock level {level}",
+      homeDoneCta: "Play a quick game",
+      quickGameCta: "Quick game",
+      dailyLinkCta: "Today's 5 traps",
+      roadAria: "Your levels, A1 to C1",
+      roadPassedTemplate: "Passed · {score}/{size}",
+      roadKnownTemplate: "{known}/{total} words",
+      roadFree: "Free",
+      roadOpen: "Open",
+      roadFullAccess: "Full access",
+      roadAfterTemplate: "After {previous}",
+      roadSoon: "Coming soon",
+      offerLine: "A1 is free. A2 to C1 come with Full access, a one-time unlock.",
+      offerCta: "See Full access",
 
       postPaywallSbTitle: "Before you decide...",
       postPaywallSbBody: "High Focus Mode is also available from the target icon."
