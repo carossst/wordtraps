@@ -107,6 +107,10 @@
     );
   }
 
+  // The game re-renders the feedback screen once or twice. The result picture
+  // plays its animation the first time only, then stays still.
+  let lastRevealKey = "";
+
   /**
    * @param {object} item  a content item (termFr, termEn, category, correctAnswer)
    * @param {object} [opts] { reveal: true } to show the result picture after the answer
@@ -125,9 +129,17 @@
       state = same ? "bridge" : "trap";
       label = LABELS[state];
     }
+    let still = false;
+    if (reveal) {
+      const key = `${item.id ?? ""}|${item.termFr ?? ""}|${item.termEn ?? ""}`;
+      still = key === lastRevealKey;
+      lastRevealKey = key;
+    } else {
+      lastRevealKey = "";
+    }
     const scene = reveal ? "" : SCENE[theme]();
     return (
-      `<figure class="wt-q-art wt-word-art" data-theme="${theme}" data-state="${state}">` +
+      `<figure class="wt-q-art wt-word-art" data-theme="${theme}" data-state="${state}"${still ? ' data-still="1"' : ""}>` +
       `<svg class="wt-q-art__img" viewBox="0 0 230 120" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">` +
       `<rect x="0" y="0" width="230" height="120" rx="12" fill="${SKY}"/>` +
       `${scene}${bubbles()}${middle}</svg>` +

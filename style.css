@@ -5424,6 +5424,24 @@ body.wt-lv-in-session .wt-lv-footnote {
   }
 }
 
+/* Re-rendered result picture: show the end of the animation at once. */
+.wt-word-art[data-still] *,
+.wt-word-art[data-still] .wt-q-art__img {
+  animation: none !important;
+}
+
+.wt-word-art[data-still] .wa-bridge {
+  stroke-dashoffset: 0;
+}
+
+.wt-word-art[data-still] .wa-pop {
+  transform: none;
+}
+
+.wt-word-art[data-still] .wa-snap {
+  opacity: 0.85;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wt-container:not([data-wt-bonus="fall"]) .wt-terms-box,
   .wt-lv-pair,
