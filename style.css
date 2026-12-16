@@ -5509,3 +5509,88 @@ body.wt-lv-in-session .wt-lv-footnote {
     opacity: 0.85;
   }
 }
+
+/* ============================================
+   v3.13.0: TODAY'S 5 TRAPS CARD
+   The daily game is a card on the home again, with the series of days
+   (one missed day per week keeps it) and a calendar reminder.
+============================================ */
+.wt-daily-card {
+  margin: 14px 0 6px;
+  padding: 12px 14px;
+  border: 1px solid rgb(var(--border));
+  border-left: 4px solid rgb(var(--primary));
+  border-radius: var(--r-card);
+  background: rgb(var(--surface));
+  text-align: left;
+}
+
+.wt-daily-card.is-done {
+  border-left-color: rgb(var(--success));
+}
+
+.wt-daily-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wt-daily-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: rgb(var(--text-strong));
+}
+
+.wt-daily-card__streak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.2em;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgb(var(--primary) / 0.14);
+  color: rgb(var(--primary-dark));
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.wt-daily-card.is-done .wt-daily-card__streak {
+  background: rgb(var(--success) / 0.14);
+  color: rgb(var(--success-dark));
+}
+
+.wt-daily-card__line {
+  margin: 4px 0 8px;
+  font-size: 0.95rem;
+  color: rgb(var(--text-muted));
+}
+
+.wt-daily-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+.wt-daily-card__cta {
+  min-height: 44px;
+}
+
+.wt-daily-card__remind {
+  font-size: 0.95rem;
+}
+
+.wt-daily-card__note {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  color: rgb(var(--text-muted));
+}
+
+.wt-lv-streak {
+  margin: 4px 0;
+  font-weight: 700;
+  color: rgb(var(--primary-dark));
+}
