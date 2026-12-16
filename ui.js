@@ -7310,7 +7310,7 @@ void function () {
         else if (x.access.status === "soon") status = tx("roadSoon");
         else if (x.access.reason === "premium") status = tx("roadFullAccess");
         else if (x.access.reason === "previous") status = fillTemplate(tx("roadAfterTemplate"), { previous: model.levels[i - 1] ? model.levels[i - 1].level : "" });
-        else if (x.known > 0 && contentReady) status = fillTemplate(tx("roadKnownTemplate"), { known: x.known, total: x.total });
+        else if (x.known > 0 && !x.current) status = fillTemplate(tx("roadKnownTemplate"), { known: x.known, total: x.total });
         else if (x.free) status = tx("roadFree");
         else status = tx("roadOpen");
         const isCurrent = contentReady ? x.current : (i === 0);
