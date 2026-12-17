@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.14.0",
+    version: "3.16.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -140,12 +140,14 @@
     // CEFR levels path (/levels/ page, levels-logic.js + levels.js)
     // - A1 is free (practice, exam, certificate).
     // - A2..C1 need Full access (same one-time unlock as the game) and the previous exam passed.
+    // - freePracticeLevels: practice there is free once the previous exam is passed (exam stays paid).
     // - A level needs examSize/2 "same" and examSize/2 "different" cards, else it shows "coming soon".
     // - Progress is kept apart from the game save, under its own key.
     levelsPath: {
       enabled: true,
       pageUrl: "/levels/",
       freeLevels: ["A1"],
+      freePracticeLevels: ["A2"],
       examSize: 20,
       passRatio: 0.8,
       practiceSize: 10,
@@ -537,9 +539,9 @@
       // Also used by storage.js tryRedeemPremiumCodeRemote (POST /redeem-code).
       apiBaseUrl: "https://wt-leaderboard.carolestromboni.workers.dev",
 
-      // Shown only until real scores come in (buildWindowRows falls back to
-      // these when the Worker returns an empty top list). Plausible names/scores.
-      seedScores: {
+      // Sample rows for local testing only. On the live site an empty
+      // leaderboard says so: made-up players must never look real.
+      seedScores: isLocalhost ? {
         weekly: [
           { nickname: "Zoe", scoreFP: 21 },
           { nickname: "Lex", scoreFP: 19 },
@@ -564,7 +566,7 @@
           { nickname: "NuanceHunter", scoreFP: 19 },
           { nickname: "BretonBella", scoreFP: 18 }
         ]
-      }
+      } : { weekly: [], all: [] }
     },
 
     // Support
@@ -773,6 +775,7 @@
       homeExamTemplate: "Take the {level} exam",
       homeExamNoteTemplate: "You know {known} of {total} words. The exam has {size}.",
       homePaidTemplate: "Unlock level {level}",
+      homePaidExamTemplate: "Unlock the {level} exam",
       homeDoneCta: "Play a quick game",
       quickGameCta: "Quick game",
       dailyLinkCta: "Today's 5 traps",
@@ -793,9 +796,10 @@
       roadFree: "Free",
       roadOpen: "Open",
       roadFullAccess: "Full access",
+      roadPracticeFree: "Free practice",
       roadAfterTemplate: "After {previous}",
       roadSoon: "Coming soon",
-      offerLine: "A1 is free. A2 to C1 come with Full access, a one-time unlock.",
+      offerLine: "A1 and A2 practice are free. The rest comes with Full access, a one-time unlock.",
       offerCta: "See Full access",
 
       postPaywallSbTitle: "Before you decide...",
@@ -939,6 +943,10 @@
       passedPill: "Passed",
       freePill: "Free",
       lockedPremiumPill: "Full access",
+      practiceFreePill: "Free practice",
+      practiceFreeBody: "Practice is free. The exam and certificate come with Full access.",
+      practiceFreeLaterTemplate: "Practice opens free once you pass the {previous} exam. The exam comes with Full access.",
+      examUnlockCta: "Unlock the exam",
       lockedPreviousPill: "Locked",
       soonPill: "Coming soon",
       lockedPremiumBody: "Included with Full access, the one-time unlock of Word Traps.",
@@ -1646,7 +1654,7 @@ Think you'd get it right?
       nextRefreshTemplate: "",
       weeklyResetLine: "Weekly reset: {localTime}.",
       loading: "Loading leaderboard...",
-      empty: "No public scores yet.",
+      empty: "No scores yet this week. Finish a game to be the first.",
       modalTitle: "Leaderboard",
       modalBodyDefault: "Weekly reset every Monday.",
       modalBodyJoined: "Weekly reset every Monday.",

@@ -109,6 +109,9 @@
     if (acc.status === "open") {
       return `${line}<div class="wt-actions"><button class="wt-btn wt-btn--secondary" data-lv-action="practice" data-lv-level="${nl}">${esc(fill(t("nextPracticeTemplate"), { level: nl }))}</button></div>`;
     }
+    if (acc.practiceFree) {
+      return `${line}<p class="wt-muted">${esc(t("practiceFreeBody"))}</p><div class="wt-actions"><button class="wt-btn wt-btn--secondary" data-lv-action="practice" data-lv-level="${nl}">${esc(fill(t("nextPracticeTemplate"), { level: nl }))}</button></div>`;
+    }
     if (acc.reason === "premium") {
       return `${line}<p class="wt-muted">${esc(t("lockedPremiumBody"))}</p><div class="wt-actions"><a class="wt-btn wt-btn--secondary" href="${esc(lp.paywallUrl || "/")}" data-lv-track="unlock-${nl}-after-${level}">${esc(fill(t("nextUnlockTemplate"), { level: nl }))}</a></div>`;
     }
@@ -144,7 +147,8 @@
       let pills = "";
       if (passed) pills += pill(t("passedPill"), "passed");
       if (acc.status === "open" && S.freeLevels.indexOf(l) >= 0) pills += pill(t("freePill"), "free");
-      if (acc.reason === "premium") pills += pill(t("lockedPremiumPill"), "premium");
+      if (acc.practiceFree) pills += pill(t("practiceFreePill"), "free");
+      else if (acc.reason === "premium") pills += pill(t("lockedPremiumPill"), "premium");
       if (acc.reason === "previous") pills += pill(t("lockedPreviousPill"), "locked");
       if (acc.status === "soon") pills += pill(t("soonPill"), "soon");
 
@@ -155,8 +159,16 @@
           <button class="wt-btn wt-btn--primary" data-lv-action="practice" data-lv-level="${l}">${esc(t("practiceCta"))}</button>
           <button class="wt-btn wt-btn--secondary" data-lv-action="exam" data-lv-level="${l}">${esc(t("examCta"))}</button>
           ${passed ? `<button class="wt-btn wt-btn--ghost" data-lv-action="certificate" data-lv-level="${l}">${esc(t("certificateCta"))}</button>` : ""}`;
+      } else if (acc.practiceFree) {
+        body = `<p class="wt-muted">${esc(t("practiceFreeBody"))}</p>`;
+        actions = `
+          <button class="wt-btn wt-btn--primary" data-lv-action="practice" data-lv-level="${l}">${esc(t("practiceCta"))}</button>
+          <a class="wt-btn wt-btn--secondary" href="${esc(lp.paywallUrl || "/")}" data-lv-track="unlock-exam-${l}">${esc(t("examUnlockCta"))}</a>`;
       } else if (acc.reason === "premium") {
-        body = `<p class="wt-muted">${esc(t("lockedPremiumBody"))}</p>`;
+        const laterFree = (S.freePracticeLevels || []).indexOf(l) >= 0 && t("practiceFreeLaterTemplate");
+        body = laterFree
+          ? `<p class="wt-muted">${esc(fill(t("practiceFreeLaterTemplate"), { previous: api.LEVELS[i - 1] }))}</p>`
+          : `<p class="wt-muted">${esc(t("lockedPremiumBody"))}</p>`;
         actions = `<a class="wt-btn wt-btn--secondary" href="${esc(lp.paywallUrl || "/")}" data-lv-track="unlock-${l}">${esc(t("unlockCta"))}</a>`;
       } else if (acc.reason === "previous") {
         body = `<p class="wt-muted">${esc(fill(t("lockedPreviousTemplate"), { previous: api.LEVELS[i - 1] }))}</p>`;
@@ -204,7 +216,8 @@
     }
 
     const premium = isPremium();
-    if (api.levelAccess(items, level, progress, premium, cfg).status !== "open") return renderList();
+    const access = api.levelAccess(items, level, progress, premium, cfg);
+    if (kind === "exam" ? access.status !== "open" : !api.canPractice(access)) return renderList();
 
     const entry = progress.levels[level];
     const cards =
@@ -375,6 +388,7 @@
     }
     if (s.kind === "practice") {
       track("practice-done-" + s.level);
+      const examOpen = api.levelAccess(items, s.level, progress, isPremium(), cfg).status === "open";
       render(`
         <div class="wt-lv-result">
           <h2 class="wt-h2">${esc(fill(t("practiceTitleTemplate"), { level: s.level }))}</h2>
@@ -382,7 +396,9 @@
           ${reviewList(s.missed)}
           <div class="wt-actions">
             <button class="wt-btn wt-btn--primary" data-lv-action="practice" data-lv-level="${s.level}">${esc(t("practiceAgain"))}</button>
-            <button class="wt-btn wt-btn--secondary" data-lv-action="exam" data-lv-level="${s.level}">${esc(t("examCta"))}</button>
+            ${examOpen
+              ? `<button class="wt-btn wt-btn--secondary" data-lv-action="exam" data-lv-level="${s.level}">${esc(t("examCta"))}</button>`
+              : `<a class="wt-btn wt-btn--secondary" href="${esc(lp.paywallUrl || "/")}" data-lv-track="unlock-exam-${s.level}-after-practice">${esc(t("examUnlockCta"))}</a>`}
             <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
           </div>
         </div>`);
