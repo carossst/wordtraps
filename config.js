@@ -539,9 +539,9 @@
       // Also used by storage.js tryRedeemPremiumCodeRemote (POST /redeem-code).
       apiBaseUrl: "https://wt-leaderboard.carolestromboni.workers.dev",
 
-      // Shown only until real scores come in (buildWindowRows falls back to
-      // these when the Worker returns an empty top list). Plausible names/scores.
-      seedScores: {
+      // Sample rows for local testing only. On the live site an empty
+      // leaderboard says so: made-up players must never look real.
+      seedScores: isLocalhost ? {
         weekly: [
           { nickname: "Zoe", scoreFP: 21 },
           { nickname: "Lex", scoreFP: 19 },
@@ -566,7 +566,7 @@
           { nickname: "NuanceHunter", scoreFP: 19 },
           { nickname: "BretonBella", scoreFP: 18 }
         ]
-      }
+      } : { weekly: [], all: [] }
     },
 
     // Support
@@ -1654,7 +1654,7 @@ Think you'd get it right?
       nextRefreshTemplate: "",
       weeklyResetLine: "Weekly reset: {localTime}.",
       loading: "Loading leaderboard...",
-      empty: "No public scores yet.",
+      empty: "No scores yet this week. Finish a game to be the first.",
       modalTitle: "Leaderboard",
       modalBodyDefault: "Weekly reset every Monday.",
       modalBodyJoined: "Weekly reset every Monday.",
