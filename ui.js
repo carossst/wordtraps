@@ -7289,7 +7289,8 @@ void function () {
         if (cur) mainNote = fillTemplate(tx("homeExamNoteTemplate"), { known: cur.known, total: cur.total, size: model.examSize });
       } else if (next.kind === "paid") {
         mainAttrs = `data-action="open-paywall"`;
-        mainLabel = fillTemplate(tx("homePaidTemplate"), { level: next.level });
+        const examOnly = !!(cur && cur.access && cur.access.practiceFree) && !!tx("homePaidExamTemplate");
+        mainLabel = fillTemplate(tx(examOnly ? "homePaidExamTemplate" : "homePaidTemplate"), { level: next.level });
       } else if (runsExhausted) {
         mainAttrs = `data-action="open-paywall"`;
         mainLabel = tx("postPaywallCta");
@@ -7308,6 +7309,8 @@ void function () {
         if (!contentReady) status = x.free ? tx("roadFree") : (premium ? "" : tx("roadFullAccess"));
         else if (x.passed) status = fillTemplate(tx("roadPassedTemplate"), { score: x.best, size: model.examSize });
         else if (x.access.status === "soon") status = tx("roadSoon");
+        else if (x.access.practiceFree && !x.current && x.known > 0) status = fillTemplate(tx("roadKnownTemplate"), { known: x.known, total: x.total });
+        else if (x.access.practiceFree) status = tx("roadPracticeFree");
         else if (x.access.reason === "premium") status = tx("roadFullAccess");
         else if (x.access.reason === "previous") status = fillTemplate(tx("roadAfterTemplate"), { previous: model.levels[i - 1] ? model.levels[i - 1].level : "" });
         else if (x.known > 0 && !x.current) status = fillTemplate(tx("roadKnownTemplate"), { known: x.known, total: x.total });
@@ -7318,7 +7321,7 @@ void function () {
           "wt-road__item",
           x.passed ? "is-passed" : "",
           isCurrent ? "is-current" : "",
-          (contentReady ? (x.access.status !== "open" && !x.passed) : (!x.free && !premium)) ? "is-locked" : ""
+          (contentReady ? (x.access.status !== "open" && !x.access.practiceFree && !x.passed) : (!x.free && !premium)) ? "is-locked" : ""
         ].filter(Boolean).join(" ");
         return `
           <li class="${cls}">

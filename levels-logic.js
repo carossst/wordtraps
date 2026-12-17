@@ -2,6 +2,8 @@
 // Pure logic, no DOM. Used by /levels/ (levels.js) and by tests (module.exports).
 // - A1 is free (practice, exam, certificate).
 // - A2..C1 need Full access (the existing one-time unlock) AND the previous level's exam passed.
+// - freePracticeLevels (A2 since 3.15.0): practice is free once the previous exam is passed;
+//   the exam and certificate still need Full access (levelAccess adds practiceFree: true).
 // - A level is "ready" only when it has enough cards for a balanced exam (half same, half different).
 //   Until then it shows as "coming soon" (every level is ready since 3.9.0).
 (function (root) {
@@ -11,6 +13,7 @@
 
   const DEFAULTS = {
     freeLevels: ["A1"],
+    freePracticeLevels: [],
     examSize: 20,
     passRatio: 0.8,
     practiceSize: 10,
@@ -22,6 +25,7 @@
     const src = cfg && cfg.levelsPath && typeof cfg.levelsPath === "object" ? cfg.levelsPath : {};
     const out = Object.assign({}, DEFAULTS);
     if (Array.isArray(src.freeLevels)) out.freeLevels = src.freeLevels.slice();
+    if (Array.isArray(src.freePracticeLevels)) out.freePracticeLevels = src.freePracticeLevels.slice();
     ["examSize", "passRatio", "practiceSize", "maxSameAnswerInARow"].forEach((k) => {
       const n = Number(src[k]);
       if (Number.isFinite(n) && n > 0) out[k] = n;
@@ -283,10 +287,20 @@
     if (!l) return { status: "locked", reason: "content" };
     if (!isLevelReady(items, l, cfg)) return { status: "soon", reason: "content" };
     if (s.freeLevels.indexOf(l) >= 0) return { status: "open", reason: "" };
-    if (!isPremium) return { status: "locked", reason: "premium" };
     const prev = LEVELS[LEVELS.indexOf(l) - 1];
+    if (!isPremium) {
+      if (s.freePracticeLevels.indexOf(l) >= 0 && (!prev || isLevelPassed(progress, prev))) {
+        return { status: "locked", reason: "premium", practiceFree: true };
+      }
+      return { status: "locked", reason: "premium" };
+    }
     if (prev && !isLevelPassed(progress, prev)) return { status: "locked", reason: "previous" };
     return { status: "open", reason: "" };
+  }
+
+  // Practice is allowed when the level is open, or locked behind Full access with free practice.
+  function canPractice(access) {
+    return !!access && (access.status === "open" || access.practiceFree === true);
   }
 
   // Home page model (v3.9.2): where the player stands on the A1 -> C1 road and the one next step.
@@ -314,6 +328,11 @@
     if (target && target.access.status === "open") {
       const ready = target.known >= Math.min(target.total, s.examSize);
       next = { kind: ready ? "exam" : "practice", level: target.level, resume: target.known > 0 || target.best > 0 };
+    } else if (target && target.access.practiceFree === true) {
+      const ready = target.known >= Math.min(target.total, s.examSize);
+      next = ready
+        ? { kind: "paid", level: target.level, resume: false }
+        : { kind: "practice", level: target.level, resume: target.known > 0 };
     } else if (target && target.access.reason === "premium") {
       next = { kind: "paid", level: target.level, resume: false };
     }
@@ -346,6 +365,7 @@
     lastExamIds,
     isLevelPassed,
     levelAccess,
+    canPractice,
     homeModel
   };
 
