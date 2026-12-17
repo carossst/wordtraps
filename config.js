@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.13.0",
+    version: "3.14.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -85,7 +85,7 @@
     // ============================================
     game: {
       maxChances: 3,
-      poolSize: 412,
+      poolSize: 432,
       antiRepetitionUntilExhaustion: true
     },
 
@@ -527,7 +527,7 @@
       // Must match leaderboard-worker/src/content-key.js (LEADERBOARD_CONTENT_VERSION)
       // and content.json `version`. Regenerate the key after changing this:
       //   npm run generate:leaderboard-key
-      contentVersion: "3.9.0-release-412",
+      contentVersion: "3.14.0-release-432",
       nicknameMinLen: 3,
       nicknameMaxLen: 24,
       nicknameRegexSource: "^[\\p{L}\\p{N}][\\p{L}\\p{N} _-]{2,23}$",

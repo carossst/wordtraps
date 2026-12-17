@@ -1,9 +1,9 @@
 {
-  "version": "3.9.0-release-412",
-  "totalItems": 412,
+  "version": "3.14.0-release-432",
+  "totalItems": 432,
   "breakdown": {
-    "falseItems": 204,
-    "trueItems": 208
+    "falseItems": 214,
+    "trueItems": 218
   },
   "items": [
     {
@@ -4279,6 +4279,246 @@
       "category": "Business",
       "usageFr": "La rétribution des stagiaires est fixée par contrat.",
       "usageEn": "Interns' pay is set by contract."
+    },
+    {
+      "id": 413,
+      "termFr": "évincer",
+      "termEn": "evince",
+      "correctAnswer": false,
+      "explanationShort": "évincer (FR) = to push someone out of a post, a race or a deal.\nevince (EN) = to show or reveal a feeling or quality.\nFrench pushes someone out; English shows something.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Le fondateur a été évincé par le conseil.",
+      "usageEn": "The founder was pushed out by the board."
+    },
+    {
+      "id": 414,
+      "termFr": "inconsistant",
+      "termEn": "inconsistent",
+      "correctAnswer": false,
+      "explanationShort": "inconsistant (FR) = flimsy, lacking substance, as in an argument or a plan.\ninconsistent (EN) = not steady, or contradicting itself.\nFrench is flimsy; English changes or contradicts itself.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Cet argument est inconsistant.",
+      "usageEn": "This argument is flimsy."
+    },
+    {
+      "id": 415,
+      "termFr": "fastidieux",
+      "termEn": "fastidious",
+      "correctAnswer": false,
+      "explanationShort": "fastidieux (FR) = tedious, boring and repetitive.\nfastidious (EN) = very careful about details, sometimes fussy.\nFrench bores you; English pays close attention.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Remplir ces formulaires est fastidieux.",
+      "usageEn": "Filling in these forms is tedious."
+    },
+    {
+      "id": 416,
+      "termFr": "dilapidé",
+      "termEn": "dilapidated",
+      "correctAnswer": false,
+      "explanationShort": "dilapidé (FR) = squandered, as in money or an inheritance.\ndilapidated (EN) = run-down and falling apart, as in a building.\nFrench wastes money; English describes a ruin.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Il a dilapidé tout son héritage.",
+      "usageEn": "He squandered his whole inheritance."
+    },
+    {
+      "id": 417,
+      "termFr": "conséquent",
+      "termEn": "consequent",
+      "correctAnswer": false,
+      "explanationShort": "conséquent (FR) = sizeable in everyday French; also consistent in one's actions.\nconsequent (EN) = resulting from something.\nFrench says big; English says caused by.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Le projet demande un budget conséquent.",
+      "usageEn": "The project needs a sizeable budget."
+    },
+    {
+      "id": 418,
+      "termFr": "abusif",
+      "termEn": "abusive",
+      "correctAnswer": false,
+      "explanationShort": "abusif (FR) = excessive, improper or unfair, as in prix abusifs or licenciement abusif.\nabusive (EN) = insulting, cruel or violent toward someone.\nFrench goes too far; English mistreats a person.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Ces frais bancaires sont abusifs.",
+      "usageEn": "These bank fees are excessive."
+    },
+    {
+      "id": 419,
+      "termFr": "pétulant",
+      "termEn": "petulant",
+      "correctAnswer": false,
+      "explanationShort": "pétulant (FR) = lively and bubbling with energy.\npetulant (EN) = sulky and bad-tempered, like a child.\nFrench is a compliment; English is a criticism.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "C'est une enfant pétulante et curieuse.",
+      "usageEn": "She is a lively, curious child."
+    },
+    {
+      "id": 420,
+      "termFr": "truculent",
+      "termEn": "truculent",
+      "correctAnswer": false,
+      "explanationShort": "truculent (FR) = colorful and larger than life, with earthy humor.\ntruculent (EN) = aggressive and quick to pick a fight.\nFrench entertains; English picks fights.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Gastronomie",
+      "usageFr": "Le chef est un personnage truculent.",
+      "usageEn": "The chef is a colorful character."
+    },
+    {
+      "id": 421,
+      "termFr": "chandelier",
+      "termEn": "chandelier",
+      "correctAnswer": false,
+      "explanationShort": "chandelier (FR) = a candlestick or candleholder.\nchandelier (EN) = a hanging ceiling light with several branches.\nFrench calls the English chandelier un lustre.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Un chandelier en argent trône sur la table.",
+      "usageEn": "A silver candlestick stands on the table."
+    },
+    {
+      "id": 422,
+      "termFr": "candide",
+      "termEn": "candid",
+      "correctAnswer": false,
+      "explanationShort": "candide (FR) = naive and innocent, trusting too easily.\ncandid (EN) = frank and honest, saying things openly.\nFrench is naive; English is frank.",
+      "tag": "false_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Cette question candide a fait sourire tout le monde.",
+      "usageEn": "This innocent question made everyone smile."
+    },
+    {
+      "id": 423,
+      "termFr": "obséquieux",
+      "termEn": "obsequious",
+      "correctAnswer": true,
+      "explanationShort": "French -eux often becomes English -ous. Same meaning: too eager to please or obey, in a fawning way. It's a criticism in both languages.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Le serveur était un peu trop obséquieux.",
+      "usageEn": "The waiter was a little too obsequious."
+    },
+    {
+      "id": 424,
+      "termFr": "péremptoire",
+      "termEn": "peremptory",
+      "correctAnswer": true,
+      "explanationShort": "French -oire often becomes English -ory. Same meaning: firm and leaving no room for discussion. Un ton péremptoire is a peremptory tone.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Elle a répondu d'un ton péremptoire.",
+      "usageEn": "She answered in a peremptory tone."
+    },
+    {
+      "id": 425,
+      "termFr": "acrimonie",
+      "termEn": "acrimony",
+      "correctAnswer": true,
+      "explanationShort": "French -ie becomes English -y. Same meaning: bitterness and ill feeling, often after a dispute.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Le divorce s'est fait sans acrimonie.",
+      "usageEn": "The divorce went through without acrimony."
+    },
+    {
+      "id": 426,
+      "termFr": "véhément",
+      "termEn": "vehement",
+      "correctAnswer": true,
+      "explanationShort": "Same meaning: forceful and passionate, as in a protest or a denial. English drops the accents. Une protestation véhémente is a vehement protest.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Les critiques étaient véhémentes.",
+      "usageEn": "The criticism was vehement."
+    },
+    {
+      "id": 427,
+      "termFr": "sporadique",
+      "termEn": "sporadic",
+      "correctAnswer": true,
+      "explanationShort": "French -ique becomes English -ic. Same meaning: happening now and then, at irregular intervals.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Il reste des averses sporadiques.",
+      "usageEn": "There are still sporadic showers."
+    },
+    {
+      "id": 428,
+      "termFr": "pléthore",
+      "termEn": "plethora",
+      "correctAnswer": true,
+      "explanationShort": "Same meaning: a very large amount, often more than needed. Une pléthore de candidats is a plethora of applicants.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Il existe une pléthore d'applications de budget.",
+      "usageEn": "There is a plethora of budgeting apps."
+    },
+    {
+      "id": 429,
+      "termFr": "ubiquité",
+      "termEn": "ubiquity",
+      "correctAnswer": true,
+      "explanationShort": "French -ité becomes English -ity. Same meaning: being everywhere at once. Avoir le don d'ubiquité means being able to be in two places at the same time.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "Je n'ai pas le don d'ubiquité.",
+      "usageEn": "I can't be in two places at once."
+    },
+    {
+      "id": 430,
+      "termFr": "panacée",
+      "termEn": "panacea",
+      "correctAnswer": true,
+      "explanationShort": "Same meaning: a cure for every problem. Often used to say that a solution isn't a magic fix.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Le télétravail n'est pas une panacée.",
+      "usageEn": "Remote work isn't a cure-all."
+    },
+    {
+      "id": 431,
+      "termFr": "dérisoire",
+      "termEn": "derisory",
+      "correctAnswer": true,
+      "explanationShort": "French -oire often becomes English -ory. Same meaning: so small it seems ridiculous, as in a salary or an offer. More common in British English.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Business",
+      "usageFr": "On a proposé une somme dérisoire.",
+      "usageEn": "They offered a derisory sum."
+    },
+    {
+      "id": 432,
+      "termFr": "idiosyncrasie",
+      "termEn": "idiosyncrasy",
+      "correctAnswer": true,
+      "explanationShort": "French -ie becomes English -y. Same meaning: a habit or way of behaving that belongs to one person. Both are spelled with -syn-, not -sin-.",
+      "tag": "true_friend",
+      "level": "C1",
+      "category": "Vie quotidienne",
+      "usageFr": "Chacun a ses idiosyncrasies.",
+      "usageEn": "Everyone has their quirks."
     }
   ]
 }
