@@ -23,14 +23,14 @@ describe("French sentences and the complete C1 level (3.9.0)", () => {
     }
   });
 
-  it("has at least 10 same and 10 different cards in C1", () => {
+  it("has at least 20 same and 20 different cards in C1, so the exam draws from more than its 20", () => {
     const c1 = content.items.filter((it) => it.level === "C1");
     expect(
       c1.filter((it) => it.correctAnswer === true).length
-    ).toBeGreaterThanOrEqual(10);
+    ).toBeGreaterThanOrEqual(20);
     expect(
       c1.filter((it) => it.correctAnswer === false).length
-    ).toBeGreaterThanOrEqual(10);
+    ).toBeGreaterThanOrEqual(20);
   });
 
   it("keeps ids unique and the declared total in step", () => {
