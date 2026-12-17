@@ -126,7 +126,7 @@ describe("levels-first home (v3.9.2)", () => {
     expect(html).toContain('data-levels-query="level=A1&amp;start=practice"');
     expect(t).toContain("Start level A1");
     expect(html.match(/class="wt-road__item/g)).toHaveLength(5);
-    expect(t).toContain("A1 is free.");
+    expect(t).toContain("A1 and A2 practice are free.");
     expect(html).toContain('data-action="start-run"');
     expect(html).toContain('data-levels-query="start=daily"');
   });
@@ -140,15 +140,58 @@ describe("levels-first home (v3.9.2)", () => {
     expect(html).not.toContain('data-action="start-run"');
   });
 
-  it("shows the A1 score and asks for Full access after A1 is passed", () => {
+  it("opens free A2 practice after A1 is passed, then asks for Full access for the exam", () => {
     const p = progressWith({
       A1: { bestExam: 19, passedAt: "2026-12-01T00:00:00Z" }
     });
     const html = renderHome(loadAll(), { progress: p, runs: 2 });
     const t = text(html);
-    expect(t).toContain("Unlock level A2");
+    expect(t).toContain("Start level A2");
+    expect(html).toContain('data-levels-query="level=A2&amp;start=practice"');
     expect(t).toContain("Passed · 19/20");
-    expect(t).not.toContain("A1 is free.");
+    expect(t).toContain("Free practice");
+    expect(html.match(/is-locked/g)).toHaveLength(3);
+
+    const ready = progressWith({
+      A1: { bestExam: 19, passedAt: "2026-12-01T00:00:00Z" },
+      A2: { knownIds: idsFor("A2", 20) }
+    });
+    const t2 = text(renderHome(loadAll(), { progress: ready, runs: 2 }));
+    expect(t2).toContain("Unlock the A2 exam");
+  });
+
+  it("keeps A2 practice locked until A1 is passed, and paid with an empty config", () => {
+    const win = loadAll();
+    const api = win.WT_Levels;
+    const cfg = win.WT_CONFIG;
+    const before = api.levelAccess(items, "A2", progressWith({}), false, cfg);
+    expect(before).toEqual({ status: "locked", reason: "premium" });
+    expect(api.canPractice(before)).toBe(false);
+
+    const p = progressWith({
+      A1: { bestExam: 19, passedAt: "2026-12-01T00:00:00Z" }
+    });
+    const after = api.levelAccess(items, "A2", p, false, cfg);
+    expect(after).toEqual({
+      status: "locked",
+      reason: "premium",
+      practiceFree: true
+    });
+    expect(api.canPractice(after)).toBe(true);
+    expect(api.levelAccess(items, "A2", p, true, cfg)).toEqual({
+      status: "open",
+      reason: ""
+    });
+    expect(api.levelAccess(items, "A2", p, false, {}).practiceFree).toBe(
+      undefined
+    );
+    const b1 = progressWith({
+      A1: { bestExam: 19, passedAt: "2026-12-01T00:00:00Z" },
+      A2: { bestExam: 18, passedAt: "2026-12-02T00:00:00Z" }
+    });
+    expect(api.levelAccess(items, "B1", b1, false, cfg).practiceFree).toBe(
+      undefined
+    );
   });
 
   it("shows today's 5 traps as a card, then the series once played", () => {
