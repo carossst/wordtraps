@@ -5589,6 +5589,46 @@ body.wt-lv-in-session .wt-lv-footnote {
   color: rgb(var(--text-muted));
 }
 
+.wt-lv-outcomes {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0.75rem 0;
+}
+
+.wt-lv-cell {
+  display: grid;
+  place-items: center;
+  width: min(2.35rem, 12vw);
+  aspect-ratio: 1;
+  border-radius: 0.55rem;
+  border: 2px solid currentColor;
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+
+.wt-lv-cell--right {
+  background: rgb(var(--success) / 0.1);
+  color: rgb(var(--success-dark));
+}
+
+.wt-lv-cell--wrong {
+  background: rgb(var(--danger) / 0.1);
+  color: rgb(var(--danger-dark));
+}
+
+.wt-lv-copy-field {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.5rem;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+
 .wt-lv-streak {
   margin: 4px 0;
   font-weight: 700;

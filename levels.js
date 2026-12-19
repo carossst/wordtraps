@@ -74,24 +74,32 @@
   }
 
   // Share text: native share sheet when there is one, else copy to the clipboard.
-  function shareText(text, statusEl) {
-    const done = (msg) => {
-      if (statusEl) statusEl.textContent = msg;
-    };
-    if (navigator.share) {
-      navigator.share({ text }).catch(() => {
-        /* closed by the player */
-      });
-      return;
+  async function shareText(text, statusEl, copyOnly = false, isDaily = false) {
+    if (statusEl) statusEl.textContent = "";
+    if (!copyOnly && navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch (err) {
+        // A closed share sheet is a cancellation, not permission to change the clipboard.
+        if (!isDaily || (err && err.name === "AbortError")) return;
+      }
     }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(
-        () => done(t("shareCopied")),
-        () => done(text)
-      );
-      return;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (statusEl) statusEl.textContent = t("shareCopied");
+    } catch (_) {
+      if (!statusEl || !statusEl.isConnected) return;
+      const field = document.createElement("textarea");
+      field.readOnly = true;
+      field.rows = 4;
+      field.className = "wt-lv-copy-field";
+      field.setAttribute("aria-label", t("dailyCopyManually"));
+      field.value = text;
+      statusEl.textContent = t("dailyCopyManually");
+      statusEl.appendChild(field);
+      field.select();
     }
-    done(text);
   }
 
   function nextLevel(level) {
@@ -209,7 +217,7 @@
       const day = todayKey();
       const dailyCards = api.buildDaily(items, day, cfg, 5);
       if (!dailyCards.length) return renderList();
-      session = { kind, level: "", day, cards: dailyCards, index: 0, score: 0, answered: false, missed: [] };
+      session = { kind, level: "", day, cards: dailyCards, outcomes: [], index: 0, score: 0, answered: false, missed: [] };
       track("daily-start");
       renderCard();
       return;
@@ -275,6 +283,7 @@
     s.answered = true;
     const it = s.cards[s.index];
     const right = value === it.correctAnswer;
+    if (s.kind === "daily") s.outcomes.push(right);
     if (right) s.score++;
     else s.missed.push(it);
     s.streak = right ? (s.streak || 0) + 1 : 0;
@@ -353,6 +362,8 @@
 
   function dailyShareText(s) {
     return fill(t("dailyShareTemplate"), {
+      day: s.day,
+      grid: s.outcomes.map((ok) => ok ? "🟩" : "🟥").join(""),
       score: s.score,
       total: s.cards.length,
       url: siteUrl("/levels/?start=daily&wt-source=share")
@@ -369,20 +380,29 @@
         const store = (cfg.storage && cfg.storage.storageKey) || "wordtraps";
         habit = window.WT_DailyHabit ? window.WT_DailyHabit.record(store + ":daily-habit", s.day || todayKey()) : null;
       } catch (_) { habit = null; }
+      const landing = window.WT_WORDING.landing || {};
+      const reminder = landing.dailyReminderFile && landing.dailyReminderCta
+        ? `<a class="wt-daily-card__remind" href="/${esc(landing.dailyReminderFile)}" download>${esc(landing.dailyReminderCta)}</a>` : "";
+      const cells = s.outcomes.map((ok) => `<span class="wt-lv-cell wt-lv-cell--${ok ? "right" : "wrong"}">${ok ? "✓" : "×"}</span>`).join("");
+      const labels = s.outcomes.map((ok) => t(ok ? "rightLabel" : "wrongLabel")).join(", ");
       const streakLine = habit && habit.streak > 0 ? fill(t("dailyStreakTemplate"), { n: habit.streak }) : "";
       render(`
         <div class="wt-lv-result">
           <h2 class="wt-h2">${esc(t("dailyTitle"))}</h2>
           <p class="wt-lv-score">${esc(fill(t("examScoreTemplate"), { score: s.score, size: s.cards.length }))}</p>
+          <div class="wt-lv-outcomes" role="img" aria-label="${esc(labels)}">${cells}</div>
           ${streakLine ? `<p class="wt-lv-streak">${esc(streakLine)}</p>` : ``}
-          <p class="wt-muted">${esc(t("dailyTomorrow"))}</p>
-          ${reviewList(s.missed)}
           <div class="wt-actions">
             <button class="wt-btn wt-btn--primary" data-lv-action="share-daily">${esc(t("dailyShareCta"))}</button>
+            <button class="wt-btn wt-btn--secondary" data-lv-action="copy-daily">${esc(t("dailyCopyCta"))}</button>
+          </div>
+          <p class="wt-muted wt-lv-share-status" id="wt-lv-share-status" role="status"></p>
+          <p class="wt-muted">${esc(t("dailyTomorrow"))} ${reminder}</p>
+          ${reviewList(s.missed)}
+          <div class="wt-actions">
             <button class="wt-btn wt-btn--secondary" data-lv-action="practice" data-lv-level="A1">${esc(fill(t("nextPracticeTemplate"), { level: "A1" }))}</button>
             <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
           </div>
-          <p class="wt-muted wt-lv-share-status" id="wt-lv-share-status" role="status"></p>
         </div>`);
       return;
     }
@@ -501,9 +521,10 @@
     else if (action === "certificate") renderCertificate(level);
     else if (action === "print") window.print();
     else if (action === "daily") startSession("daily", "");
-    else if (action === "share-daily" && session && session.kind === "daily") {
+    else if ((action === "share-daily" || action === "copy-daily") && session && session.kind === "daily") {
+      const copy = action === "copy-daily";
       track("daily-share");
-      shareText(dailyShareText(session), document.getElementById("wt-lv-share-status"));
+      shareText(dailyShareText(session), document.getElementById("wt-lv-share-status"), copy, true);
     } else if (action === "share-certificate" && api.isLevelPassed(progress, level)) {
       track("certificate-share-" + level);
       const entry = progress.levels[level];

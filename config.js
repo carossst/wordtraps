@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.16.0",
+    version: "3.16.1",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -999,10 +999,12 @@
       dailyTitle: "Today's 5 traps",
       dailyBody: "Five word pairs, the same for everyone today. Free, with new ones tomorrow.",
       dailyCta: "Play today's 5",
-      dailyTomorrow: "New traps tomorrow.",
+      dailyTomorrow: "Come back tomorrow for five new traps.",
       dailyStreakTemplate: "{n}-day streak. Missing one day a week keeps it.",
       dailyShareCta: "Share my score",
-      dailyShareTemplate: "Word Traps, today's 5 French traps: {score}/{total}. Your turn: {url}"
+      dailyShareTemplate: "Word Traps · {day} · {score}/{total}\n{grid}\nTry today’s five French traps! {url}",
+      dailyCopyCta: "Copy result",
+      dailyCopyManually: "Select and copy your result below."
     },
 
     ui: {
