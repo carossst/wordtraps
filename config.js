@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.16.1",
+    version: "3.16.2",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -1004,6 +1004,7 @@
       dailyShareCta: "Share my score",
       dailyShareTemplate: "Word Traps · {day} · {score}/{total}\n{grid}\nTry today’s five French traps! {url}",
       dailyCopyCta: "Copy result",
+      dailyFirstScoreTemplate: "Your first score today, {score}/{total}, is the one you share.",
       dailyCopyManually: "Select and copy your result below."
     },
 

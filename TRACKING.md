@@ -24,6 +24,12 @@ npm run links -- quiz/french-false-friends-business/
 
 The first prints the home page tagged for each channel; the second tags a given page.
 
+## Today's 5 traps: share and copy
+
+Two separate GoatCounter events: `levels-daily-share` (Share button) and `levels-daily-copy`
+(Copy button). Until 3.16.1, `levels-daily-share` counted both, so it drops after that version.
+Browsers without a share menu show the Copy button only.
+
 ## Rules
 
 - Lowercase slug, letters, digits and `-` only (the analytics code slugifies anything else).

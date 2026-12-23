@@ -82,7 +82,8 @@
         return;
       } catch (err) {
         // A closed share sheet is a cancellation, not permission to change the clipboard.
-        if (!isDaily || (err && err.name === "AbortError")) return;
+        // InvalidStateError: a second tap while the sheet is already open.
+        if (!isDaily || (err && (err.name === "AbortError" || err.name === "InvalidStateError"))) return;
       }
     }
     try {
@@ -92,7 +93,7 @@
       if (!statusEl || !statusEl.isConnected) return;
       const field = document.createElement("textarea");
       field.readOnly = true;
-      field.rows = 4;
+      field.rows = 6;
       field.className = "wt-lv-copy-field";
       field.setAttribute("aria-label", t("dailyCopyManually"));
       field.value = text;
@@ -133,8 +134,10 @@
 
   // v3.9.2: during a practice, exam or daily card, the page intro is hidden so the
   // word and both answers fit on a phone screen.
-  function render(html, inSession) {
+  // Today's 5 result: intro hidden too, so the score comes first.
+  function render(html, inSession, dailyDone) {
     document.body.classList.toggle("wt-lv-in-session", inSession === true);
+    document.body.classList.toggle("wt-lv-daily-done", dailyDone === true);
     root.innerHTML = html;
     root.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -360,11 +363,29 @@
     return `<h3 class="wt-h2">${esc(t("reviewTitle"))}</h3><ul class="wt-lv-review">${rows}</ul>`;
   }
 
+  // Today's first finished try is the one players share: a replay already knows the answers.
+  let firstDaily = null;
+  function firstDailyOutcomes(s) {
+    const key = ((cfg.storage && cfg.storage.storageKey) || "wordtraps") + ":daily-first";
+    try {
+      firstDaily = JSON.parse(window.localStorage.getItem(key) || "null") || firstDaily;
+    } catch (_) { /* storage blocked: kept for this visit */ }
+    const valid = firstDaily && firstDaily.day === s.day && Array.isArray(firstDaily.outcomes) &&
+      firstDaily.outcomes.length === s.cards.length;
+    if (valid) return firstDaily.outcomes.map((ok) => ok === true);
+    firstDaily = { day: s.day, outcomes: s.outcomes };
+    try {
+      window.localStorage.setItem(key, JSON.stringify(firstDaily));
+    } catch (_) { /* storage full or blocked */ }
+    return null;
+  }
+
   function dailyShareText(s) {
+    const outcomes = s.firstOutcomes || s.outcomes;
     return fill(t("dailyShareTemplate"), {
       day: s.day,
-      grid: s.outcomes.map((ok) => ok ? "🟩" : "🟥").join(""),
-      score: s.score,
+      grid: outcomes.map((ok) => ok ? "🟩" : "🟥").join(""),
+      score: outcomes.filter(Boolean).length,
       total: s.cards.length,
       url: siteUrl("/levels/?start=daily&wt-source=share")
     });
@@ -380,9 +401,12 @@
         const store = (cfg.storage && cfg.storage.storageKey) || "wordtraps";
         habit = window.WT_DailyHabit ? window.WT_DailyHabit.record(store + ":daily-habit", s.day || todayKey()) : null;
       } catch (_) { habit = null; }
+      s.firstOutcomes = firstDailyOutcomes(s);
+      const firstNote = s.firstOutcomes
+        ? fill(t("dailyFirstScoreTemplate"), { score: s.firstOutcomes.filter(Boolean).length, total: s.cards.length }) : "";
       const landing = window.WT_WORDING.landing || {};
       const reminder = landing.dailyReminderFile && landing.dailyReminderCta
-        ? `<a class="wt-daily-card__remind" href="/${esc(landing.dailyReminderFile)}" download>${esc(landing.dailyReminderCta)}</a>` : "";
+        ? `<a class="wt-daily-card__remind" href="/${esc(landing.dailyReminderFile)}">${esc(landing.dailyReminderCta)}</a>` : "";
       const cells = s.outcomes.map((ok) => `<span class="wt-lv-cell wt-lv-cell--${ok ? "right" : "wrong"}">${ok ? "✓" : "×"}</span>`).join("");
       const labels = s.outcomes.map((ok) => t(ok ? "rightLabel" : "wrongLabel")).join(", ");
       const streakLine = habit && habit.streak > 0 ? fill(t("dailyStreakTemplate"), { n: habit.streak }) : "";
@@ -392,9 +416,10 @@
           <p class="wt-lv-score">${esc(fill(t("examScoreTemplate"), { score: s.score, size: s.cards.length }))}</p>
           <div class="wt-lv-outcomes" role="img" aria-label="${esc(labels)}">${cells}</div>
           ${streakLine ? `<p class="wt-lv-streak">${esc(streakLine)}</p>` : ``}
+          ${firstNote ? `<p class="wt-muted">${esc(firstNote)}</p>` : ``}
           <div class="wt-actions">
-            <button class="wt-btn wt-btn--primary" data-lv-action="share-daily">${esc(t("dailyShareCta"))}</button>
-            <button class="wt-btn wt-btn--secondary" data-lv-action="copy-daily">${esc(t("dailyCopyCta"))}</button>
+            ${navigator.share ? `<button class="wt-btn wt-btn--primary" data-lv-action="share-daily">${esc(t("dailyShareCta"))}</button>` : ``}
+            <button class="wt-btn wt-btn--${navigator.share ? "secondary" : "primary"}" data-lv-action="copy-daily">${esc(t("dailyCopyCta"))}</button>
           </div>
           <p class="wt-muted wt-lv-share-status" id="wt-lv-share-status" role="status"></p>
           <p class="wt-muted">${esc(t("dailyTomorrow"))} ${reminder}</p>
@@ -403,7 +428,7 @@
             <button class="wt-btn wt-btn--secondary" data-lv-action="practice" data-lv-level="A1">${esc(fill(t("nextPracticeTemplate"), { level: "A1" }))}</button>
             <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
           </div>
-        </div>`);
+        </div>`, false, true);
       return;
     }
     if (s.kind === "practice") {
@@ -523,7 +548,7 @@
     else if (action === "daily") startSession("daily", "");
     else if ((action === "share-daily" || action === "copy-daily") && session && session.kind === "daily") {
       const copy = action === "copy-daily";
-      track("daily-share");
+      track(copy ? "daily-copy" : "daily-share");
       shareText(dailyShareText(session), document.getElementById("wt-lv-share-status"), copy, true);
     } else if (action === "share-certificate" && api.isLevelPassed(progress, level)) {
       track("certificate-share-" + level);

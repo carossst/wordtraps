@@ -4169,6 +4169,8 @@ particle rings"
     --primary: 56 189 248;
     --primary-dark: 64 176 224;
     --primary-depth: 56 189 248;
+    /* Text on the light blue buttons: white was only 2.5:1 */
+    --on-primary: 2 6 23;
 
     /* Success tokens: lighten for dark surfaces (WCAG AA on --surface) */
     --success: 34 197 94;
@@ -4855,13 +4857,50 @@ particle rings"
   font-weight: 700;
 }
 
-.wt-road__item.is-locked .wt-road__mark {
+.wt-road__item.is-locked:not(.is-current) .wt-road__mark {
   background: rgb(var(--surface-muted));
 }
 
 .wt-road__step:focus-visible .wt-road__mark {
   outline: 3px solid rgb(var(--primary));
   outline-offset: 3px;
+}
+
+/* Phones: five columns are too narrow for the level names, so the road runs down. */
+@media (max-width: 560px) {
+  .wt-road {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wt-road::before {
+    top: 20px;
+    bottom: 20px;
+    left: 19px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+
+  .wt-road__step {
+    flex-direction: row;
+    gap: var(--space-14);
+    padding: 0;
+    text-align: left;
+  }
+
+  .wt-road__mark {
+    flex: 0 0 auto;
+  }
+
+  .wt-road__name {
+    flex: 1 1 auto;
+    font-size: var(--fs-sm);
+  }
+
+  .wt-road__status {
+    flex: 0 1 auto;
+    text-align: right;
+  }
 }
 
 .wt-card--levels-home .wt-actions {
@@ -5131,6 +5170,7 @@ particle rings"
 
 /* v3.9.2: a levels session shows the card only (the intro comes back on the list and the result). */
 body.wt-lv-in-session .wt-lv-intro,
+body.wt-lv-daily-done .wt-lv-intro,
 body.wt-lv-in-session .wt-lv-footnote {
   display: none;
 }
@@ -5614,6 +5654,19 @@ body.wt-lv-in-session .wt-lv-footnote {
 .wt-lv-cell--wrong {
   background: rgb(var(--danger) / 0.1);
   color: rgb(var(--danger-dark));
+}
+
+/* --danger-dark is too dark on the night surface (2.5:1) */
+@media (prefers-color-scheme: dark) {
+  .wt-lv-cell--wrong {
+    color: rgb(252 165 165);
+  }
+}
+
+.wt-lv-result .wt-daily-card__remind {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .wt-lv-copy-field {
