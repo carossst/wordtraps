@@ -1,6 +1,6 @@
 # Word Traps (wordtraps.com) : fiche de passation
 
-État au 22 décembre 2026. Version 3.16.1, `main` `92dc6c6`, tests GitHub verts sur `f48752d` (le commit suivant ne fait qu'estampiller `sw.js`).
+État au 22 décembre 2026. Version 3.16.2, `main` `088dba2`, tests GitHub verts sur `5159b20` (le commit suivant ne fait qu'estampiller `sw.js`).
 
 ## Par où commencer
 
@@ -53,3 +53,43 @@ Le jeu (statique), les pages `/quiz/` (`npm run publish:seo`), le classement et 
 - Lancer les vérifications avant et après. Si un test casse, annuler le changement plutôt que modifier le test.
 - Demander avant tout ce qui dépense, met en ligne, envoie un message ou touche aux données des joueurs.
 - Jamais de clé, de mot de passe ou de donnée personnelle dans Git.
+
+## Boucle d'amélioration
+
+Après toute modification visible (page, texte, outil, écran d'administration), lance cette boucle sans attendre que je la demande. Pas de boucle pour une question, un audit, un résumé ou un changement sans effet visible.
+
+### Un tour
+1. Demande-toi : « Autour de cette modification, qu'est-ce qui peut encore régresser ou rester incohérent ? Quelle amélioration petite, sûre et vérifiable peut-on faire maintenant ? » Réutilise l'existant avant de créer.
+2. Relis avec 5 personas, chacun avec une tâche concrète, qui répond « réussi » ou « bloqué à tel endroit parce que… ». Toujours : un mobile pressé (30 secondes, une main) et un utilisateur au clavier ou au lecteur d'écran. Plus 3 personas adaptés à la page.
+   Chaque persona dit aussi : ce qu'il comprend en 5 secondes, l'action suivante, les mots qu'il ne comprend pas, ce qui le fait douter, ce qu'il a compris de travers.
+3. Relis aussi comme administrateur (quelles tâches et quel suivi ce changement m'ajoute), puis pour les IA et les moteurs génératifs (réponse claire, faits datés et sourcés, vérifiés par des preuves) et pour l'architecture.
+4. Seulement s'ils sont concernés : SEO, performance, vie privée, sécurité, compatibilité, exactitude, juridique, livraison.
+5. Regard libre : qu'est-ce que personne n'a pensé à vérifier ?
+6. Applique les améliorations nettes, teste toutes les variantes (mobile, clair et sombre, états), puis recommence.
+
+### Quand s'arrêter
+Quand un tour ne trouve plus rien de net, ou après 10 tours.
+
+### Demande-moi d'abord si l'amélioration
+- touche plus de 3 fichiers ou environ 50 lignes ;
+- retire, masque ou déplace une fonction, ou change un élément commun à tout le projet ;
+- revient sur une décision déjà prise ;
+- s'écarte de l'architecture ;
+- crée ou réécrit du contenu, ou agit à distance (mise en ligne, envoi, commit).
+
+Pose ces questions une par une, avec des choix à cliquer, la recommandation en premier. N'écarte jamais une idée à ma place.
+
+### Les grandes idées (obligatoire avant de finir)
+
+Les améliorations nettes, tu les fais seul. Ici, sors du changement et cherche plus gros : nouvelle fonction, autre écran, outil d’administration, idée venue d’ailleurs. N’attends pas que je demande « d’autres améliorations ? ».
+
+Parcours ces quatre pistes :
+1. **Et après ?** Le jour où ça casse, s’arrête ou vieillit : qui le voit, et comment suis-je prévenue ?
+2. **Hors de l’écran :** l’imprimé, le téléphone sur le terrain, le bouche à oreille, un lieu physique.
+3. **Donner envie aux autres :** preuve par l’exemple, partage, ce qui fait venir de nouvelles personnes.
+4. **Un clic de moins :** raccourcir le chemin jusqu’au but du visiteur, en pesant ce que le projet y perd.
+
+Propose-moi 1 à 4 idées, une question à la fois, avec des choix à cliquer et la recommandation en premier. Pour chacune : l’état actuel, ce qu’il faudrait faire, le bénéfice et pour qui, les risques et les fichiers concernés. Attends ma réponse avant la suivante. Une idée acceptée est faite en entier, puis la boucle recommence. Note les refus pour ne pas les reproposer. S’il n’y a aucune idée valable, dis-le en une ligne.
+
+### Compte rendu
+Une ligne par tour. Précise que la relecture est simulée et ne remplace pas un test avec de vraies personnes.
