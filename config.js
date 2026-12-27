@@ -1032,6 +1032,7 @@
       duelReplyCopy: "Copy my result",
       duelAgain: "New five words",
       duelBackCta: "Challenge them back",
+      duelSentNote: "Send the link to a friend: they get the same five.",
       duelMessageTemplate: "I got {score}/{total} on five French word traps. Same five for you, can you beat it? {url}",
       duelReplyTemplate: "I got {mine}/{total} on your Word Traps challenge (you got {other}/{total}). {url}",
       duelOwn: "This is your own challenge. Send it to a friend.",

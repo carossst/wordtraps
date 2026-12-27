@@ -526,7 +526,7 @@
     if (s.kind === "duel") {
       track("duel-done-" + s.score);
       keepDuel(s.cards.map((it) => Number(it.id)).join("-"), { mine: s.score, own: s.opponent == null });
-      renderDuelResult("");
+      renderDuelResult(s.opponent == null ? t("duelSentNote") : "");
       return;
     }
     if (s.kind === "daily") {
