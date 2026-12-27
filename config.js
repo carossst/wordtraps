@@ -145,7 +145,7 @@
     // - Progress is kept apart from the game save, under its own key.
     levelsPath: {
       enabled: true,
-      pageUrl: "/levels/",
+      pageUrl: "./levels/index.html",
       freeLevels: ["A1"],
       freePracticeLevels: ["A2"],
       examSize: 20,
