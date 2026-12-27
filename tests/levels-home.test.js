@@ -126,9 +126,10 @@ describe("levels-first home (v3.9.2)", () => {
     expect(html).toContain('data-levels-query="level=A1&amp;start=practice"');
     expect(t).toContain("Start level A1");
     expect(html.match(/class="wt-road__item/g)).toHaveLength(5);
-    expect(t).toContain("A1 and A2 practice are free.");
+    expect(t).toContain("All levels, exams and certificates.");
     expect(html).toContain('data-action="start-run"');
-    expect(html).toContain('data-levels-query="start=daily"');
+    // The daily five waits for a first finished game.
+    expect(html).not.toContain('data-levels-query="start=daily"');
   });
 
   it("keeps the free A1 path first when the free games are used up", () => {
@@ -197,7 +198,7 @@ describe("levels-first home (v3.9.2)", () => {
   it("shows today's 5 traps as a card, then the series once played", () => {
     const win = loadAll();
     loadBrowserScript("daily-habit.js", { window: win });
-    const fresh = renderHome(win);
+    const fresh = renderHome(win, { runs: 1 });
     expect(fresh).toContain("wt-daily-card");
     expect(text(fresh)).toContain(
       "Five word pairs a day, the same for everyone. Free."
@@ -212,7 +213,7 @@ describe("levels-first home (v3.9.2)", () => {
     const key = win.WT_CONFIG.storage.storageKey + ":daily-habit";
     win.WT_DailyHabit.record(key, win.WT_DailyHabit.shiftDay(today, -1));
     win.WT_DailyHabit.record(key, today);
-    const done = text(renderHome(win));
+    const done = text(renderHome(win, { runs: 1 }));
     expect(done).toContain("Done for today. 2-day streak. New traps tomorrow.");
     expect(done).toContain("Play them again");
     expect(done).toContain("Missing one day a week keeps your streak.");

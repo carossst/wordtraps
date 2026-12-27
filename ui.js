@@ -1679,6 +1679,16 @@ void function () {
           self.closeModal();
           break;
 
+        case "claim-share-bonus":
+          self.claimShareBonus();
+          break;
+
+        case "dismiss-share-bonus":
+          self._runtime = self._runtime || {};
+          self._runtime.shareBonusDismissed = true;
+          self.appEl?.querySelector(".wt-share-bonus-offer")?.remove();
+          break;
+
         case "open-newsletter":
           if (window.WT_UI_Newsletter) window.WT_UI_Newsletter.open(self);
           break;
@@ -2347,6 +2357,9 @@ void function () {
       }
       if (this._runtime) this._runtime.landingEnteredAt = 0;
     }
+
+    // The levels wording of the paywall only holds for the visit that came from the levels page.
+    if (prev === STATES.PAYWALL && next !== STATES.PAYWALL && this._runtime) this._runtime.paywallFromLevels = false;
 
     // Remember where PAYWALL was opened from (for "Not now" routing)
     if (next === STATES.PAYWALL && prev !== STATES.PAYWALL) {
@@ -5407,6 +5420,51 @@ void function () {
     return text;
   };
 
+  // One free game for sharing, offered once the free games are used.
+  UI.prototype.isShareBonusEligible = function () {
+    const b = this.config?.shareBonus || {};
+    const s = this.storage;
+    if (b.enabled !== true || b.premiumOnly === true) return false;
+    if (typeof s?.hasShareBonusGranted !== "function" || typeof s?.getRunsBalance !== "function") return false;
+    if (s.isPremium?.() === true || s.hasShareBonusGranted() === true) return false;
+    if (this._runtime?.shareBonusDismissed === true) return false;
+    return Number(s.getRunsBalance()) <= 0;
+  };
+
+  UI.prototype.claimShareBonus = async function () {
+    if (typeof this.storage?.grantShareBonus !== "function") return;
+    this._runtime = this._runtime || {};
+    if (this._runtime.shareBonusClaimInFlight === true) return;
+    const w = this.wording?.shareBonus || {};
+    const toast = (key) => {
+      const msg = String(w[key] || "").trim();
+      if (msg) toastNow(this.config, msg);
+    };
+    this._runtime.shareBonusClaimInFlight = true;
+    try {
+      const text = String(this._getShareText() || "").trim();
+      let shared = false;
+      try {
+        if (text && typeof navigator.share === "function") {
+          await navigator.share({ text });
+          shared = true;
+        } else if (text && navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          shared = true;
+        }
+      } catch (_) { shared = false; }
+      if (!shared) { toast("toastShareFailed"); return; }
+      const result = this.storage.grantShareBonus();
+      if (!result?.ok) { toast(result?.reason === "ALREADY" ? "toastAlready" : "toastShareFailed"); return; }
+      this.storage.markShareClicked?.();
+      toast("toastUnlocked");
+      if (this.state === STATES.END) this.startRun(false);
+      else this.setState(STATES.LANDING);
+    } finally {
+      this._runtime.shareBonusClaimInFlight = false;
+    }
+  };
+
   UI.prototype.copyShareText = async function () {
     const text = String(this._getShareText() || "").trim();
     if (!text) return;
@@ -7353,11 +7411,32 @@ void function () {
           </li>`;
       }).join("");
 
+      // Price next to the offer: the one the paywall charges right now.
+      let offerIntro = "";
+      const offerCtaLabel = (() => {
+        const tpl = tx("offerCtaPriceTemplate");
+        let early = false;
+        try {
+          const ep = this.storage.getEarlyPriceState?.() || null;
+          if (ep && !ep.startedAt && cfg.earlyPriceWindowMs > 0 && cfg.standardPriceCents > cfg.earlyPriceCents) {
+            offerIntro = fillTemplate(tx("firstOffer"), {
+              early: (cfg.earlyPriceCents / 100).toFixed(2),
+              standard: (cfg.standardPriceCents / 100).toFixed(2),
+              minutes: cfg.earlyPriceWindowMs / 60000
+            });
+          }
+          early = !!(ep && ep.phase === "EARLY" && Number(ep.remainingMs) > 0);
+        } catch (_) { early = false; }
+        const cents = Number(early || offerIntro ? cfg.earlyPriceCents : cfg.standardPriceCents);
+        if (!tpl || !(cents > 0)) return tx("offerCta");
+        return fillTemplate(tpl, { amount: (cents / 100).toFixed(2) });
+      })();
       const offer = (!premium && !mainIsPaywall && tx("offerLine"))
         ? `
           <div class="wt-road-offer">
             <p class="wt-muted wt-m-0">${escapeHtml(tx("offerLine"))}</p>
-            ${tx("offerCta") ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(tx("offerCta"))}</button>` : ``}
+            ${offerIntro ? `<p class="wt-muted wt-m-0 wt-intro-price">${escapeHtml(offerIntro)}</p>` : ``}
+            ${offerCtaLabel ? `<button type="button" class="wt-text-action" data-action="open-paywall">${escapeHtml(offerCtaLabel)}</button>` : ``}
           </div>`
         : ``;
 
@@ -7368,7 +7447,7 @@ void function () {
       }
       // Daily card: today's 5 traps, the series of days and a calendar reminder.
       let dailyCardHtml = "";
-      if (tx("dailyCardTitle")) {
+      if (runCompletes >= 1 && tx("dailyCardTitle")) {
         let habit = { streak: 0, doneToday: false };
         try {
           const d = new Date();
@@ -7433,9 +7512,12 @@ void function () {
       }
       // Before the first answer the lead explains the game; after that the note says where you are.
       const showLead = lead && !mainNote;
-      const quick = links.length && /data-action="start-run"/.test(links[0])
+      let quick = links.length && /data-action="start-run"/.test(links[0])
         ? links.shift().replace('class="wt-text-action"', 'class="wt-btn wt-btn--secondary wt-quick"')
         : "";
+      if (runsExhausted && this.isShareBonusEligible?.()) {
+        quick = `<button type="button" class="wt-btn wt-btn--secondary wt-quick" data-action="claim-share-bonus">${escapeHtml(String(w.shareBonus?.ctaHome || ""))}</button>`;
+      }
       const friend = tx("friendCta")
         ? `
       <button type="button" class="wt-social-btn" data-action="open-levels" data-levels-query="start=duel">${escapeHtml(tx("friendCta"))}<small>${escapeHtml(tx("friendSub"))}</small></button>`
@@ -8989,6 +9071,17 @@ ${(() => {
       return `<p class="wt-m-0"><button type="button" class="wt-btn wt-btn--ghost" data-action="open-newsletter">${escapeHtml(label)}</button></p>`;
     })();
 
+    const shareBonusW = this.wording?.shareBonus || {};
+    const shareBonusHtml = (isRun && this.isShareBonusEligible?.()) ? `
+      <div class="wt-box wt-box--tinted wt-share-bonus-offer">
+        <div class="wt-meta wt-meta--strong">${escapeHtml(String(shareBonusW.title || ""))}</div>
+        <p class="wt-muted">${escapeHtml(String(shareBonusW.body || ""))}</p>
+        <div class="wt-actions">
+          <button type="button" class="wt-btn wt-btn--primary" data-action="claim-share-bonus">${escapeHtml(String(shareBonusW.ctaShare || ""))}</button>
+          <button type="button" class="wt-btn wt-btn--ghost" data-action="dismiss-share-bonus">${escapeHtml(String(shareBonusW.ctaLater || ""))}</button>
+        </div>
+      </div>` : ``;
+
     return `
 <div class="wt-card">
   ${endHeaderRowHtml}
@@ -9031,6 +9124,7 @@ ${(() => {
     ${endActionsHtml}
   </div>
 
+  ${shareBonusHtml}
   ${paywallBridgeHtml}
   ${levelsBridgeHtml}
 
@@ -9882,13 +9976,46 @@ ${wordArtHtml}
     const hasValueSection = (valueTitle || valueBullets.length);
     const hasTrustSection = (trustTitle || trustLine || trustBullets.length);
 
+    // First screen stays short: the three lines that matter; the full list sits below the button.
+    const summaryBullets = Array.isArray(pay.compactBullets) ? pay.compactBullets : [];
+
+    // Opened from the levels page: speak about the levels (same as the rules quiz).
+    const fromPath = this._runtime?.paywallFromLevels === true;
+    const title = (fromPath && String(pay.pathHeadline || "").trim()) || headline;
+    const pathLine = fromPath ? String(pay.pathLine || "").trim() : "";
+    const payOnceLine = String(pay.payOnceLine || "").trim();
+
     return `
     ${renderBrandingRow(cfg, true)}
     <div class="wt-card wt-card--hero">
-      <h1 class="wt-h1">${escapeHtml(headline)}</h1>
+      <h1 class="wt-h1">${escapeHtml(title)}</h1>
 
-      ${progressLine1 ? `<p class="wt-muted wt-paywall-progress-line--lead">${escapeHtml(progressLine1)}</p>` : ``}
-      ${progressLine2 ? `<p class="wt-muted wt-paywall-progress-line--follow">${escapeHtml(progressLine2)}</p>` : ``}
+      ${(pathLine || progressLine1) ? `<p class="wt-muted wt-paywall-progress-line--lead">${escapeHtml(pathLine || progressLine1)}</p>` : ``}
+      ${(!pathLine && progressLine2) ? `<p class="wt-muted wt-paywall-progress-line--follow">${escapeHtml(progressLine2)}</p>` : ``}
+      ${payOnceLine ? `<p class="wt-meta wt-meta--strong">${escapeHtml(payOnceLine)}</p>` : ``}
+
+      ${summaryBullets.length ? `
+      <div class="wt-paywall-summary">
+        ${summaryBullets.map((item) => `<div class="wt-paywall-summary__item">${renderTextWithStrong(fillTemplate(item, poolSizeVars))}</div>`).join("")}
+      </div>` : ``}
+
+      ${renderUrgencyBanner()}
+
+      ${renderPriceBlock()}
+
+      ${savingsLine ? `<p class="wt-muted wt-paywall-savings">${escapeHtml(savingsLine)}</p>` : ``}
+
+      <div class="wt-actions">
+        <button
+          class="wt-btn wt-btn--primary"
+          data-action="${isEarly ? "checkout-early" : "checkout-standard"}"
+        >${escapeHtml(primaryCta)}</button>
+      </div>
+
+      <p class="wt-paywall-linkline"><button class="wt-text-action" data-action="go-home">${escapeHtml(notNowLabel)}</button></p>
+      ${redeemLabel ? `<p class="wt-muted wt-paywall-redeem"><button class="wt-text-action wt-paywall-redeem__button" data-action="redeem-code">${escapeHtml(redeemLabel)}</button></p>` : ``}
+
+      <div class="wt-divider"></div>
 
       ${hasValueSection ? `
        ${valueTitle ? `<div class="wt-meta wt-meta--strong wt-paywall-section-title">${escapeHtml(valueTitle)}</div>` : ``}
@@ -9903,28 +10030,6 @@ ${wordArtHtml}
       ` : ``}
 
       ${renderSocialProof()}
-
-      <div class="wt-divider"></div>
-
-      ${renderUrgencyBanner()}
-
-      ${renderPriceBlock()}
-
-      ${savingsLine ? `<p class="wt-muted wt-paywall-savings">${escapeHtml(savingsLine)}</p>` : ``}
-
-      <div class="wt-actions">
-        <button
-          class="wt-btn wt-btn--primary"
-          data-action="${isEarly ? "checkout-early" : "checkout-standard"}"
-        >${escapeHtml(primaryCta)}</button>
-
-       <button
-          class="wt-btn wt-btn--secondary"
-          data-action="go-home"
-        >${escapeHtml(notNowLabel)}</button>
-      </div>
-
-            ${redeemLabel ? `<p class="wt-muted wt-paywall-redeem"><button class="wt-btn wt-btn--ghost" data-action="redeem-code">${escapeHtml(redeemLabel)}</button></p>` : ``}
 
     ${"" /* trustLine already rendered above in trust section */}
     ${checkoutNote ? `<p class="wt-muted wt-paywall-checkout-note">${escapeHtml(checkoutNote)}</p>` : ``}
