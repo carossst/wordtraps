@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.16.2",
+    version: "3.17.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -642,8 +642,8 @@
   // If it sounds aggressive, ego-heavy, technical, or like "play for streaks" -> reject.
   window.WT_WORDING = {
     brand: {
-      creatorLine: "Carole, a French native from Paris 🇫🇷",
-      creatorLineHtml: "An indie game by Test Your French.<br>Created by <a href=\"./press.html\">Carole</a>, a French native from Paris. 🇫🇷"
+      creatorLine: "Carole, a French native from Paris",
+      creatorLineHtml: "An indie game by Test Your French.<br>Created by <a href=\"./press.html\">Carole</a>, a French native from Paris."
     },
 
     system: {
@@ -652,7 +652,7 @@
       versionPrefix: "",
 
       loadingTitle: "Loading Word Traps...",
-      loadingIcon: "🔤",
+      loadingIcon: "",
       loadingHint: "Preparing your French word challenge",
       loadingSlowHint: "Still loading... Check your connection if this takes too long.",
       updateAvailable: "New version available.",
@@ -717,7 +717,7 @@
       ctaDownload: "Download code (.txt)",
       shortcutHint: "Shortcut: How to play - Use a device unlock code.",
 
-      thankYouLine: "Thank you for supporting an independent game 🇫🇷",
+      thankYouLine: "Thank you for supporting an independent game.",
       supportLabel: "Need help?",
 
       copyCta: "Copy code",
@@ -801,6 +801,14 @@
       roadSoon: "Coming soon",
       offerLine: "A1 and A2 practice are free. The rest comes with Full access, a one-time unlock.",
       offerCta: "See Full access",
+
+      // v3.17.0: one button on the home, the rest in a sheet (like the rules quiz).
+      moreChoices: "More choices",
+      moreClose: "Close",
+      homeCheer: "New words learned. Nice one.",
+      dotsAriaTemplate: "{level}: {done} of {total} sets of words known",
+      friendCta: "Challenge a friend",
+      friendSub: "Five word pairs to send",
 
       postPaywallSbTitle: "Before you decide...",
       postPaywallSbBody: "High Focus Mode is also available from the target icon."
@@ -1002,10 +1010,34 @@
       dailyTomorrow: "Come back tomorrow for five new traps.",
       dailyStreakTemplate: "{n}-day streak. Missing one day a week keeps it.",
       dailyShareCta: "Share my score",
-      dailyShareTemplate: "Word Traps · {day} · {score}/{total}\n{grid}\nTry today’s five French traps! {url}",
+      dailyShareTemplate: "Word Traps · {day} · {score}/{total}\nTry today’s five French traps! {url}",
       dailyCopyCta: "Copy result",
       dailyFirstScoreTemplate: "Your first score today, {score}/{total}, is the one you share.",
-      dailyCopyManually: "Select and copy your result below."
+      dailyCopyManually: "Select and copy your result below.",
+
+      // Friend challenge (v3.17.0): five A1 cards carried in the link, no account.
+      duelTitle: "Friend challenge",
+      duelBody: "Five A1 word pairs. Play them, then send your score: your friend gets the same five.",
+      duelCta: "Challenge a friend",
+      duelTargetTemplate: "Score to beat: {score}/{total}",
+      duelIntro: "Same five word pairs, in the same order. No signup, and your first try counts.",
+      duelAccept: "Accept the challenge",
+      duelWon: "You win!",
+      duelTie: "It’s a tie!",
+      duelLost: "Your friend wins",
+      duelScoresTemplate: "You {mine} · Your friend {other}",
+      duelSend: "Send the challenge",
+      duelCopy: "Copy the link",
+      duelReply: "Send my result",
+      duelReplyCopy: "Copy my result",
+      duelAgain: "New five words",
+      duelBackCta: "Challenge them back",
+      duelSentNote: "Send the link to a friend: they get the same five.",
+      duelMessageTemplate: "I got {score}/{total} on five French word traps. Same five for you, can you beat it? {url}",
+      duelReplyTemplate: "I got {mine}/{total} on your Word Traps challenge (you got {other}/{total}). {url}",
+      duelOwn: "This is your own challenge. Send it to a friend.",
+      duelFirstKept: "You already played these five. Your first score counts.",
+      duelInvalid: "This challenge link does not work. You can start a new one below."
     },
 
     ui: {
@@ -1599,10 +1631,10 @@ Think you'd get it right?
       teaserTrap: "Looks obvious... until it isn't.",
       teaserTrue: "Sometimes the obvious answer is right.",
       funFactTemplatesTrap: [
-        `Can you guess? Does "{termFr}" (FR) really mean "{termEn}"? 🤔`
+        `Can you guess? Does "{termFr}" (FR) really mean "{termEn}"?`
       ],
       funFactTemplatesTrue: [
-        `Can you guess? "{termFr}" (FR) and "{termEn}" (EN) : same meaning or trap? 🤔`
+        `Can you guess? "{termFr}" (FR) and "{termEn}" (EN) : same meaning or trap?`
       ],
 
 

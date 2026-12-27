@@ -340,8 +340,59 @@
     return { started, levels, next, premium: !!isPremium, examSize: s.examSize };
   }
 
+  // Friend challenge: five free-level cards, carried in the link with the sender's score.
+  // Code format: "1-<id>-<id>-<id>-<id>-<id>-<score>". No account, no server.
+  const DUEL_SIZE = 5;
+
+  function duelPool(items, cfg) {
+    const s = settings(cfg);
+    return s.freeLevels.reduce((all, l) => all.concat(itemsForLevel(items, l)), []);
+  }
+
+  function buildDuel(items, cfg, rng) {
+    const s = settings(cfg);
+    const pool = duelPool(items, cfg);
+    if (pool.length < DUEL_SIZE) return [];
+    const r = typeof rng === "function" ? rng : Math.random;
+    const same = shuffle(pool.filter((it) => it.correctAnswer === true), r);
+    const diff = shuffle(pool.filter((it) => it.correctAnswer === false), r);
+    const wantSame = r() < 0.5 ? 2 : 3;
+    let picked = same.slice(0, wantSame).concat(diff.slice(0, DUEL_SIZE - wantSame));
+    if (picked.length < DUEL_SIZE) picked = shuffle(pool, r).slice(0, DUEL_SIZE);
+    return orderCards(picked, s.maxSameAnswerInARow, r);
+  }
+
+  function duelCode(cards, score) {
+    return ["1"].concat(cards.map((it) => Number(it.id)), [Number(score)]).join("-");
+  }
+
+  // Returns { cards, score, key } or null when the code is not a challenge of this game.
+  function parseDuel(items, code, cfg) {
+    const m = /^1((?:-\d{1,6}){5})-([0-5])$/.exec(String(code || ""));
+    if (!m) return null;
+    const ids = m[1].slice(1).split("-").map(Number);
+    if (new Set(ids).size !== DUEL_SIZE) return null;
+    const byId = new Map(duelPool(items, cfg).map((it) => [Number(it.id), it]));
+    const cards = ids.map((id) => byId.get(id));
+    if (cards.some((c) => !c)) return null;
+    return { cards, score: Number(m[2]), key: ids.join("-") };
+  }
+
+  // One dot per set of practice cards in a level: how many sets of words are known.
+  function lessonDots(known, total, size) {
+    const n = Math.max(1, Math.floor(Number(size) || 10));
+    const all = Math.max(0, Math.floor(Number(total) || 0));
+    const k = Math.max(0, Math.min(all, Math.floor(Number(known) || 0)));
+    const dots = Math.ceil(all / n);
+    return { dots, done: all > 0 && k >= all ? dots : Math.min(dots, Math.floor(k / n)) };
+  }
+
   const api = {
     LEVELS,
+    buildDuel,
+    duelCode,
+    parseDuel,
+    lessonDots,
     DEFAULTS,
     settings,
     itemsForLevel,

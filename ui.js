@@ -2558,6 +2558,10 @@ void function () {
       if (window.WT_CONFIG?.debug?.enabled) console.error("[WT Debug] openModal ABORT: modalEl=", !!this.modalEl, "modalContentEl=", !!this.modalContentEl);
       return;
     }
+    // The home sheet sits above everything: close it so the dialog shows.
+    try {
+      document.querySelector("#wt-more:popover-open")?.hidePopover();
+    } catch (_) { /* silent */ }
     if (window.WT_CONFIG?.debug?.enabled) console.log("[WT Debug] openModal called, title=", title);
     // A11Y: store last focused element to restore on close
     try {
@@ -6848,6 +6852,22 @@ void function () {
     }, delayMs);
   };
 
+  // How many words were learned since the home page was last shown. The cheer
+  // stays for this visit, even if the page is drawn again.
+  let homeCheer = null;
+  function newWordsSinceLastVisit(known) {
+    if (homeCheer && homeCheer.known === known) return homeCheer.gained;
+    let before = known;
+    try {
+      const key = "wt-home-known-seen";
+      const saved = window.localStorage.getItem(key);
+      if (saved !== null) before = Number(saved) || 0;
+      window.localStorage.setItem(key, String(known));
+    } catch (_) { /* silent */ }
+    homeCheer = { known, gained: Math.max(0, known - before) };
+    return homeCheer.gained;
+  }
+
   UI.prototype._renderLanding = function () {
     const w = this.wording || {};
     const landing = w.landing || {};
@@ -7396,25 +7416,70 @@ void function () {
 
       const lead = fillTemplate(tx("homeLead"), { size: model.examSize });
 
+      // One button on screen, everything else in a sheet the player opens.
+      // The dots show the sets of words known in the current level.
+      const totalKnown = model.levels.reduce((sum, x) => sum + x.known, 0);
+      const gained = contentReady ? newWordsSinceLastVisit(totalKnown) : 0;
+      let dotsHtml = "";
+      if (contentReady && cur && typeof api.lessonDots === "function") {
+        const d = api.lessonDots(cur.known, cur.total, api.settings(cfg).practiceSize);
+        if (d.dots > 0) {
+          const aria = fillTemplate(tx("dotsAriaTemplate"), { level: cur.level, done: d.done, total: d.dots });
+          dotsHtml = `
+    <div class="wt-home-dots" role="img" aria-label="${escapeHtml(aria)}">
+      ${Array.from({ length: d.dots }, (_, i) => `<span class="${i < d.done ? "is-done" : ""}"></span>`).join("")}
+    </div>`;
+        }
+      }
+      // Before the first answer the lead explains the game; after that the note says where you are.
+      const showLead = lead && !mainNote;
+      const quick = links.length && /data-action="start-run"/.test(links[0])
+        ? links.shift().replace('class="wt-text-action"', 'class="wt-btn wt-btn--secondary wt-quick"')
+        : "";
+      const friend = tx("friendCta")
+        ? `
+      <button type="button" class="wt-social-btn" data-action="open-levels" data-levels-query="start=duel">${escapeHtml(tx("friendCta"))}<small>${escapeHtml(tx("friendSub"))}</small></button>`
+        : ``;
+      const leaderboard = (!isFirstVisit && window.WT_UI_Leaderboard && typeof window.WT_UI_Leaderboard.renderLandingCard === "function")
+        ? window.WT_UI_Leaderboard.renderLandingCard(this, { escapeHtml })
+        : ``;
+      // The page can be drawn again while the sheet is open: open it again.
+      if (typeof document !== "undefined" && document.querySelector && document.querySelector("#wt-more:popover-open")) {
+        setTimeout(() => {
+          const sheet = document.getElementById("wt-more");
+          if (sheet && sheet.showPopover) sheet.showPopover();
+        }, 0);
+      }
+
       return `
   <div class="wt-card wt-card--landing wt-card--levels-home">
 ${landingHeaderRowHtml}
-    ${landingUrgencyHtml}
     ${tx("homeTitle") ? `<h1 class="wt-home-title">${escapeHtml(tx("homeTitle"))}</h1>` : ``}
-    ${lead ? `<p class="wt-sub wt-home-lead">${escapeHtml(lead)}</p>` : ``}
+    ${gained > 0 ? `<p class="wt-home-cheer" role="status">${escapeHtml(tx("homeCheer"))}</p>` : ``}
+    ${showLead ? `<p class="wt-sub wt-home-lead">${escapeHtml(lead)}</p>` : ``}
+    ${mainNote ? `<p class="wt-meta wt-home-next">${escapeHtml(mainNote)}</p>` : ``}
+    ${dotsHtml}
     <div class="wt-actions wt-actions--landing">
-      <button type="button" class="wt-btn wt-btn--primary" ${mainAttrs}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
-      ${mainNote ? `<p class="wt-meta wt-home-next">${escapeHtml(mainNote)}</p>` : ``}
+      <button type="button" class="wt-btn wt-home-main wt-btn--primary" ${mainAttrs}${contentReady ? "" : " disabled"}>${escapeHtml(mainLabel)}</button>
     </div>
-    ${dailyCardHtml}
-    <ol class="wt-road wt-road--5" aria-label="${escapeHtml(tx("roadAria"))}">${road}
-    </ol>
-    ${offer}
-    ${links.length ? `<div class="wt-home-links">${links.join("")}</div>` : ``}
+    ${landingUrgencyHtml}
+    <button type="button" class="wt-more-toggle" popovertarget="wt-more">${escapeHtml(tx("moreChoices"))}</button>
+
+    <div id="wt-more" class="wt-more" popover aria-labelledby="wt-more-title">
+      <div class="wt-more__head">
+        <h2 id="wt-more-title">${escapeHtml(tx("moreChoices"))}</h2>
+        <button type="button" class="wt-more__close" popovertarget="wt-more" popovertargetaction="hide" aria-label="${escapeHtml(tx("moreClose"))}">&times;</button>
+      </div>
+      ${quick}
+      ${friend}
+      ${links.length ? `<div class="wt-home-links">${links.join("")}</div>` : ``}
+      ${dailyCardHtml}
+      <ol class="wt-road wt-road--5" aria-label="${escapeHtml(tx("roadAria"))}">${road}
+      </ol>
+      ${offer}
+      ${leaderboard}
+    </div>
     ${postCompletionHtml}
-    ${(!isFirstVisit && window.WT_UI_Leaderboard && typeof window.WT_UI_Leaderboard.renderLandingCard === "function")
-      ? window.WT_UI_Leaderboard.renderLandingCard(this, { escapeHtml })
-      : ``}
   </div>
 `;
     })();
