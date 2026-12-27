@@ -5729,3 +5729,28 @@ body.wt-lv-in-session .wt-lv-footnote {
   .wt-more:popover-open { animation: wt-sheet-up .22s ease-out; }
 }
 @keyframes wt-sheet-up { from { transform: translateY(40px); opacity: 0; } }
+
+/* Short paywall: the three lines that unlock, then the price. */
+.wt-paywall-summary {
+  display: grid;
+  gap: 8px;
+  margin: var(--gap-2) 0;
+  padding: var(--gap-2);
+  border-radius: var(--r-card);
+  background: rgb(var(--primary) / var(--wt-a-08));
+}
+
+.wt-paywall-summary__item {
+  font-size: var(--fs-md, 16px);
+  line-height: 1.35;
+}
+
+.wt-paywall-linkline {
+  margin: var(--gap-2) 0 0;
+  text-align: center;
+}
+
+.wt-paywall-redeem__button {
+  font-weight: 500;
+  color: rgb(var(--text-muted));
+}

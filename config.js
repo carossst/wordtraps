@@ -44,7 +44,7 @@
   window.WT_CONFIG = {
 
     // Product version (UI display, logs)
-    version: "3.17.0",
+    version: "3.18.0",
 
     // Storage schema version (localStorage).
     // Change ONLY if you accept a migration/wipe.
@@ -586,6 +586,9 @@
     },
 
     // Share
+    // One extra free game for sharing, once per device (same as the rules quiz).
+    shareBonus: { enabled: true, bonusRuns: 1, premiumOnly: false },
+
     share: {
       enabled: true,
 
@@ -799,8 +802,10 @@
       roadPracticeFree: "Free practice",
       roadAfterTemplate: "After {previous}",
       roadSoon: "Coming soon",
-      offerLine: "A1 and A2 practice are free. The rest comes with Full access, a one-time unlock.",
+      offerLine: "All levels, exams and certificates.",
       offerCta: "See Full access",
+      offerCtaPriceTemplate: "Unlock all 5 levels · ${amount}",
+      firstOffer: "When you open the offer, ${early} for {minutes} min, then ${standard}.",
 
       // v3.17.0: one button on the home, the rest in a sheet (like the rules quiz).
       moreChoices: "More choices",
@@ -1437,7 +1442,29 @@
       errorNetwork: "Something went wrong. Please try again in a moment."
     },
 
+    shareBonus: {
+      title: "One game on the house",
+      body: "Share Word Traps with a friend and get one more free game. Just this once.",
+      ctaShare: "Share & play",
+      ctaHome: "Share & get one free game",
+      ctaLater: "Not now",
+      toastUnlocked: "One free game unlocked.",
+      toastAlready: "Already claimed.",
+      toastShareFailed: "Couldn't share. Try again."
+    },
+
     paywall: {
+      // Opened from the levels page (same as the rules quiz).
+      pathHeadline: "Finish every level.",
+      pathLine: "A1 and A2 practice are free. Full access adds every exam after A1, levels B1 to C1 and their certificates.",
+      payOnceLine: "Pay once. No subscription.",
+      // Shown above the price; the full list sits below the button.
+      compactBullets: [
+        "**Levels A1 to C1, with exams and certificates**",
+        "**All {poolSize} word traps and Mistakes Mode**",
+        "**Unlimited games**"
+      ],
+
       // Default headline
       headline: "Unlock the full French word traps deck.",
 

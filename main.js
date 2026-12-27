@@ -597,7 +597,10 @@
           const isPrem = !!(storage && typeof storage.isPremium === "function" && storage.isPremium());
           const modalOpen = !!(ui.modalEl && ui.modalEl.classList && !ui.modalEl.classList.contains("wt-hidden"));
           const PAYWALL = window.WT_ENUMS && window.WT_ENUMS.UI_STATES && window.WT_ENUMS.UI_STATES.PAYWALL;
-          if (!isPrem && !modalOpen && PAYWALL && typeof ui.setState === "function") ui.setState(PAYWALL);
+          if (!isPrem && !modalOpen && PAYWALL && typeof ui.setState === "function") {
+            if (ui._runtime) ui._runtime.paywallFromLevels = true;
+            ui.setState(PAYWALL);
+          }
         } catch (_) { /* silent */ }
       }
 
