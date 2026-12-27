@@ -65,7 +65,7 @@ async function playDaily(navigatorLike, saved) {
 }
 
 describe("today's 5 traps: share and copy", () => {
-  it("copies the date, the score, a matching grid and the tagged link", async () => {
+  it("copies the date, the score and the tagged link, without emoji", async () => {
     const writeText = vi.fn(async () => {});
     const { app, status, press } = await playDaily({
       clipboard: { writeText }
@@ -73,8 +73,8 @@ describe("today's 5 traps: share and copy", () => {
     await press("copy-daily");
     const text = writeText.mock.calls[0][0];
     const [, score] = text.match(/^Word Traps · \d{4}-\d\d-\d\d · (\d)\/5\n/);
-    expect(text.match(/🟩/gu)).toHaveLength(Number(score));
-    expect(text.match(/🟥/gu)).toHaveLength(5 - Number(score));
+    expect(Number(score)).toBeLessThanOrEqual(5);
+    expect(text).not.toMatch(/\p{Extended_Pictographic}/u);
     expect(text).toContain("/levels/?start=daily&wt-source=share");
     expect(status.textContent).toMatch(/^Copied/);
     // Same as the home card: no download attribute, so phones can open the calendar.
@@ -90,7 +90,7 @@ describe("today's 5 traps: share and copy", () => {
     const first = [true, false, false, false, false];
     const replay = await playDaily(nav, { day, outcomes: first });
     await replay.press("copy-daily");
-    expect(writeText.mock.calls[0][0]).toContain("1/5\n🟩🟥🟥🟥🟥\n");
+    expect(writeText.mock.calls[0][0]).toContain("1/5\n");
     expect(replay.app.innerHTML).toContain("Your first score today, 1/5");
     // Yesterday's score is not today's first.
     const fresh = await playDaily(nav, { day: "2020-01-01", outcomes: first });

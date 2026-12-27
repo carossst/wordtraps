@@ -211,7 +211,19 @@
           </div>
         </section>`;
 
-    render(`<div class="wt-lv-list">${daily}${cards}</div>`);
+    const friend = `
+        <section class="wt-lv-level wt-lv-level--daily" aria-labelledby="wt-lv-duel">
+          <div class="wt-lv-level-head">
+            <h2 class="wt-h2" id="wt-lv-duel">${esc(t("duelTitle"))}</h2>
+            <div class="wt-lv-pills">${pill(t("freePill"), "free")}</div>
+          </div>
+          <p class="wt-muted">${esc(t("duelBody"))}</p>
+          <div class="wt-actions wt-lv-actions">
+            <button class="wt-btn wt-btn--secondary" data-lv-action="duel">${esc(t("duelCta"))}</button>
+          </div>
+        </section>`;
+
+    render(`<div class="wt-lv-list">${daily}${friend}${cards}</div>`);
   }
 
   // ---------- practice / exam ----------
@@ -223,6 +235,13 @@
       session = { kind, level: "", day, cards: dailyCards, outcomes: [], index: 0, score: 0, answered: false, missed: [] };
       track("daily-start");
       renderCard();
+      return;
+    }
+
+    if (kind === "duel") {
+      const duelCards = api.buildDuel(items, cfg);
+      if (!duelCards.length) return renderList();
+      startDuel(duelCards, null);
       return;
     }
 
@@ -242,6 +261,118 @@
     renderCard();
   }
 
+  // ---------- friend challenge ----------
+  // The first score on a set of cards is the one that counts, on this device.
+  let duels = null;
+  function duelStoreKey() {
+    return ((cfg.storage && cfg.storage.storageKey) || "wordtraps") + ":duels";
+  }
+
+  function readDuels() {
+    if (duels) return duels;
+    try {
+      const raw = JSON.parse(window.localStorage.getItem(duelStoreKey()) || "{}");
+      duels = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    } catch (_) {
+      duels = {};
+    }
+    return duels;
+  }
+
+  function keepDuel(key, entry) {
+    const all = readDuels();
+    if (all[key]) return;
+    all[key] = entry;
+    const keys = Object.keys(all);
+    keys.slice(0, Math.max(0, keys.length - 50)).forEach((k) => delete all[k]);
+    try {
+      window.localStorage.setItem(duelStoreKey(), JSON.stringify(all));
+    } catch (_) {
+      /* storage full or blocked: kept for this visit */
+    }
+  }
+
+  let pendingDuel = null;
+
+  function startDuel(cards, opponent) {
+    session = { kind: "duel", level: "", cards, opponent, index: 0, score: 0, answered: false, missed: [] };
+    track("duel-start");
+    renderCard();
+  }
+
+  function openDuel(code) {
+    const duel = api.parseDuel(items, code, cfg);
+    if (!duel) {
+      renderList();
+      root.insertAdjacentHTML("afterbegin", `<p class="wt-muted" role="status">${esc(t("duelInvalid"))}</p>`);
+      return;
+    }
+    const mine = readDuels()[duel.key];
+    if (mine) {
+      // Already played (or sent) on this device: no second try.
+      session = {
+        kind: "duel", level: "", cards: duel.cards, opponent: mine.own ? null : duel.score,
+        score: mine.mine, missed: [], answered: true, index: duel.cards.length - 1
+      };
+      renderDuelResult(mine.own ? t("duelOwn") : t("duelFirstKept"));
+      return;
+    }
+    session = null;
+    pendingDuel = duel;
+    render(`
+      <div class="wt-lv-result">
+        <h2 class="wt-h2">${esc(t("duelTitle"))}</h2>
+        <p class="wt-lv-score">${esc(fill(t("duelTargetTemplate"), { score: duel.score, total: duel.cards.length }))}</p>
+        <p class="wt-muted">${esc(t("duelIntro"))}</p>
+        <div class="wt-actions">
+          <button class="wt-btn wt-btn--primary" data-lv-action="duel-accept">${esc(t("duelAccept"))}</button>
+          <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
+        </div>
+      </div>`, false, true);
+  }
+
+  function duelShareText(s) {
+    if (s.opponent == null) {
+      return fill(t("duelMessageTemplate"), {
+        score: s.score,
+        total: s.cards.length,
+        url: siteUrl("/levels/?duel=" + api.duelCode(s.cards, s.score) + "&wt-source=challenge")
+      });
+    }
+    return fill(t("duelReplyTemplate"), {
+      mine: s.score,
+      other: s.opponent,
+      total: s.cards.length,
+      url: siteUrl("/?wt-source=challenge")
+    });
+  }
+
+  function renderDuelResult(note) {
+    const s = session;
+    const sent = s.opponent == null;
+    let title = t("duelTitle");
+    if (!sent) title = s.score > s.opponent ? t("duelWon") : s.score === s.opponent ? t("duelTie") : t("duelLost");
+    const line = sent
+      ? fill(t("examScoreTemplate"), { score: s.score, size: s.cards.length })
+      : fill(t("duelScoresTemplate"), { mine: s.score, other: s.opponent });
+    render(`
+      <div class="wt-lv-result">
+        <h2 class="wt-h2">${esc(title)}</h2>
+        <p class="wt-lv-score">${esc(line)}</p>
+        ${note ? `<p class="wt-muted">${esc(note)}</p>` : ``}
+        <div class="wt-actions">
+          ${navigator.share ? `<button class="wt-btn wt-btn--primary" data-lv-action="share-duel">${esc(sent ? t("duelSend") : t("duelReply"))}</button>` : ``}
+          <button class="wt-btn wt-btn--${navigator.share ? "secondary" : "primary"}" data-lv-action="copy-duel">${esc(sent ? t("duelCopy") : t("duelReplyCopy"))}</button>
+        </div>
+        <p class="wt-muted wt-lv-share-status" id="wt-lv-share-status" role="status"></p>
+        ${reviewList(s.missed)}
+        <div class="wt-actions">
+          <button class="wt-btn wt-btn--secondary" data-lv-action="duel">${esc(sent ? t("duelAgain") : t("duelBackCta"))}</button>
+          <button class="wt-btn wt-btn--ghost" data-lv-action="back">${esc(t("backLabel"))}</button>
+        </div>
+      </div>`, false, true);
+  }
+
   // v3.10.0: animated picture above the words (word-art.js), same as the main game.
   function wordArt(it, reveal) {
     try {
@@ -254,7 +385,7 @@
   function renderCard() {
     const s = session;
     const it = s.cards[s.index];
-    const titleKey = s.kind === "exam" ? "examTitleTemplate" : s.kind === "daily" ? "dailyTitle" : "practiceTitleTemplate";
+    const titleKey = s.kind === "exam" ? "examTitleTemplate" : s.kind === "daily" ? "dailyTitle" : s.kind === "duel" ? "duelTitle" : "practiceTitleTemplate";
     const title = fill(t(titleKey), { level: s.level });
     const progressText = fill(t("progressTemplate"), { current: s.index + 1, total: s.cards.length });
 
@@ -384,7 +515,6 @@
     const outcomes = s.firstOutcomes || s.outcomes;
     return fill(t("dailyShareTemplate"), {
       day: s.day,
-      grid: outcomes.map((ok) => ok ? "🟩" : "🟥").join(""),
       score: outcomes.filter(Boolean).length,
       total: s.cards.length,
       url: siteUrl("/levels/?start=daily&wt-source=share")
@@ -393,6 +523,12 @@
 
   function finish() {
     const s = session;
+    if (s.kind === "duel") {
+      track("duel-done-" + s.score);
+      keepDuel(s.cards.map((it) => Number(it.id)).join("-"), { mine: s.score, own: s.opponent == null });
+      renderDuelResult("");
+      return;
+    }
     if (s.kind === "daily") {
       track("daily-done-" + s.score);
       // Daily habit: one missed day per week keeps the series (daily-habit.js).
@@ -546,6 +682,13 @@
     else if (action === "certificate") renderCertificate(level);
     else if (action === "print") window.print();
     else if (action === "daily") startSession("daily", "");
+    else if (action === "duel") startSession("duel", "");
+    else if (action === "duel-accept" && pendingDuel) startDuel(pendingDuel.cards, pendingDuel.score);
+    else if ((action === "share-duel" || action === "copy-duel") && session && session.kind === "duel") {
+      const copy = action === "copy-duel";
+      track(copy ? "duel-copy" : "duel-share");
+      shareText(duelShareText(session), document.getElementById("wt-lv-share-status"), copy, true);
+    }
     else if ((action === "share-daily" || action === "copy-daily") && session && session.kind === "daily") {
       const copy = action === "copy-daily";
       track(copy ? "daily-copy" : "daily-share");
@@ -579,9 +722,11 @@
       if (!items.length) throw new Error("empty");
       let start = "";
       let level = "";
+      let duel = "";
       try {
         const q = new URLSearchParams(window.location.search);
         start = q.get("start") || "";
+        duel = q.get("duel") || "";
         level = String(q.get("level") || "").toUpperCase();
       } catch (_) {
         start = "";
@@ -589,7 +734,9 @@
       if (api.LEVELS.indexOf(level) < 0) level = "";
       // v3.9.2: the home page opens a level (?level=A2) or starts a session there (&start=practice|exam).
       // startSession falls back to the list when the level is not open.
-      if (start === "daily") startSession("daily", "");
+      if (duel) openDuel(duel);
+      else if (start === "duel") startSession("duel", "");
+      else if (start === "daily") startSession("daily", "");
       else if (level && (start === "practice" || start === "exam")) startSession(start, level);
       else {
         renderList();
